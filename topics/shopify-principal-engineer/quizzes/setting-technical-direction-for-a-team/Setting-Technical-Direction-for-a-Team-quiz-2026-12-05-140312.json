@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "topic": "Shopify Principal Engineer",
+  "topic_slug": "shopify-principal-engineer",
+  "concept_slug": "setting-technical-direction-for-a-team",
+  "concept_name": "Setting Technical Direction for a Team",
+  "created": "2026-12-05 14:03:12",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which statement best describes a useful team technical vision?",
+      "options": [
+        "A list of frameworks and libraries the team will adopt",
+        "A concrete target state tied to merchant and business needs, with principles and non-goals",
+        "A complete design for rewriting the team's main module",
+        "A backlog of every refactoring the team would like to do"
+      ],
+      "answer": "A concrete target state tied to merchant and business needs, with principles and non-goals",
+      "explanation": "A vision directs work when it describes where the systems should be, why that matters, and which recurring arguments its principles settle."
+    },
+    {
+      "id": "q2",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which factors should drive the priority of a technical-debt item? (Select all that apply)",
+      "options": [
+        "How often it slows the team down (interest rate)",
+        "Blast radius if it fails (risk)",
+        "Whether upcoming work touches the same code (timing)",
+        "How ugly the code looks",
+        "How old the code is"
+      ],
+      "answer": [
+        "How often it slows the team down (interest rate)",
+        "Blast radius if it fails (risk)",
+        "Whether upcoming work touches the same code (timing)"
+      ],
+      "explanation": "Ugly or old code that is stable and rarely touched can have near-zero interest; prioritise by cost, risk and timing."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Taking on technical debt to hit a launch is always a mistake.",
+      "answer": false,
+      "explanation": "Deliberate debt can be the right trade if it is recorded with an owner and a repayment trigger."
+    },
+    {
+      "id": "q4",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "A direction document should list explicit ______ so the vision does not grow to cover everything.",
+      "accepted_answers": [
+        "non-goals",
+        "nongoals",
+        "non goals",
+        "Non-goals"
+      ],
+      "answer": "non-goals",
+      "explanation": "Stating what you are not doing keeps scope bounded and prevents misreadings."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "A principle is most useful when:",
+      "options": [
+        "Everyone already agrees with it",
+        "It is broad enough to apply to every situation",
+        "A reasonable team could choose the opposite, and it settles a recurring disagreement",
+        "It names a specific library version"
+      ],
+      "answer": "A reasonable team could choose the opposite, and it settles a recurring disagreement",
+      "explanation": "Principles like 'write good code' decide nothing; 'extend the component rather than add a service' lets developers decide without escalating."
+    },
+    {
+      "id": "q6",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Scenario: Product plans a feature that touches a flaky, slow module. What is usually the best time to pay down that module's debt?",
+      "options": [
+        "In a dedicated rewrite quarter next year",
+        "As part of the feature project, since the code is being changed anyway",
+        "Never; flaky code should be left alone",
+        "During peak season, when its problems are most visible"
+      ],
+      "answer": "As part of the feature project, since the code is being changed anyway",
+      "explanation": "Attaching debt work to product work that touches the same code is cheaper and gets prioritised; avoid risky changes during peak."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "A staff developer writes: 'Our vision: rewrite the checkout-adjacent module as a new service over the next 12 months. Nothing ships until the rewrite is complete. I wrote this myself so we can move fast; the team will start next week.' Identify the problems and propose fixes.",
+      "answer": "Big-bang rewrite with value only at the end is high-risk; break it into independently shippable steps that deliver value and reduce risk (e.g. tighten the component boundary incrementally inside the monolith before considering extraction). Extracting a service may not be needed; justify against extending the existing component. Writing it alone undermines adoption; draft, review asynchronously with the team and affected teams, revise, set a decision date. Add merchant/business rationale, non-goals, indicators and a peak-season plan.",
+      "explanation": "Tests incremental sequencing, avoiding unjustified rewrites, and building shared ownership of the direction."
+    },
+    {
+      "id": "q8",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Removing feature flags that have been fully rolled out for months is a legitimate, often high-return form of debt paydown.",
+      "answer": true,
+      "explanation": "Dead flags add branches, confusion and test surface; deleting them is low-risk and simplifies the code."
+    }
+  ]
+}

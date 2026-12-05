@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "topic": "Amazon Principal Engineer",
+  "topic_slug": "amazon-principal-engineer",
+  "concept_slug": "writing-six-page-narratives",
+  "concept_name": "Writing Six-Page Narratives",
+  "created": "2026-12-05 14:41:12",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "What should the first paragraph of a decision narrative do?",
+      "options": [
+        "Give the full history of the system",
+        "State the purpose of the memo and the decision or feedback requested",
+        "List the team members involved",
+        "Summarise the appendix"
+      ],
+      "answer": "State the purpose of the memo and the decision or feedback requested",
+      "explanation": "Readers should know immediately why they are reading and what they are being asked to decide."
+    },
+    {
+      "id": "q2",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which phrases are weasel words that usually signal missing data? (Select all that apply)",
+      "options": [
+        "significantly faster",
+        "nearly all customers",
+        "p99 fell from 840 ms to 210 ms",
+        "should be ready soon",
+        "3,100 customers per week (0.4% of active accounts)"
+      ],
+      "answer": [
+        "significantly faster",
+        "nearly all customers",
+        "should be ready soon"
+      ],
+      "explanation": "Vague adjectives and hedges should be replaced with numbers that have context or deleted."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: A six-page limit means a strong narrative should use all six pages.",
+      "answer": false,
+      "explanation": "The limit is a maximum and a forcing function for prioritisation; shorter memos that answer the question are better."
+    },
+    {
+      "id": "q4",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "In a reading-room review, what is the author's main role after the silent reading?",
+      "options": [
+        "Present the memo section by section",
+        "Listen, answer questions directly with data, and record decisions and follow-ups",
+        "Defend every point against criticism",
+        "Summarise the memo for those who did not finish"
+      ],
+      "answer": "Listen, answer questions directly with data, and record decisions and follow-ups",
+      "explanation": "The memo does the presenting; the meeting is for the readers' questions and the decision."
+    },
+    {
+      "id": "q5",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "Supporting tables, detailed data and FAQs that do not count towards the page limit go in the ______.",
+      "accepted_answers": [
+        "appendix",
+        "Appendix",
+        "appendices",
+        "appendixes"
+      ],
+      "answer": "appendix",
+      "explanation": "The main pages must stand alone; appendices hold supporting detail for readers who want it."
+    },
+    {
+      "id": "q6",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Including data that argues against your recommendation tends to increase readers' trust in the memo.",
+      "answer": true,
+      "explanation": "Presenting the strongest counter-argument fairly, with your response, shows the analysis is honest and pre-empts the obvious questions."
+    },
+    {
+      "id": "q7",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Why do narratives favour prose over bullet points for the argument?",
+      "options": [
+        "Prose is easier to skim",
+        "Full sentences force the author to state relationships between ideas, exposing weak reasoning",
+        "Bullet points are not allowed in appendices",
+        "Prose takes less space"
+      ],
+      "answer": "Full sentences force the author to state relationships between ideas, exposing weak reasoning",
+      "explanation": "Words like 'because' and 'therefore' make logic explicit; bullet lists can hide gaps. Tables remain fine for data."
+    },
+    {
+      "id": "q8",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "Rewrite and critique this paragraph from a narrative: 'Latency has improved a lot since the cache launch and customers are much happier. The new system is significantly more reliable. We should expand it to all regions soon.'",
+      "answer": "Problems: 'a lot', 'much happier', 'significantly', 'soon' are unquantified; no baseline, period or measurement method; no 'so what' tied to the decision; no cost or risk of expansion. A rewrite: 'Since the cache launched in us-east on the 3rd, p99 checkout latency fell from 620 ms to 180 ms and checkout abandonment dropped from 4.1% to 3.6% over four weeks. Error rate is unchanged at 0.02%. We propose expanding to the remaining four regions over six weeks at an added cost of X per month; the main risk is cache inconsistency during price updates, addressed in Appendix C.'",
+      "explanation": "Tests replacing adjectives with contextualised data and linking evidence to the ask."
+    }
+  ]
+}

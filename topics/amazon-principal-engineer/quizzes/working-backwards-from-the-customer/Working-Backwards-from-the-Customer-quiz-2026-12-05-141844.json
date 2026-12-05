@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "topic": "Amazon Principal Engineer",
+  "topic_slug": "amazon-principal-engineer",
+  "concept_slug": "working-backwards-from-the-customer",
+  "concept_name": "Working Backwards from the Customer",
+  "created": "2026-12-05 14:18:44",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "What is the main purpose of writing a mock press release before building a product?",
+      "options": [
+        "To prepare marketing material early",
+        "To force clarity about the customer and the benefit before investing engineering effort",
+        "To commit the team to a launch date",
+        "To document the system architecture"
+      ],
+      "answer": "To force clarity about the customer and the benefit before investing engineering effort",
+      "explanation": "The press release is a thinking tool: if the customer benefit cannot be stated clearly and compellingly, the idea is not ready."
+    },
+    {
+      "id": "q2",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which questions belong in the internal FAQ of a PR/FAQ? (Select all that apply)",
+      "options": [
+        "What are the hardest technical problems?",
+        "Which other teams do we depend on?",
+        "How will we measure success?",
+        "What is the colour scheme of the launch page?",
+        "What are the biggest risks and what will we not do?"
+      ],
+      "answer": [
+        "What are the hardest technical problems?",
+        "Which other teams do we depend on?",
+        "How will we measure success?",
+        "What are the biggest risks and what will we not do?"
+      ],
+      "explanation": "Internal FAQs address feasibility, dependencies, risks, scope and metrics for leaders and engineers."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: A PR/FAQ that leads to a decision not to build the product is a failure of the process.",
+      "answer": false,
+      "explanation": "Killing a weak idea cheaply, before engineering investment, is one of the process's most valuable outcomes."
+    },
+    {
+      "id": "q4",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which is a customer outcome metric rather than an output metric?",
+      "options": [
+        "Number of API calls served",
+        "Feature launched on schedule",
+        "Share of refunds visible to the customer within 1 hour of return scan",
+        "Lines of code shipped"
+      ],
+      "answer": "Share of refunds visible to the customer within 1 hour of return scan",
+      "explanation": "It measures what the customer experiences, not the team's activity."
+    },
+    {
+      "id": "q5",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "Metrics a team directly controls, such as page latency, which drive results like revenue, are called ______ metrics.",
+      "accepted_answers": [
+        "input",
+        "Input",
+        "controllable input",
+        "controllable input metrics"
+      ],
+      "answer": "input",
+      "explanation": "Input metrics are controllable and lead output metrics; engineering teams usually own input metrics."
+    },
+    {
+      "id": "q6",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "A press release says 'refunds appear instantly'. What should the engineer do?",
+      "options": [
+        "Ignore it; press releases are not requirements",
+        "Convert it into a measurable latency requirement and confirm it is achievable, or ask to reword it",
+        "Promise it and figure it out later",
+        "Remove the feature from scope"
+      ],
+      "answer": "Convert it into a measurable latency requirement and confirm it is achievable, or ask to reword it",
+      "explanation": "Every promise in the press release should become a testable requirement the system can meet."
+    },
+    {
+      "id": "q7",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Pairing a target metric with a guardrail metric helps prevent improving one number at the customer's expense elsewhere.",
+      "answer": true,
+      "explanation": "For example, refund speed paired with refund-abuse rate, or delivery speed paired with damaged-package rate."
+    },
+    {
+      "id": "q8",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "A team writes: 'Headline: New ML-powered recommendation engine launched! Summary: Using a state-of-the-art transformer model on our new streaming platform, we now serve recommendations. Success metric: model deployed to production by Q3.' Critique this using working-backwards principles and rewrite the key parts.",
+      "answer": "It starts from the technology, not the customer: the headline should name the customer and the benefit (e.g. 'Find the right replacement part in one search'). The summary uses internal jargon and never states the customer problem. The success metric is an output (deployment), not a customer outcome; replace it with something like 'share of sessions where the customer adds a recommended item' plus a guardrail (return rate or complaint rate for recommended items). An FAQ should explain how we know customers want this.",
+      "explanation": "Tests customer-first framing, plain language and outcome metrics with guardrails."
+    }
+  ]
+}

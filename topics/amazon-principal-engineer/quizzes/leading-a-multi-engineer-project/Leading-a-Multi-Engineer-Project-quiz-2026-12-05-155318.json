@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "topic": "Amazon Principal Engineer",
+  "topic_slug": "amazon-principal-engineer",
+  "concept_slug": "leading-a-multi-engineer-project",
+  "concept_name": "Leading a Multi-Engineer Project",
+  "created": "2026-12-05 15:53:18",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which is the best project milestone?",
+      "options": [
+        "Backend 60% complete",
+        "Sprint 4 finished",
+        "One test order written to both stores and read back through the new path",
+        "All tickets estimated"
+      ],
+      "answer": "One test order written to both stores and read back through the new path",
+      "explanation": "Milestones should be demonstrable outcomes; percentages and activity hide integration risk."
+    },
+    {
+      "id": "q2",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which practices front-load risk in a multi-engineer project? (Select all that apply)",
+      "options": [
+        "Building a thin end-to-end slice early",
+        "Spiking the least familiar external API in the first weeks",
+        "Doing the easiest components first to build momentum",
+        "Submitting long reviews (e.g. security) early",
+        "Leaving integration until all components are complete"
+      ],
+      "answer": [
+        "Building a thin end-to-end slice early",
+        "Spiking the least familiar external API in the first weeks",
+        "Submitting long reviews (e.g. security) early"
+      ],
+      "explanation": "Easy-first and late integration push unknowns to the end, where they are most expensive."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Giving a component to 'the whole team' to own jointly usually speeds up decisions.",
+      "answer": false,
+      "explanation": "Shared ownership often means no one drives decisions; a single-threaded owner is clearer."
+    },
+    {
+      "id": "q4",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "The observation that a system's structure mirrors the communication structure of the organisation that builds it is called ______'s law.",
+      "accepted_answers": [
+        "Conway",
+        "Conway's",
+        "Conways",
+        "Conway's law"
+      ],
+      "answer": "Conway",
+      "explanation": "Align component boundaries with team boundaries and define contracts between them."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Why agree API contracts and test fixtures before parallel component work starts?",
+      "options": [
+        "It is required by code review policy",
+        "So engineers can build against mocks independently and integration issues surface early",
+        "To avoid writing documentation later",
+        "So the lead can write all the code"
+      ],
+      "answer": "So engineers can build against mocks independently and integration issues surface early",
+      "explanation": "Interfaces first enables parallel work and makes disagreements visible while they are cheap."
+    },
+    {
+      "id": "q6",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "A component on the critical path is slipping. What is usually the tech lead's best response?",
+      "options": [
+        "Wait for the weekly report to see if it recovers",
+        "Understand why, then put your own time there (pair, review faster, cut scope or take a piece) and update status",
+        "Reassign it immediately without discussion",
+        "Add two more engineers to it"
+      ],
+      "answer": "Understand why, then put your own time there (pair, review faster, cut scope or take a piece) and update status",
+      "explanation": "The critical path deserves the lead's attention; adding people late often slows things further."
+    },
+    {
+      "id": "q7",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: A risk register entry is more useful when it includes a trigger, such as 'if the load test shows p99 > 200 ms, switch to option B'.",
+      "answer": true,
+      "explanation": "Triggers turn risk monitoring into pre-agreed decisions, so the team acts quickly when the risk materialises."
+    },
+    {
+      "id": "q8",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "A new tech lead's plan: 'I'll write the core service myself since I know it best. The others will pick up tickets from the backlog as they finish. We'll integrate with the mobile team at the end once our API is stable. Status will be tracked as % complete per ticket. Risks: none identified yet.'",
+      "answer": "The lead is a bottleneck writing the core; they should delegate components with clear owners and keep their time for architecture, unblocking and the riskiest integration. Ticket-pulling gives no ownership; assign components with interfaces and the 'why'. Integrating with the mobile team at the end is a late cross-team dependency; agree the API contract early so both build in parallel, and build a thin end-to-end slice first. Percent complete is not a milestone; use demonstrable milestones with green/yellow/red status. 'No risks' is never true; build a risk register with likelihood, impact, owner, mitigation and triggers, and front-load the biggest unknowns.",
+      "explanation": "Tests delegation, single-threaded ownership, early integration, demonstrable milestones and risk management."
+    }
+  ]
+}

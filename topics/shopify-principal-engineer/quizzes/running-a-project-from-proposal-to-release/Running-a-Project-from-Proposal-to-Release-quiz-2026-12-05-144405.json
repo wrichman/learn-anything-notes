@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "topic": "Shopify Principal Engineer",
+  "topic_slug": "shopify-principal-engineer",
+  "concept_slug": "running-a-project-from-proposal-to-release",
+  "concept_name": "Running a Project from Proposal to Release",
+  "created": "2026-12-05 14:44:05",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "What is the main purpose of the prototype phase?",
+      "options": [
+        "To build the first production version quickly",
+        "To test the riskiest assumption cheaply, which may reshape or stop the project",
+        "To make the proposal look more convincing",
+        "To let the team learn a new framework"
+      ],
+      "answer": "To test the riskiest assumption cheaply, which may reshape or stop the project",
+      "explanation": "Prototypes produce evidence; changing course or stopping early is a successful outcome."
+    },
+    {
+      "id": "q2",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which belong in a short project proposal? (Select all that apply)",
+      "options": [
+        "The problem and the evidence for it",
+        "A measurable success metric",
+        "What is explicitly out of scope",
+        "The riskiest assumption",
+        "A complete list of every class you will write"
+      ],
+      "answer": [
+        "The problem and the evidence for it",
+        "A measurable success metric",
+        "What is explicitly out of scope",
+        "The riskiest assumption"
+      ],
+      "explanation": "A proposal supports a go/no-go decision; implementation detail belongs later."
+    },
+    {
+      "id": "q3",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which milestone plan is best?",
+      "options": [
+        "M1 all backend, M2 all frontend, M3 testing",
+        "M1 data model and reads behind a flag, M2 API, M3 UI, M4 monitoring and runbook, each deployable",
+        "One milestone: ship everything at the end",
+        "Milestones defined after the build is finished"
+      ],
+      "answer": "M1 data model and reads behind a flag, M2 API, M3 UI, M4 monitoring and runbook, each deployable",
+      "explanation": "Each milestone should end in something deployable and observable so risk is retired continuously."
+    },
+    {
+      "id": "q4",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Reporting a project as 'at risk' early, with a plan, damages trust more than reporting 'off track' in the final week.",
+      "answer": false,
+      "explanation": "Early, specific risk reports let stakeholders adjust; late surprises are what damage trust."
+    },
+    {
+      "id": "q5",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "A list of requests you have deliberately decided not to include is often called the '______ doing' list.",
+      "accepted_answers": [
+        "not",
+        "Not",
+        "not doing"
+      ],
+      "answer": "not",
+      "explanation": "Making exclusions explicit is how a project lead manages scope rather than silently absorbing it."
+    },
+    {
+      "id": "q6",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which weekly update opening is most useful?",
+      "options": [
+        "Worked on lots of tickets this week.",
+        "At risk: release moves from week 6 to week 8 because the backfill is 3x slower than estimated. Ask: decision on scope cut by Thursday.",
+        "Everything is fine.",
+        "See the task board for details."
+      ],
+      "answer": "At risk: release moves from week 6 to week 8 because the backfill is 3x slower than estimated. Ask: decision on scope cut by Thursday.",
+      "explanation": "Lead with status and what changed, give the reason, and make the ask explicit with a deadline."
+    },
+    {
+      "id": "q7",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: A project is finished when the feature flag reaches 100%.",
+      "answer": false,
+      "explanation": "Release includes measuring the outcome against success criteria, removing flags and dead code, and a retrospective."
+    },
+    {
+      "id": "q8",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "A project lead's plan: 'Skip the proposal, we know what to build. Build backend for 6 weeks, then frontend for 3. Release to all merchants the week before the peak sale. I'll send an update if anything goes wrong.' Identify the problems and propose a better plan.",
+      "answer": "No proposal means no shared problem statement, success metric, out-of-scope list or reviewer input; no prototype for the riskiest assumption; horizontal milestones defer integration risk to the end; releasing to everyone right before a peak maximises blast radius when the business can least afford it; updates only on problems leave stakeholders blind. Better: a short proposal and time-boxed prototype, vertical deployable milestones behind flags, staged rollout with monitoring and rollback ideally after the peak or limited to low-risk shops, and short weekly written updates with status, changes, risks and asks.",
+      "explanation": "Tests the full proposal-to-release lifecycle and communication habits."
+    }
+  ]
+}

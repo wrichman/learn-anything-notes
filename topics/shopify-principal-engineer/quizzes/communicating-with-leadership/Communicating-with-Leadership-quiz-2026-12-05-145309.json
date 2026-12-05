@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "topic": "Shopify Principal Engineer",
+  "topic_slug": "shopify-principal-engineer",
+  "concept_slug": "communicating-with-leadership",
+  "concept_name": "Communicating with Leadership",
+  "created": "2026-12-05 14:53:09",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "What should appear in the first two lines of a one-page summary for leadership?",
+      "options": [
+        "The history of the system",
+        "The architecture diagram",
+        "The ask and your recommendation",
+        "A list of everyone consulted"
+      ],
+      "answer": "The ask and your recommendation",
+      "explanation": "Bottom line up front: readers should know what is being decided and what you recommend before any supporting detail."
+    },
+    {
+      "id": "q2",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which belong in a good trade-off presentation to leadership? (Select all that apply)",
+      "options": [
+        "A 'do nothing' option",
+        "Options compared on the same dimensions",
+        "A clear recommendation",
+        "Only the recommended option, to show conviction",
+        "Risks with likelihood, impact and mitigation"
+      ],
+      "answer": [
+        "A 'do nothing' option",
+        "Options compared on the same dimensions",
+        "A clear recommendation",
+        "Risks with likelihood, impact and mitigation"
+      ],
+      "explanation": "Presenting a single option hides the trade-off and invites distrust."
+    },
+    {
+      "id": "q3",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "A compact structure for a summary is situation, ______, resolution.",
+      "accepted_answers": [
+        "complication",
+        "Complication"
+      ],
+      "answer": "complication",
+      "explanation": "What is true now, what changed or is at risk, and what you propose."
+    },
+    {
+      "id": "q4",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: You should wait until you are certain a risk will materialize before escalating it to leadership.",
+      "answer": false,
+      "explanation": "Escalate when the risk changes, with options and confidence levels; late surprises cost more trust than early uncertainty."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which phrasing best translates a technical fact for a leadership audience?",
+      "options": [
+        "p99 for the checkout GraphQL resolver regressed 300 ms after the N+1 query",
+        "Checkout is about 300 ms slower for the busiest shops, which tends to hurt conversion, and peak season is eight weeks away",
+        "Performance is somewhat worse lately",
+        "We need to refactor the resolver layer"
+      ],
+      "answer": "Checkout is about 300 ms slower for the busiest shops, which tends to hurt conversion, and peak season is eight weeks away",
+      "explanation": "It quantifies the change, ties it to merchant and business outcomes, and states the time pressure."
+    },
+    {
+      "id": "q6",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "Supporting material such as diagrams and full analysis belongs in an ______ rather than on the one page.",
+      "accepted_answers": [
+        "appendix",
+        "Appendix",
+        "appendices",
+        "linked document"
+      ],
+      "answer": "appendix",
+      "explanation": "The one page stands alone; depth is available for readers who want it."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "A pre-read says: 'Background: [two pages of system history]. We think the platform might have some scaling issues and could possibly need investment at some point. Option: rebuild the platform (recommended). Let us know your thoughts.' Identify the problems and rewrite the opening.",
+      "answer": "The ask and recommendation are buried and vague; there is no deadline or explicit decision requested. Hedged adjectives replace data: quantify the scaling issue in merchant or business terms with confidence levels. Only one option is shown: add do nothing and at least one smaller alternative, compared on the same dimensions with risks. 'Let us know your thoughts' is not an ask. Example opening: 'Decision needed by <date>: approve <N> developers for <duration> to <specific fix>. Recommendation: Option B. Without it, we estimate <impact range> during peak season.' History moves to an appendix.",
+      "explanation": "Tests bottom line up front, data over adjectives, real options and explicit asks."
+    },
+    {
+      "id": "q8",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: After a leadership review, sending a short written record of the decision and next steps is valuable even if everyone attended.",
+      "answer": true,
+      "explanation": "Written records make the decision durable, shareable across time zones and checkable later."
+    }
+  ]
+}

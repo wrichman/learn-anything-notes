@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "topic": "Shopify Principal Engineer",
+  "topic_slug": "shopify-principal-engineer",
+  "concept_slug": "growing-other-developers",
+  "concept_name": "Growing Other Developers",
+  "created": "2026-12-05 14:32:07",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which delegation is most likely to grow a developer's judgement?",
+      "options": [
+        "Handing them five detailed tickets you wrote",
+        "Asking them to own an outcome, such as reducing job latency below a target before peak",
+        "Letting them watch you implement the solution",
+        "Assigning them all the code-review nits"
+      ],
+      "answer": "Asking them to own an outcome, such as reducing job latency below a target before peak",
+      "explanation": "Owning an outcome requires them to choose the approach, which is what builds judgement."
+    },
+    {
+      "id": "q2",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which properties make a good stretch assignment? (Select all that apply)",
+      "options": [
+        "Meaningfully harder than their recent work",
+        "Important enough to matter to the team",
+        "Recoverable if it goes wrong",
+        "Low-visibility so mistakes go unnoticed",
+        "Identical to what they already do well"
+      ],
+      "answer": [
+        "Meaningfully harder than their recent work",
+        "Important enough to matter to the team",
+        "Recoverable if it goes wrong"
+      ],
+      "explanation": "Stretch work should challenge, matter, and allow recovery; visibility is part of the growth."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: When a delegated project starts struggling, the staff developer should take it back immediately to protect the schedule.",
+      "answer": false,
+      "explanation": "Coach first; take it back only if agreed guardrails are hit. Taking it back by default teaches that ownership is conditional."
+    },
+    {
+      "id": "q4",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "Actively putting someone's name forward for opportunities and advocating for them is called ______.",
+      "accepted_answers": [
+        "sponsoring",
+        "sponsorship",
+        "sponsor"
+      ],
+      "answer": "sponsoring",
+      "explanation": "Teaching, coaching and advising build skill; sponsoring creates the opportunities to use it."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which is the best example of specific feedback?",
+      "options": [
+        "You're a great communicator.",
+        "You need to be more proactive.",
+        "In Tuesday's RFC review you resolved every thread in writing within a day, and the Payments team approved faster because of it.",
+        "Your code is good."
+      ],
+      "answer": "In Tuesday's RFC review you resolved every thread in writing within a day, and the Payments team approved faster because of it.",
+      "explanation": "Situation, behaviour and impact make feedback actionable and repeatable."
+    },
+    {
+      "id": "q6",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "In the support ladder 'I do, you watch' -> 'we do together' -> 'you do, I ______' -> 'you do, I am informed', fill in the missing step.",
+      "accepted_answers": [
+        "review",
+        "Review",
+        "review it"
+      ],
+      "answer": "review",
+      "explanation": "Naming the rung makes the level of support explicit and shows how it will change."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "A staff developer says: 'I delegated the migration to Developer A. I told them to figure it out and not bother me. When it slipped, I rewrote the plan myself and presented it at the demo so leadership would see it was handled.' Identify the problems and propose fixes.",
+      "answer": "Delegation without agreed support or guardrails is abdication; agree on outcome, support rung, decision points, escalation triggers and check-ins up front. When it slipped, coaching should come before rescue unless guardrails were hit; if taking over, explain why and pair rather than replace. Presenting it themselves took the visibility and credit; the developer should present, with the staff developer supporting in the background. Close with a retro and choose the next stretch from what was learned.",
+      "explanation": "Tests the difference between delegation and abdication, and who owns visibility."
+    },
+    {
+      "id": "q8",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: A sign that growing others is working is that you are less of a bottleneck for decisions and reviews in that area.",
+      "answer": true,
+      "explanation": "Independent decision-making by others and reduced reliance on you are key evidence of success."
+    }
+  ]
+}

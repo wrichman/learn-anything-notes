@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "topic": "Shopify Principal Engineer",
+  "topic_slug": "shopify-principal-engineer",
+  "concept_slug": "working-in-a-modular-rails-monolith",
+  "concept_name": "Working in a Modular Rails Monolith",
+  "created": "2026-12-05 14:06:27",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "What best describes a modular monolith?",
+      "options": [
+        "Many small services, each deployed independently",
+        "One deployable application organised into components with explicit public APIs and declared dependencies",
+        "One application with no internal structure, deployed as a single unit",
+        "A monolith that is being rewritten as microservices"
+      ],
+      "answer": "One deployable application organised into components with explicit public APIs and declared dependencies",
+      "explanation": "It shares one repository and deploy, but code is split into components whose boundaries are enforced by tooling and review."
+    },
+    {
+      "id": "q2",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "What does a packwerk dependency check report?",
+      "options": [
+        "Slow database queries in a package",
+        "A constant referenced from a package that has not declared a dependency on the package defining it",
+        "Gems that are out of date",
+        "Tests that do not belong to any package"
+      ],
+      "answer": "A constant referenced from a package that has not declared a dependency on the package defining it",
+      "explanation": "Packwerk statically resolves constant references and compares them with each package's declared dependencies in package.yml."
+    },
+    {
+      "id": "q3",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Your PR fails the dependency check. Which are reasonable fixes? (Select all that apply)",
+      "options": [
+        "Call the other component's public entry point instead of its private model",
+        "Move the code into the component that owns the data",
+        "Publish an event so the dependency points the other way",
+        "Add the violation to the todo file without mentioning it",
+        "Build the class name as a string and call constantize so the checker cannot see it"
+      ],
+      "answer": [
+        "Call the other component's public entry point instead of its private model",
+        "Move the code into the component that owns the data",
+        "Publish an event so the dependency points the other way"
+      ],
+      "explanation": "Silently growing the todo file adds debt, and hiding references from the checker leaves a real but undeclared dependency."
+    },
+    {
+      "id": "q4",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: If the static dependency check passes, there are no undeclared dependencies between components.",
+      "answer": false,
+      "explanation": "Dynamic constant lookup and metaprogramming can hide references from static analysis. A passing check is evidence, not proof."
+    },
+    {
+      "id": "q5",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "In packwerk, each package is a directory containing a file named ______ that declares its dependencies.",
+      "accepted_answers": [
+        "package.yml",
+        "package.yaml",
+        "package yml"
+      ],
+      "answer": "package.yml",
+      "explanation": "package.yml holds settings such as enforce_dependencies and the list of allowed dependencies."
+    },
+    {
+      "id": "q6",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: In a healthy component graph, if orders depends on billing, billing should not also depend on orders.",
+      "answer": true,
+      "explanation": "Cycles mean neither component can change or be understood independently. Break them with events, callbacks or by moving code."
+    },
+    {
+      "id": "q7",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "You need to understand how an order page computes a value. Which starting point is most reliable?",
+      "options": [
+        "Read the database schema top to bottom",
+        "Find the route, then the controller action, then the service or presenter it calls, and read that component's tests",
+        "Ask in a company-wide channel before looking",
+        "Search for the word 'order' across the repository"
+      ],
+      "answer": "Find the route, then the controller action, then the service or presenter it calls, and read that component's tests",
+      "explanation": "Following the request path narrows a huge codebase to the code that matters; tests document the component's real behaviour."
+    },
+    {
+      "id": "q8",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "A PR in the orders component adds `Inventory::StockLevel.where(variant_id: li.variant_id).sum(:available)` inside a loop over line items and adds the resulting violation to orders' todo file 'to unblock CI'. Identify the problems and propose a fix.",
+      "answer": "It reaches into a private model of another component (boundary violation), runs one query per line item (N+1), and hides the violation in the todo file instead of fixing it. Fix: use or ask for a public inventory entry point that takes a batch of variant ids and returns available quantities, declare the dependency on inventory in orders' package.yml with the inventory team's agreement, and add no new todo entries.",
+      "explanation": "Tests recognising boundary violations, preferring public APIs, and treating todo files as debt rather than a fix."
+    }
+  ]
+}

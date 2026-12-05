@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "topic": "Shopify Principal Engineer",
+  "topic_slug": "shopify-principal-engineer",
+  "concept_slug": "merchant-focused-development",
+  "concept_name": "Merchant-Focused Development",
+  "created": "2026-12-05 14:33:18",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which statement is an outcome metric rather than an output?",
+      "options": [
+        "We shipped the bulk fulfil action",
+        "We merged 14 pull requests",
+        "Merchants with more than 100 daily orders now fulfil them 40% faster",
+        "The feature has a new settings page"
+      ],
+      "answer": "Merchants with more than 100 daily orders now fulfil them 40% faster",
+      "explanation": "Outcomes describe a change in the merchant's situation; outputs describe what the team produced."
+    },
+    {
+      "id": "q2",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which are good sources for understanding merchant problems? (Select all that apply)",
+      "options": [
+        "Support tickets and community forum threads for your area",
+        "Research interviews and usability sessions",
+        "Using the product yourself on a test shop",
+        "Assuming your largest merchant represents everyone",
+        "Adoption and usage data"
+      ],
+      "answer": [
+        "Support tickets and community forum threads for your area",
+        "Research interviews and usability sessions",
+        "Using the product yourself on a test shop",
+        "Adoption and usage data"
+      ],
+      "explanation": "Combine qualitative and quantitative signals; merchants vary widely in size and needs."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: New behaviour that changes what buyers see or how money and inventory are handled should usually be opt-in or gradually rolled out for existing merchants.",
+      "answer": true,
+      "explanation": "Existing merchants have habits, workflows and apps that depend on current behaviour; surprises cost them sales and trust."
+    },
+    {
+      "id": "q4",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "Metrics that must not get worse while you improve your primary metric are called ______ metrics.",
+      "accepted_answers": [
+        "guardrail",
+        "guardrails",
+        "Guardrail",
+        "counter",
+        "counter-metrics"
+      ],
+      "answer": "guardrail",
+      "explanation": "Typical guardrails: checkout conversion, error rate, latency, support contact rate, unsubscribe rate."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "You launch two weeks before a major sales peak and read results right after it. What is the main risk?",
+      "options": [
+        "There is no risk; more traffic means better data",
+        "Seasonal effects can swamp or fake the feature's effect, so before/after comparisons are unreliable",
+        "Merchants cannot use features during sales",
+        "The feature flag will expire"
+      ],
+      "answer": "Seasonal effects can swamp or fake the feature's effect, so before/after comparisons are unreliable",
+      "explanation": "Use concurrent cohorts (flag on vs off) or avoid reading across peaks."
+    },
+    {
+      "id": "q6",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Changing the behaviour of a field in the public GraphQL Admin API is an internal detail that only affects your team.",
+      "answer": false,
+      "explanation": "Apps and partners depend on public API behaviour; changes follow the API versioning and deprecation process."
+    },
+    {
+      "id": "q7",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which error message best serves a merchant?",
+      "options": [
+        "Something went wrong.",
+        "Error 422: validation failed.",
+        "We couldn't fulfil 3 orders because they have no shipping address. Add an address or choose local pickup, then try again.",
+        "Please contact support."
+      ],
+      "answer": "We couldn't fulfil 3 orders because they have no shipping address. Add an address or choose local pickup, then try again.",
+      "explanation": "Good errors say what happened, why, and what the merchant can do next."
+    },
+    {
+      "id": "q8",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "A developer's launch note says: 'Low-stock emails are live for all merchants with a fixed threshold of 5. Success: 1.2M emails sent in week one, so merchants clearly love it.' Identify the problems and rewrite the success section.",
+      "answer": "Turning it on for everyone with a fixed threshold ignores made-to-order items, large catalogues, multiple locations and notification fatigue; emails sent is an output, not an outcome, and high volume may indicate spam. Better: opt-in or digest by default with a configurable threshold; primary metric such as fewer stock-out days or faster reorders among opted-in merchants versus a comparable cohort; guardrails such as disable/unsubscribe rate, support tickets and email volume per shop; read results at a set time avoiding peak distortion, and include merchant feedback.",
+      "explanation": "Tests safe defaults, segment awareness and outcome-based measurement."
+    }
+  ]
+}

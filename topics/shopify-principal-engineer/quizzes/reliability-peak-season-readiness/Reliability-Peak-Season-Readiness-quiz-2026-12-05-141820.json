@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "topic": "Shopify Principal Engineer",
+  "topic_slug": "shopify-principal-engineer",
+  "concept_slug": "reliability-peak-season-readiness",
+  "concept_name": "Reliability & Peak-Season Readiness",
+  "created": "2026-12-05 14:18:20",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Last year's peak was 20,000 RPS, growth is forecast at 1.25x, and the team uses a 1.6x safety factor. What is the capacity target?",
+      "options": [
+        "25,000 RPS",
+        "32,000 RPS",
+        "40,000 RPS",
+        "45,000 RPS"
+      ],
+      "answer": "40,000 RPS",
+      "explanation": "20,000 x 1.25 x 1.6 = 40,000."
+    },
+    {
+      "id": "q2",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which components typically do NOT scale out automatically the way stateless web workers do? (Select all that apply)",
+      "options": [
+        "Database primaries and individual shards",
+        "External quotas such as payment-gateway limits",
+        "Queues and their consumers' downstream dependencies",
+        "Stateless web workers behind a load balancer"
+      ],
+      "answer": [
+        "Database primaries and individual shards",
+        "External quotas such as payment-gateway limits",
+        "Queues and their consumers' downstream dependencies"
+      ],
+      "explanation": "Stateful tiers and third-party limits are usually the binding constraints at peak."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: The sustained capacity from a load test is the highest load reached before the system starts returning errors.",
+      "answer": false,
+      "explanation": "Sustained capacity is the highest load that meets all SLOs, including latency; p99 often breaches well before errors appear."
+    },
+    {
+      "id": "q4",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "A planned exercise where a team injects a realistic failure and practises detection and mitigation is called a ______.",
+      "accepted_answers": [
+        "game day",
+        "gameday",
+        "game-day",
+        "Game Day"
+      ],
+      "answer": "game day",
+      "explanation": "Game days test alerts, runbooks, levers and people, then produce follow-up fixes."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Scenario: fleet-wide DB utilization at last peak was 35%, but one shard hosting a very large merchant hit 95%. What does this most directly tell you?",
+      "options": [
+        "The fleet is over-provisioned and should be shrunk",
+        "Per-shard headroom, not fleet averages, is the real constraint for hot shops",
+        "The load test was invalid",
+        "Caching will not help"
+      ],
+      "answer": "Per-shard headroom, not fleet averages, is the real constraint for hot shops",
+      "explanation": "Flash sales concentrate load; check the hottest shard's share of load against its ceiling."
+    },
+    {
+      "id": "q6",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "The tier with the lowest maximum throughput on a request path is called the ______ constraint.",
+      "accepted_answers": [
+        "binding",
+        "Binding",
+        "limiting",
+        "bottleneck"
+      ],
+      "answer": "binding",
+      "explanation": "The binding (limiting) constraint sets real capacity no matter how much headroom other tiers have."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "A readiness plan says: 'We have autoscaling, so we skipped load testing. Our fleet averaged 30% CPU last peak. We will ship the new inventory sync the week before Black Friday and handle any issues on the day.' Identify the problems and propose fixes.",
+      "answer": "Autoscaling does not cover databases, shards, queues or external quotas; run stepped, realistic flash-sale load tests and derive sustained capacity against SLOs. Average CPU hides hot shards and hot paths; check per-shard and per-path peaks against a target of last peak x growth x safety factor. Shipping a large change the week before peak adds risk; ship earlier behind a flag or defer past the change freeze. 'Handle issues on the day' lacks levers and rehearsal; prepare degradation levers (throttles, flags to defer non-critical work), runbooks and run a game day.",
+      "explanation": "Tests the full readiness loop: target, binding constraint, load tests, game days, change freeze."
+    },
+    {
+      "id": "q8",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Per-shop throttling is a useful degradation lever because one viral product on one shop can exceed forecasts.",
+      "answer": true,
+      "explanation": "Isolating and throttling a hot shop protects other merchants on the same shard or infrastructure."
+    }
+  ]
+}

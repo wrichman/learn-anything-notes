@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "topic": "Shopify Principal Engineer",
+  "topic_slug": "shopify-principal-engineer",
+  "concept_slug": "writing-technical-proposals",
+  "concept_name": "Writing Technical Proposals",
+  "created": "2026-12-05 14:10:45",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "What should the first section of a technical proposal (RFC) contain?",
+      "options": [
+        "The full history of the system",
+        "A stand-alone summary of the problem, proposal, decision needed and deadline",
+        "The detailed database schema",
+        "A list of everyone who has worked on the code"
+      ],
+      "answer": "A stand-alone summary of the problem, proposal, decision needed and deadline",
+      "explanation": "Many reviewers read only the summary; it must let them understand and act on the decision."
+    },
+    {
+      "id": "q2",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which practices make an 'alternatives considered' section credible? (Select all that apply)",
+      "options": [
+        "Including 'do nothing' with its real cost",
+        "Comparing options on the same criteria",
+        "Stating each alternative as its strongest advocate would",
+        "Rejecting options as 'too complex' without detail",
+        "Listing only options that are clearly worse"
+      ],
+      "answer": [
+        "Including 'do nothing' with its real cost",
+        "Comparing options on the same criteria",
+        "Stating each alternative as its strongest advocate would"
+      ],
+      "explanation": "Strawmen and vague rejections signal that the decision was made before the analysis."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: In async review, if no one objects within the review window, the proposal can be treated as approved by all named approvers.",
+      "answer": false,
+      "explanation": "Silence is not approval. Named approvers should explicitly approve; follow up directly with anyone who has not responded."
+    },
+    {
+      "id": "q4",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "Presenting an opposing option in its strongest, most charitable form before rejecting it is called ______.",
+      "accepted_answers": [
+        "steelmanning",
+        "steelman",
+        "steel-manning",
+        "steel manning"
+      ],
+      "answer": "steelmanning",
+      "explanation": "The opposite of a strawman; it builds reviewer trust and tests your own reasoning."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Scenario: an RFC thread between two senior reviewers has gone back and forth eight times without converging. What is the best next step?",
+      "options": [
+        "Ignore the thread and merge the proposal",
+        "Hold a short call with the people involved, then write the outcome and rationale back into the doc",
+        "Ask the whole company to vote",
+        "Delete the thread to keep the doc clean"
+      ],
+      "answer": "Hold a short call with the people involved, then write the outcome and rationale back into the doc",
+      "explanation": "Synchronous time is useful for deadlocks, but the decision must be recorded in writing for absent readers."
+    },
+    {
+      "id": "q6",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "A good RFC ends with a decision ______ that records who decided what, when, and what changed after review.",
+      "accepted_answers": [
+        "log",
+        "record",
+        "Log"
+      ],
+      "answer": "log",
+      "explanation": "The decision log lets future readers understand what was actually decided and why."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "An RFC says: 'Goal: make checkout faster. Proposal: rewrite the tax calculation code. Alternatives: none, this is clearly the best approach. Rollout: ship to all shops on Monday. Reviewers: anyone.' Identify the problems and propose fixes.",
+      "answer": "Goal is not measurable; set a target such as p99 tax calculation latency under N ms at peak-like load and name non-goals. No alternatives; add do nothing, targeted fixes (caching, fixing slow paths) and the rewrite, compared on shared criteria with concrete rejection reasons. Big-bang rollout is risky; use a feature flag, percentage rollout, fallback to old path, and go/no-go metrics, and avoid peak season. Reviewers must be named with roles (owners of affected components as approvers), with a review window and decision date.",
+      "explanation": "Tests measurable goals, real alternatives, incremental rollout and a designed review process."
+    },
+    {
+      "id": "q8",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Saying what evidence would change your recommendation is a useful addition to an alternatives section.",
+      "answer": true,
+      "explanation": "It turns review into a discussion about evidence and thresholds instead of positions."
+    }
+  ]
+}

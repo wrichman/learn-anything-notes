@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "topic": "Shopify Principal Engineer",
+  "topic_slug": "shopify-principal-engineer",
+  "concept_slug": "platform-api-design",
+  "concept_name": "Platform & API Design",
+  "created": "2026-12-05 14:40:50",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which change to a public GraphQL schema is generally safe for existing clients?",
+      "options": [
+        "Renaming a field",
+        "Adding a new nullable output field",
+        "Adding a required argument to an existing field",
+        "Changing an output field from non-null to nullable"
+      ],
+      "answer": "Adding a new nullable output field",
+      "explanation": "Existing queries do not request the new field, so they are unaffected; the others break existing calls or guarantees."
+    },
+    {
+      "id": "q2",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which are elements of a good deprecation process? (Select all that apply)",
+      "options": [
+        "Ship the replacement before or with the deprecation",
+        "Mark the field @deprecated with a reason pointing to the replacement",
+        "Track per-client usage of the deprecated field and reach out to heavy users",
+        "Remove the field in the very next release",
+        "Change the field's meaning instead of adding a new one"
+      ],
+      "answer": [
+        "Ship the replacement before or with the deprecation",
+        "Mark the field @deprecated with a reason pointing to the replacement",
+        "Track per-client usage of the deprecated field and reach out to heavy users"
+      ],
+      "explanation": "Clients need a replacement, notice, data-driven outreach and at least a full support window."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Because GraphQL clients choose their fields, a GraphQL API never needs a versioning or deprecation policy.",
+      "answer": false,
+      "explanation": "Removing, renaming, retyping or changing the meaning of fields still breaks clients."
+    },
+    {
+      "id": "q4",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "Mutation payloads should return the changed object plus a structured list of ______ so clients can handle validation failures without parsing strings.",
+      "accepted_answers": [
+        "userErrors",
+        "user errors",
+        "UserErrors",
+        "errors"
+      ],
+      "answer": "userErrors",
+      "explanation": "Structured errors with field path, code and message are a key developer-experience pattern."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Scenario: versions are released quarterly and each is supported for 12 months. A field is deprecated in version 2026-04 and its replacement also ships in 2026-04. Clients pinned to 2026-04 can use the deprecated field until when?",
+      "options": [
+        "2026-07",
+        "2026-10",
+        "2027-04",
+        "Forever"
+      ],
+      "answer": "2027-04",
+      "explanation": "Version 2026-04 is supported for 12 months after release; the field can be removed in a later version, but clients pinned to 2026-04 keep it until that version's support ends."
+    },
+    {
+      "id": "q6",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "Lists that can grow without bound should be exposed with ______-based pagination (connections with first/after).",
+      "accepted_answers": [
+        "cursor",
+        "Cursor",
+        "cursor-based"
+      ],
+      "answer": "cursor",
+      "explanation": "Cursor-based connections are stable under inserts and keep query cost bounded."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "A proposed schema: 'type Order { line_items_rows: [LineItemRow!]! } type Mutation { updateOrder(id: ID!, note: String!, tags: [String!]!): Boolean }'. A follow-up change will make Order.totalPrice exclude tax, keeping the same field. Identify the problems and propose fixes.",
+      "answer": "line_items_rows is table-shaped, snake_case and an unbounded non-null list; use a paginated connection like lineItems(first:, after:) with domain naming. updateOrder returns Boolean with no errors and requires all fields; use a specific mutation (e.g. orderUpdate(input: OrderInput!)) returning a payload with the order and userErrors, with optional fields in the input. Changing totalPrice semantics is breaking even with the same type; add a new field (e.g. totalPriceExcludingTax or a clearly named variant), deprecate the old one with a reason, and remove it only after the support window.",
+      "explanation": "Tests domain modelling, pagination, mutation shape and semantic breaking changes."
+    },
+    {
+      "id": "q8",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Cost-based rate limiting helps a public GraphQL API protect itself from clients issuing very expensive queries.",
+      "answer": true,
+      "explanation": "Calculating query cost and limiting by it keeps one client from consuming disproportionate capacity."
+    }
+  ]
+}

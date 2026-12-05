@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "topic": "Amazon Principal Engineer",
+  "topic_slug": "amazon-principal-engineer",
+  "concept_slug": "multi-year-technical-strategy-tenets",
+  "concept_name": "Multi-Year Technical Strategy & Tenets",
+  "created": "2026-12-05 14:22:08",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which of these is the strongest tenet?",
+      "options": [
+        "We build high-quality, scalable systems",
+        "We value our customers",
+        "We accept a delayed launch rather than add a new single point of failure to the order path",
+        "We use best practices"
+      ],
+      "answer": "We accept a delayed launch rather than add a new single point of failure to the order path",
+      "explanation": "A useful tenet takes a side on a real tradeoff; a reasonable team could hold the opposite view."
+    },
+    {
+      "id": "q2",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which properties make tenets effective? (Select all that apply)",
+      "options": [
+        "Few in number",
+        "Ranked, so conflicts are resolved by order",
+        "Opinionated enough to decide tradeoffs",
+        "Phrased so that nobody could disagree",
+        "Fixed forever once written"
+      ],
+      "answer": [
+        "Few in number",
+        "Ranked, so conflicts are resolved by order",
+        "Opinionated enough to decide tradeoffs"
+      ],
+      "explanation": "Tenets should be revisited deliberately when the business changes; universal agreement usually means the tenet decides nothing."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Each phase of a multi-year roadmap should deliver value on its own, even if later phases are cancelled.",
+      "answer": true,
+      "explanation": "Phases that only pay off at the end are fragile to reprioritization and leave half-finished migrations."
+    },
+    {
+      "id": "q4",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "A pre-agreed condition under which a strategic bet is stopped is called a ______ criterion.",
+      "accepted_answers": [
+        "kill",
+        "Kill",
+        "stop",
+        "exit"
+      ],
+      "answer": "kill",
+      "explanation": "Kill criteria prevent bets from turning into sunk-cost commitments."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "How should cheap reversible experiments and expensive irreversible commitments be sequenced?",
+      "options": [
+        "Irreversible commitments first, to lock in direction",
+        "Experiments first, to reduce uncertainty before irreversible commitments",
+        "In parallel, always",
+        "Order doesn't matter if the target architecture is clear"
+      ],
+      "answer": "Experiments first, to reduce uncertainty before irreversible commitments",
+      "explanation": "Buy information cheaply before making hard-to-reverse decisions such as data model or public API changes."
+    },
+    {
+      "id": "q6",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: A strategy that adds new initiatives but names nothing the organization will stop doing is a complete strategy.",
+      "answer": false,
+      "explanation": "Strategy is choice; without a stop list it is a wish list competing for the same people."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "A strategy doc says: 'Tenets: quality, speed, security. Plan: rewrite all services onto the new platform over 3 years; benefits arrive at completion. The old system was poorly designed and will be retired. No alternatives were considered because the new platform is clearly better.' Identify the problems and how to fix them.",
+      "answer": "Tenets are labels, unranked and take no side; rewrite as a few ranked, opinionated statements. Value only at the end makes the plan fragile; restructure into phases that each deliver value, with an early reversible pilot and kill criteria. Dismissing the old system ignores 'respect what came before' and alienates its owners; explain what constraints have changed. No alternatives or hedge: add 'why not' FAQs and keep a fallback viable until the riskiest assumption is tested. Also add what the org will stop doing.",
+      "explanation": "Tests the main elements of a principal-level strategy narrative."
+    },
+    {
+      "id": "q8",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Why do Principal engineers write tenets rather than approve every design personally?",
+      "options": [
+        "Approval meetings are discouraged at Amazon",
+        "Tenets let many teams make consistent decisions without the Principal in the room, which scales",
+        "Tenets are required by the promotion process",
+        "Tenets replace the need for design reviews"
+      ],
+      "answer": "Tenets let many teams make consistent decisions without the Principal in the room, which scales",
+      "explanation": "Org-wide direction scales through written principles and mechanisms, not personal approval."
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "topic": "Amazon Principal Engineer",
+  "topic_slug": "amazon-principal-engineer",
+  "concept_slug": "mechanisms-over-good-intentions",
+  "concept_name": "Mechanisms Over Good Intentions",
+  "created": "2026-12-05 14:39:15",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which three parts make up a complete mechanism as publicly described in AWS material? (Select all that apply)",
+      "options": [
+        "Tool",
+        "Adoption",
+        "Inspection",
+        "Reminder email",
+        "Executive sponsor"
+      ],
+      "answer": [
+        "Tool",
+        "Adoption",
+        "Inspection"
+      ],
+      "explanation": "A tool converts input to output, adoption gets it used, and inspection checks and improves it in a loop."
+    },
+    {
+      "id": "q2",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which COE action item is a mechanism rather than a good intention?",
+      "options": [
+        "Engineers should double-check config values before deploying",
+        "Hold a team meeting to emphasize the importance of timeouts",
+        "Add schema validation to the config pipeline, enabled by default, with violations reported in the weekly ops review",
+        "Write a wiki page on config best practices"
+      ],
+      "answer": "Add schema validation to the config pipeline, enabled by default, with violations reported in the weekly ops review",
+      "explanation": "It has a tool (validation), adoption (default in pipeline) and inspection (weekly review); the others rely on memory."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: A one-time cleanup campaign that fixes all existing missing alarms is a mechanism.",
+      "answer": false,
+      "explanation": "Without a default or gate preventing new gaps, the problem regresses; a campaign is an event, not a repeating process."
+    },
+    {
+      "id": "q4",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "The publicly described Amazon saying is: 'Good intentions don't work, ______ do.'",
+      "accepted_answers": [
+        "mechanisms",
+        "Mechanisms",
+        "mechanism"
+      ],
+      "answer": "mechanisms",
+      "explanation": "People's intentions are sincere but unreliable at scale; mechanisms make the behavior repeatable."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "A dashboard built six months ago has almost no users. Which part of the mechanism most likely failed?",
+      "options": [
+        "The tool's data accuracy",
+        "Adoption and inspection: it is not in anyone's workflow and no forum reviews it",
+        "The dashboard's color scheme",
+        "Nothing; dashboards are mechanisms by definition"
+      ],
+      "answer": "Adoption and inspection: it is not in anyone's workflow and no forum reviews it",
+      "explanation": "A tool nobody uses or reviews is decoration; integrate it into existing workflows and reviews, or retire it."
+    },
+    {
+      "id": "q6",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which is an output metric for a 'default timeouts in the shared client' mechanism?",
+      "options": [
+        "Percentage of services on the new client version",
+        "Number of engineers trained",
+        "Number of Sev-2s caused by missing or infinite timeouts per quarter",
+        "Number of wiki page views"
+      ],
+      "answer": "Number of Sev-2s caused by missing or infinite timeouts per quarter",
+      "explanation": "Adoption percentage is an input metric; the outcome you care about is fewer timeout-related incidents."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "A principal announces: 'New mechanism: every team must complete a 40-item launch checklist, enforced by a hard block on all deployments, effective Monday, no exceptions. I will personally review every checklist.' Identify the problems and redesign it.",
+      "answer": "No data on which risks matter; a 40-item checklist imposes high cost on every deploy; hard blocking for everything with no exception path invites workarounds; no pilot; personal review by one principal does not scale and dies when they leave. Redesign: target the few highest-risk items shown by incident data, automate checks into the pipeline as defaults, use hard gates only for high-risk properties with a time-limited owner-approved exception, pilot with 1-2 teams, attach inspection to the existing weekly ops review, hand ownership to a team, and measure outcome metrics.",
+      "explanation": "Tests the complete mechanism loop plus cost, scaling and ownership."
+    },
+    {
+      "id": "q8",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Mechanisms that no longer pay their way should be simplified or retired.",
+      "answer": true,
+      "explanation": "Every mechanism taxes teams' time; inspection should also identify mechanisms to remove."
+    }
+  ]
+}

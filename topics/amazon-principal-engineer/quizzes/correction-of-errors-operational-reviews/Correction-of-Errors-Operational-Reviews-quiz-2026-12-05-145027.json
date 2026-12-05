@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "topic": "Amazon Principal Engineer",
+  "topic_slug": "amazon-principal-engineer",
+  "concept_slug": "correction-of-errors-operational-reviews",
+  "concept_name": "Correction of Errors & Operational Reviews",
+  "created": "2026-12-05 14:50:27",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "A COE concludes: 'Root cause: the engineer ran the wrong command.' What is wrong with this?",
+      "options": [
+        "Nothing; it identifies the cause clearly",
+        "It stops at human error instead of asking why the system allowed one command to cause the impact",
+        "It should name the engineer",
+        "COEs should not include a root cause"
+      ],
+      "answer": "It stops at human error instead of asking why the system allowed one command to cause the impact",
+      "explanation": "COEs are blameless and mechanism-focused: the cause is whatever permitted the error to reach customers."
+    },
+    {
+      "id": "q2",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which are strong COE action items? (Select all that apply)",
+      "options": [
+        "Add schema validation that rejects a cache TTL of 0",
+        "Remind engineers to be careful with config changes",
+        "Route config changes through the staged deployment pipeline with automatic rollback",
+        "Add an alarm on cache hit rate below 80% for 3 minutes",
+        "Hold a meeting to discuss being more careful"
+      ],
+      "answer": [
+        "Add schema validation that rejects a cache TTL of 0",
+        "Route config changes through the staged deployment pipeline with automatic rollback",
+        "Add an alarm on cache hit rate below 80% for 3 minutes"
+      ],
+      "explanation": "Mechanisms (eliminate, automate, detect) work; good intentions do not."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: The five whys technique requires exactly five questions in a single chain.",
+      "answer": false,
+      "explanation": "Ask why until you reach changeable causes, and branch when there are multiple contributing causes."
+    },
+    {
+      "id": "q4",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Rank by strength, strongest first: (a) document in runbook, (b) eliminate the hazard, (c) add an alarm, (d) automate a guard.",
+      "options": [
+        "a, c, d, b",
+        "b, d, c, a",
+        "d, b, a, c",
+        "c, b, d, a"
+      ],
+      "answer": "b, d, c, a",
+      "explanation": "Eliminate > automate a guard > detect faster > document > train."
+    },
+    {
+      "id": "q5",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "A commonly quoted Amazon phrase: 'Good intentions don't work, ______ do.'",
+      "accepted_answers": [
+        "mechanisms",
+        "Mechanisms",
+        "mechanism"
+      ],
+      "answer": "mechanisms",
+      "explanation": "A mechanism is a complete process (tool, adoption, inspection) that produces the desired behaviour without relying on vigilance."
+    },
+    {
+      "id": "q6",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Weekly availability is 99,700,000 good requests out of 100,000,000. What is availability?",
+      "options": [
+        "99.97%",
+        "99.7%",
+        "99.07%",
+        "97%"
+      ],
+      "answer": "99.7%",
+      "explanation": "99,700,000 / 100,000,000 = 0.997 = 99.7%, i.e. 300,000 failed requests."
+    },
+    {
+      "id": "q7",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: In a weekly ops review, a metric that is still within target but worsening every week deserves discussion.",
+      "answer": true,
+      "explanation": "Trends predict incidents; investigating before the breach is far cheaper."
+    },
+    {
+      "id": "q8",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "Critique this COE excerpt: 'Impact: some customers had issues for a while. Root cause: bad deploy. Action items: 1) Team to be more careful when deploying. 2) Improve monitoring. 3) Write better tests. Owner: team. Due: ASAP.'",
+      "answer": "Impact is unquantified: give percentage of requests or customers affected, duration, Region and customer-visible symptom. 'Bad deploy' is a trigger, not a mechanism: the five whys should explain why the deploy was bad, why it was not caught by tests or canaries, why it reached all hosts, and why detection and mitigation took as long as they did. Action items rely on carefulness or are vague; replace with specific mechanisms (e.g. enable one-AZ-first staged rollout with automatic rollback on alarm; add an alarm on X with a 3-minute window; add a load test for connection-pool settings). Each needs a single named owner, a due date, a definition of done and verification, plus a generalisation item for other services.",
+      "explanation": "Tests quantified impact, mechanism-level analysis and strong, owned, dated action items."
+    }
+  ]
+}

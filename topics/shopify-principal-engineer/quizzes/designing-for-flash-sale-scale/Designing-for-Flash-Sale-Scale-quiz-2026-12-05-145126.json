@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "topic": "Shopify Principal Engineer",
+  "topic_slug": "shopify-principal-engineer",
+  "concept_slug": "designing-for-flash-sale-scale",
+  "concept_name": "Designing for Flash-Sale Scale",
+  "created": "2026-12-05 14:51:26",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "What is the main benefit of grouping shops into isolated pods?",
+      "options": [
+        "It makes every query faster",
+        "It bounds the blast radius: a failing or overloaded pod affects only its shops",
+        "It removes the need for caching",
+        "It lets one shop spread across all databases"
+      ],
+      "answer": "It bounds the blast radius: a failing or overloaded pod affects only its shops",
+      "explanation": "Tenant sharding isolates failures and load; each shop lives in exactly one pod."
+    },
+    {
+      "id": "q2",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Sharding by shop id solves the hot-spot problem caused by one merchant's flash sale.",
+      "answer": false,
+      "explanation": "All of a hot shop's traffic still lands on one pod and often one inventory row; it needs per-shop limits, admission control and caching."
+    },
+    {
+      "id": "q3",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which inventory update cannot oversell under heavy concurrency?",
+      "options": [
+        "Read available, check it in Ruby, then save available - 1",
+        "UPDATE inventory SET available = available - 1 WHERE id = ? AND available >= 1, and check the affected row count",
+        "Decrement in a background job after the order is placed",
+        "Cache the available count and decrement the cache only"
+      ],
+      "answer": "UPDATE inventory SET available = available - 1 WHERE id = ? AND available >= 1, and check the affected row count",
+      "explanation": "The conditional update is atomic in the database; read-then-write races between concurrent buyers."
+    },
+    {
+      "id": "q4",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "At 40,000 RPS, a cache hit rate of 95% sends ______ requests per second to the database.",
+      "accepted_answers": [
+        "2000",
+        "2,000",
+        "2k",
+        "2 000"
+      ],
+      "answer": "2000",
+      "explanation": "40,000 x (1 - 0.95) = 2,000. At 80% it would be 8,000, four times as many."
+    },
+    {
+      "id": "q5",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which work should usually move out of the synchronous checkout request into background queues? (Select all that apply)",
+      "options": [
+        "Order confirmation emails",
+        "Webhooks to apps",
+        "Analytics events",
+        "Payment authorisation the buyer is waiting for",
+        "Fulfilment requests to a warehouse"
+      ],
+      "answer": [
+        "Order confirmation emails",
+        "Webhooks to apps",
+        "Analytics events",
+        "Fulfilment requests to a warehouse"
+      ],
+      "explanation": "Keep only what the buyer must wait for (payment, inventory, order record) in the request."
+    },
+    {
+      "id": "q6",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Checkout for a shop can complete 300 orders per second, but 15,000 buyers click 'Buy' in the same second. What is the best approach?",
+      "options": [
+        "Let everyone in and rely on timeouts",
+        "Admit buyers at a sustainable rate through a queue or waiting room, with a modest burst",
+        "Add more app servers and hope the database keeps up",
+        "Disable checkout until traffic drops"
+      ],
+      "answer": "Admit buyers at a sustainable rate through a queue or waiting room, with a modest burst",
+      "explanation": "Admission control protects the database and neighbours and gives buyers a predictable, fair experience."
+    },
+    {
+      "id": "q7",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Invalidating many hot cache keys at the moment a sale starts can cause a stampede of database reads.",
+      "answer": true,
+      "explanation": "Mitigate with request coalescing, serve-stale-while-revalidate, scheduled changes and pre-warming."
+    },
+    {
+      "id": "q8",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "A design for a product drop says: 'We will autoscale app servers to 5x. Inventory: load the product, check available > 0, then save available - 1. Emails and webhooks are sent inline so buyers get confirmation immediately. The cache is cleared when the sale starts so prices are correct.' Identify the problems and propose fixes.",
+      "answer": "App servers are rarely the bottleneck; the database, connection pool, the single inventory row and downstream dependencies are, so add admission control and per-shop limits. Read-then-write inventory oversells under concurrency; use an atomic conditional update or reservations. Inline emails and webhooks lengthen and endanger checkout; move them to idempotent background jobs on separate queues. Clearing the cache at sale start causes a stampede; schedule price changes, pre-warm caches, coalesce rebuilds and serve stale briefly. Also add circuit breakers and a degradation order to protect other shops on the pod.",
+      "explanation": "Tests the main flash-sale failure modes and the standard patterns that address them."
+    }
+  ]
+}

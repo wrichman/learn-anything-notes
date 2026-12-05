@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "topic": "Amazon Principal Engineer",
+  "topic_slug": "amazon-principal-engineer",
+  "concept_slug": "building-a-promotion-case",
+  "concept_name": "Building a Promotion Case",
+  "created": "2026-12-05 14:15:30",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "What should a promotion case primarily be measured against?",
+      "options": [
+        "The candidate's own performance last year",
+        "The published expectations for the target level",
+        "The output of other engineers on the same team",
+        "The number of features shipped"
+      ],
+      "answer": "The published expectations for the target level",
+      "explanation": "Promotion asks whether you already operate at the next level, so the guideline for that level is the yardstick."
+    },
+    {
+      "id": "q2",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which items are typically strong L5 to L6 evidence? (Select all that apply)",
+      "options": [
+        "Framing and driving an ambiguous problem that spans several teams",
+        "Writing a design that other engineers built on",
+        "Shipping twice as many features as teammates at the same scope",
+        "Measurably raising the engineering practices of people around you",
+        "Working long hours during peak"
+      ],
+      "answer": [
+        "Framing and driving an ambiguous problem that spans several teams",
+        "Writing a design that other engineers built on",
+        "Measurably raising the engineering practices of people around you"
+      ],
+      "explanation": "Scope, ambiguity and influence define the step; volume and effort at the current scope do not."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Promotion is best understood as a reward for strong performance in the current role.",
+      "answer": false,
+      "explanation": "It is a judgment that you are already performing at the next level, sustained over time."
+    },
+    {
+      "id": "q4",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "A senior person who uses their own credibility to advocate for you and put you on visible problems is a ______ (as opposed to a mentor, who advises).",
+      "accepted_answers": [
+        "sponsor",
+        "Sponsor",
+        "sponsors"
+      ],
+      "answer": "sponsor",
+      "explanation": "Mentors advise; sponsors advocate. Sponsorship follows trust built through visible, high-quality work."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which feedback provider is likely to carry the most weight for an L6 case?",
+      "options": [
+        "A close L4 teammate who sits next to you",
+        "A senior engineer on a partner team who reviewed your cross-team design",
+        "A director who has heard good things about you but not seen your work",
+        "A former manager from three years ago"
+      ],
+      "answer": "A senior engineer on a partner team who reviewed your cross-team design",
+      "explanation": "Reviewers weigh direct, specific observation from people at or above the target level, especially cross-team."
+    },
+    {
+      "id": "q6",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: A strong case should include one line of evidence for every Leadership Principle.",
+      "answer": false,
+      "explanation": "Deep evidence on the most relevant principles beats a shallow checklist; showing tradeoffs between principles is stronger still."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "A draft case says: 'Showed great Ownership and Bias for Action. Improved reliability a lot. Always available on weekends. Everyone on the team will vouch for me.' Rewrite the approach so it becomes decision-grade evidence.",
+      "answer": "Replace labels with a specific example: the scope (which systems/teams), the problem framed, the actions personally taken, a measured result with before/after numbers and dates, and the LPs shown through those actions. Drop effort claims (weekends) unless they produced an outcome or mechanism. Name specific feedback providers who saw the work, including senior and cross-team engineers, rather than 'everyone'.",
+      "explanation": "Tests turning adjectives and effort into scoped, measured, attributable evidence."
+    },
+    {
+      "id": "q8",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "When is the best time to ask your manager for a gap analysis against the next level?",
+      "options": [
+        "Right before the promotion cycle closes",
+        "After you are told you were not promoted",
+        "Months in advance, so you can pick work that closes the gaps",
+        "Never; it signals you are impatient"
+      ],
+      "answer": "Months in advance, so you can pick work that closes the gaps",
+      "explanation": "Gaps are closed by choosing the right work; that takes time, so find them early."
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "topic": "Shopify Principal Engineer",
+  "topic_slug": "shopify-principal-engineer",
+  "concept_slug": "developer-productivity-engineering-culture",
+  "concept_name": "Developer Productivity & Engineering Culture",
+  "created": "2026-12-05 14:38:47",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "A test suite runs on 40 parallel shards. What mainly determines the CI wall time?",
+      "options": [
+        "The average shard duration",
+        "The slowest shard plus fixed setup time",
+        "The number of test files",
+        "The fastest shard"
+      ],
+      "answer": "The slowest shard plus fixed setup time",
+      "explanation": "Parallel runs finish when the slowest shard finishes, so balancing by duration and cutting setup matter most."
+    },
+    {
+      "id": "q2",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which are effective ways to reduce CI time without losing safety? (Select all that apply)",
+      "options": [
+        "Balance shards by historical test duration",
+        "Cache dependencies and database setup",
+        "Run change-based test selection with a full-suite backstop on main",
+        "Delete the slowest integration tests for critical checkout flows",
+        "Automatically retry every failure three times and hide the retries"
+      ],
+      "answer": [
+        "Balance shards by historical test duration",
+        "Cache dependencies and database setup",
+        "Run change-based test selection with a full-suite backstop on main"
+      ],
+      "explanation": "Deleting critical coverage and hiding retries trade speed for safety and trust."
+    },
+    {
+      "id": "q3",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "200 tests each flake independently at 0.1%. Approximately what share of builds is spuriously red?",
+      "options": [
+        "0.1%",
+        "2%",
+        "18%",
+        "50%"
+      ],
+      "answer": "18%",
+      "explanation": "1 - 0.999^200 is about 0.18. Small per-test flake rates compound across many tests."
+    },
+    {
+      "id": "q4",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "The supported default path for a common developer task, bundling templates, libraries, CI and observability, is often called a paved ______.",
+      "accepted_answers": [
+        "road",
+        "Road",
+        "path",
+        "roads"
+      ],
+      "answer": "road",
+      "explanation": "Paved roads make the safe way the easy way, while still allowing justified off-road choices."
+    },
+    {
+      "id": "q5",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Ranking developers by pull requests merged per week is a reliable productivity measure.",
+      "answer": false,
+      "explanation": "Individual activity metrics are easy to game and discourage review, mentoring and simplification; use system-level metrics plus surveys."
+    },
+    {
+      "id": "q6",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "Deployment frequency, lead time for changes, change failure rate and time to restore service are the four ______ metrics.",
+      "accepted_answers": [
+        "DORA",
+        "dora",
+        "Dora"
+      ],
+      "answer": "DORA",
+      "explanation": "DORA metrics describe delivery performance at the system level."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "A platform team announces: 'All teams must use the new job template by next month. CI is slow, so we are enabling automatic retries of failed tests up to 3 times. Success will be measured by number of teams migrated.' Identify the problems and propose fixes.",
+      "answer": "Mandating adoption without understanding why teams left breeds workarounds; treat the template as a product, gather requirements, keep it current, provide migration tooling, and mandate only where divergence creates real risk. Blind auto-retry hides real intermittent bugs and erodes trust; at most allow a limited retry that reports flakes, then quarantine flaky tests with owners and fix root causes; address speed via shard balancing, caching and test selection. 'Teams migrated' is activity; measure outcomes such as CI p50/p90, spurious red rate, change failure rate and developer satisfaction.",
+      "explanation": "Tests paved-road thinking, flake handling and outcome-based measurement."
+    },
+    {
+      "id": "q8",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Enforced component boundaries in a modular monolith can make change-based test selection more reliable.",
+      "answer": true,
+      "explanation": "Explicit, checked dependencies between components give an accurate graph of what a change can affect."
+    }
+  ]
+}

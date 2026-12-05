@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "topic": "Amazon Principal Engineer",
+  "topic_slug": "amazon-principal-engineer",
+  "concept_slug": "interviewing-raising-the-bar",
+  "concept_name": "Interviewing & Raising the Bar",
+  "created": "2026-12-05 14:04:12",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Why are behavioral interview questions usually framed as 'Tell me about a time you...' rather than 'What would you do if...'?",
+      "options": [
+        "Hypothetical questions are not allowed in structured interviews",
+        "Specific past behavior is a better predictor and is harder to answer with a rehearsed, generic response",
+        "Past-behavior questions are shorter and save interview time",
+        "Hypothetical questions only work for junior candidates"
+      ],
+      "answer": "Specific past behavior is a better predictor and is harder to answer with a rehearsed, generic response",
+      "explanation": "Real events can be probed for specifics (data, individual actions, outcomes); hypotheticals invite idealized answers."
+    },
+    {
+      "id": "q2",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which of the following belong in decision-grade written interview feedback? (Select all that apply)",
+      "options": [
+        "A clear vote and the level assessed",
+        "Specific evidence of what the candidate said and did",
+        "Competencies where you got no signal",
+        "Your impression of whether the candidate would be fun to work with",
+        "A summary of what other interviewers said"
+      ],
+      "answer": [
+        "A clear vote and the level assessed",
+        "Specific evidence of what the candidate said and did",
+        "Competencies where you got no signal"
+      ],
+      "explanation": "Feedback should be independent, evidence-based and explicit about gaps. Likeability is not a principle, and feedback is written before seeing others' notes."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: If four of five interviewers vote Hire, the debrief should hire regardless of the fifth interviewer's evidence.",
+      "answer": false,
+      "explanation": "The decision weighs evidence, not vote counts. One well-evidenced concern can outweigh several weakly supported Hire votes."
+    },
+    {
+      "id": "q4",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "The trained interviewer from outside the hiring team who is accountable for the hiring bar in an Amazon loop is publicly called the ______.",
+      "accepted_answers": [
+        "Bar Raiser",
+        "bar raiser",
+        "BarRaiser",
+        "Bar-Raiser"
+      ],
+      "answer": "Bar Raiser",
+      "explanation": "Amazon publicly describes the Bar Raiser program: an independent interviewer who coaches, leads the debrief and can block a hire."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "A candidate's story uses 'we' throughout. After three probes you still cannot identify their personal contribution. What should your feedback say?",
+      "options": [
+        "Credit them with the team's result since they were on the team",
+        "Leave the story out of your feedback entirely",
+        "State that individual contribution could not be isolated after probing, as a concern on the relevant principle",
+        "Vote Strong No Hire because they were evasive"
+      ],
+      "answer": "State that individual contribution could not be isolated after probing, as a concern on the relevant principle",
+      "explanation": "Record the observation precisely without over-crediting or over-penalizing; the debrief can weigh it."
+    },
+    {
+      "id": "q6",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "The common Situation, Task, Action, Result scaffold for behavioral answers is abbreviated ______.",
+      "accepted_answers": [
+        "STAR",
+        "star",
+        "S.T.A.R."
+      ],
+      "answer": "STAR",
+      "explanation": "STAR structures the answer; the signal comes from follow-up probes beyond it."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "Feedback reads: 'Vote: Inclined Hire. Very smart, clearly senior, great culture fit, reminded me of our best engineer. Didn't really dig into the design but I think they'd figure it out.' Identify the problems and rewrite the approach.",
+      "answer": "Problems: hedged 'inclined' vote that defers the decision; adjectives instead of evidence ('smart', 'senior'); 'culture fit' and 'reminded me of' signal similarity bias; no level stated; inference ('would figure it out') presented without evidence; no explicit gap in signal. Fix: give a clear vote and level, cite specific statements and actions per assigned principle and competency, list strengths and concerns, and say explicitly that design depth was not assessed.",
+      "explanation": "Tests the difference between impression-based and evidence-based feedback, and recognizing bias patterns."
+    },
+    {
+      "id": "q8",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: An excellent story at L5 scope is sufficient evidence that a candidate meets the L6 bar for that principle.",
+      "answer": false,
+      "explanation": "Level calibration includes scope: L6 evidence typically involves multi-team, ambiguous problems and influence without authority."
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "topic": "Shopify Principal Engineer",
+  "topic_slug": "shopify-principal-engineer",
+  "concept_slug": "security-trust-at-commerce-scale",
+  "concept_name": "Security & Trust at Commerce Scale",
+  "created": "2026-12-05 15:19:26",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which categories are part of the STRIDE threat checklist? (Select all that apply)",
+      "options": [
+        "Spoofing",
+        "Tampering",
+        "Information disclosure",
+        "Elevation of privilege",
+        "Scalability"
+      ],
+      "answer": [
+        "Spoofing",
+        "Tampering",
+        "Information disclosure",
+        "Elevation of privilege"
+      ],
+      "explanation": "STRIDE is Spoofing, Tampering, Repudiation, Information disclosure, Denial of service and Elevation of privilege."
+    },
+    {
+      "id": "q2",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "What is the most effective architectural way to reduce PCI DSS scope on a commerce platform?",
+      "options": [
+        "Encrypt card numbers in every database that stores them",
+        "Tokenize card data at the edge so most systems only see tokens",
+        "Restrict card data to the primary monolith database",
+        "Run a yearly penetration test"
+      ],
+      "answer": "Tokenize card data at the edge so most systems only see tokens",
+      "explanation": "Systems that never store, process or transmit card data, and are properly segmented, fall out of scope."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Passing a compliance audit means the system is secure against threats specific to its design.",
+      "answer": false,
+      "explanation": "Compliance sets a floor; threat modeling finds design-specific risks such as cross-tenant access or over-broad app scopes."
+    },
+    {
+      "id": "q4",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "Making many small authorization attempts with stolen cards to find which ones work is called card ______.",
+      "accepted_answers": [
+        "testing",
+        "Testing",
+        "test",
+        "checking"
+      ],
+      "answer": "testing",
+      "explanation": "Card testing is mitigated with velocity limits, bot detection and risk scoring on small authorizations."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "In a multi-tenant platform, which mitigation for cross-tenant data access scales best?",
+      "options": [
+        "Remind developers in code review to filter by shop",
+        "Enforce tenant scoping in a shared base query layer, with tests",
+        "Audit logs monthly for cross-shop reads",
+        "Give each developer a checklist"
+      ],
+      "answer": "Enforce tenant scoping in a shared base query layer, with tests",
+      "explanation": "Structural mitigations protect every team by default instead of relying on each developer's memory."
+    },
+    {
+      "id": "q6",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "Legitimate orders rejected by fraud controls are called false ______ (or false positives).",
+      "accepted_answers": [
+        "declines",
+        "Declines",
+        "decline",
+        "positives"
+      ],
+      "answer": "declines",
+      "explanation": "False declines lose merchants real sales; fraud tuning must measure them alongside fraud losses."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "A design says: 'Apps get one broad scope for gift cards. Codes are 6 characters. Redeem has no rate limit for speed. We log full request bodies, including payment details for gift card purchases, for 30 days to debug.' Identify the problems and propose fixes.",
+      "answer": "One broad scope violates least privilege; split read, create and redeem scopes. Six-character codes are guessable at scale, especially with no rate limit; use longer, high-entropy codes and add per-app, per-shop and per-IP velocity limits, lockouts and enumeration monitoring. Logging full bodies with payment details puts card data in logs and pulls logging into PCI scope; never log card data, use allow-listed structured fields, tokens and correlation IDs, plus automated redaction and detection. Also limit personal data returned and logged.",
+      "explanation": "Tests least privilege, enumeration risk, rate limiting and keeping card data out of logs."
+    },
+    {
+      "id": "q8",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Fraud and bot defences should be load-tested at flash-sale traffic levels before peak season.",
+      "answer": true,
+      "explanation": "Flash-sale traffic resembles attacks; defences must scale and fail safely without blocking legitimate buyers."
+    }
+  ]
+}

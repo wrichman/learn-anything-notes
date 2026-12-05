@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "topic": "Amazon Principal Engineer",
+  "topic_slug": "amazon-principal-engineer",
+  "concept_slug": "operating-plans-executive-communication",
+  "concept_name": "Operating Plans & Executive Communication",
+  "created": "2026-12-05 15:01:42",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "What should open a section of a planning narrative written for executives?",
+      "options": [
+        "A detailed architecture diagram",
+        "The history of the system",
+        "The bottom line: the decision needed, the recommendation and the main risk",
+        "A list of all team members"
+      ],
+      "answer": "The bottom line: the decision needed, the recommendation and the main risk",
+      "explanation": "Executives read the start most closely; lead with what you need from them."
+    },
+    {
+      "id": "q2",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which make a headcount request decidable? (Select all that apply)",
+      "options": [
+        "Options at current, higher and lower headcount with what each delivers",
+        "Outcomes and residual risk tied to each option",
+        "Accounting for hiring and ramp-up time",
+        "Asking for more than needed so you can negotiate down",
+        "A single number with 'to go faster' as the justification"
+      ],
+      "answer": [
+        "Options at current, higher and lower headcount with what each delivers",
+        "Outcomes and residual risk tied to each option",
+        "Accounting for hiring and ramp-up time"
+      ],
+      "explanation": "Options with outcomes let leaders choose; padding erodes trust and a bare number is not decidable."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: A plan that allocates 100% of engineering headcount to new initiatives is usually realistic.",
+      "answer": false,
+      "explanation": "Keep-the-lights-on work (operations, maintenance, security, compliance) and ramp-up consume a large share of capacity."
+    },
+    {
+      "id": "q4",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "Amazon's annual operating plan cycle is commonly described as having a first plan, ______, and a later refinement, OP2.",
+      "accepted_answers": [
+        "OP1",
+        "op1",
+        "OP 1"
+      ],
+      "answer": "OP1",
+      "explanation": "The OP1/OP2 cycle is publicly described as narrative-based annual planning."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which risk statement is most useful to an executive?",
+      "options": [
+        "There is significant risk in the database layer",
+        "We are worried about scale",
+        "At about 1.5x current volume, expected in 9-12 months, the billing database hits its write ceiling; impact is delayed invoices; mitigation costs 3 engineers for 2 quarters; we need a funding decision this cycle",
+        "Engineering recommends being careful"
+      ],
+      "answer": "At about 1.5x current volume, expected in 9-12 months, the billing database hits its write ceiling; impact is delayed invoices; mitigation costs 3 engineers for 2 quarters; we need a funding decision this cycle",
+      "explanation": "Quantified trigger, time window, impact, mitigation cost and a clear ask make risk decidable."
+    },
+    {
+      "id": "q6",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "A VP asks whether a project will ship before peak, and you are about 60% confident. What is the best response?",
+      "options": [
+        "Yes, definitely",
+        "It's impossible to say",
+        "A direct answer with your confidence level, the main driver of uncertainty, when you will know more, and the fallback",
+        "Redirect to the technical details of the design"
+      ],
+      "answer": "A direct answer with your confidence level, the main driver of uncertainty, when you will know more, and the fallback",
+      "explanation": "Executives trust calibrated answers that separate facts from estimates and offer a decision."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "A planning doc says: 'Engineering needs +10 headcount. Tech debt is bad and must be addressed. Everything is on track; no major risks. We will deliver all five initiatives with the existing team plus new hires starting January.' Identify the problems and fix them.",
+      "answer": "Single unexplained headcount number: replace with options tied to outcomes and residual risk. Tech debt stated as an adjective: frame as quantified risk, cost or velocity. 'No major risks' is unlikely and destroys trust when wrong: list quantified risks with mitigations, owners and asks. Assuming January hires deliver immediately ignores recruiting and ramp time; show realistic capacity including keep-the-lights-on work. Add what will not be done, and lead with a bottom line.",
+      "explanation": "Tests honest capacity, decidable headcount options and quantified risk."
+    },
+    {
+      "id": "q8",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Reliability and tech-debt work should be presented in the same terms as features, such as risk reduced, cost avoided or velocity gained.",
+      "answer": true,
+      "explanation": "Engineering work competes for the same capacity; without customer and business framing it is usually cut."
+    }
+  ]
+}

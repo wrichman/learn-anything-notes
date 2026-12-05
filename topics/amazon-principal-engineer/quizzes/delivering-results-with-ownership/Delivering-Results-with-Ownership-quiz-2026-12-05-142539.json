@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "topic": "Amazon Principal Engineer",
+  "topic_slug": "amazon-principal-engineer",
+  "concept_slug": "delivering-results-with-ownership",
+  "concept_name": "Delivering Results with Ownership",
+  "created": "2026-12-05 14:25:39",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which estimate is the most useful to a manager planning a launch?",
+      "options": [
+        "4 weeks",
+        "Soon",
+        "3-5 weeks, assuming the payments API supports idempotency keys and security review takes under a week",
+        "It depends"
+      ],
+      "answer": "3-5 weeks, assuming the payments API supports idempotency keys and security review takes under a week",
+      "explanation": "A range with explicit assumptions communicates uncertainty and shows where the risk lies."
+    },
+    {
+      "id": "q2",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which items are commonly forgotten in feature estimates? (Select all that apply)",
+      "options": [
+        "Alarms, dashboards and runbooks",
+        "Security or data-handling review",
+        "Load testing and staged rollout",
+        "Writing the core business logic",
+        "On-call weeks and holidays"
+      ],
+      "answer": [
+        "Alarms, dashboards and runbooks",
+        "Security or data-handling review",
+        "Load testing and staged rollout",
+        "On-call weeks and holidays"
+      ],
+      "explanation": "Core logic is rarely forgotten; operability, reviews, testing, rollout and calendar effects usually are."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: It is better to wait until you are certain a deadline will slip before telling your manager, to avoid false alarms.",
+      "answer": false,
+      "explanation": "The earlier a risk is raised, the more options remain. Use 'at risk' to signal uncertainty without waiting for certainty."
+    },
+    {
+      "id": "q4",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Your dashboard shows healthy p99 latency, but customers report the feature is slow. What does Dive Deep suggest?",
+      "options": [
+        "Trust the dashboard; anecdotes are unreliable",
+        "Investigate the specific requests and segments, since the metric and anecdotes disagree",
+        "Ask customers to retry",
+        "Add more servers"
+      ],
+      "answer": "Investigate the specific requests and segments, since the metric and anecdotes disagree",
+      "explanation": "When metrics and anecdotes differ, be sceptical of the metric: it may miss a segment, percentile or client-side delay."
+    },
+    {
+      "id": "q5",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "Tasks that take the longest or depend on other teams and should be started first are often called long ______.",
+      "accepted_answers": [
+        "poles",
+        "Poles",
+        "pole",
+        "long poles"
+      ],
+      "answer": "poles",
+      "explanation": "Long poles set the critical path; starting them early protects the date."
+    },
+    {
+      "id": "q6",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "What makes a blocker escalation most effective?",
+      "options": [
+        "Stating the problem only and waiting for direction",
+        "Stating what is blocked, the impact on the date, what you tried, and options with a recommendation",
+        "Copying as many senior leaders as possible",
+        "Waiting for the weekly meeting to mention it"
+      ],
+      "answer": "Stating what is blocked, the impact on the date, what you tried, and options with a recommendation",
+      "explanation": "Options and a recommendation let the decision-maker act immediately."
+    },
+    {
+      "id": "q7",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Under 'disagree and commit', once a decision is made after you voiced concerns, you commit fully to making it succeed.",
+      "answer": true,
+      "explanation": "Raise disagreement while the decision is open; afterwards, execution should not be undermined by relitigating it."
+    },
+    {
+      "id": "q8",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "An engineer's weekly update reads: 'Status: Green. Backend is 80% done. Waiting on the identity team's API, which they said might be late, but it's their problem. Will launch on the 15th.' Identify the problems and rewrite it.",
+      "answer": "'80% done' is not measurable; report completed milestones and remaining tasks. 'Green' is inconsistent with a known dependency risk; it should be 'at risk' with the reason. Treating the dependency as 'their problem' is not ownership; the engineer should chase the identity team, get a committed date, escalate if needed and plan a workaround. The update needs impact on the 15th, options (wait, stub or mock the API, cut scope, move date) and a recommendation with a decision date.",
+      "explanation": "Tests honest status, ownership of dependencies and raising risks with options."
+    }
+  ]
+}

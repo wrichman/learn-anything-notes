@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "topic": "Amazon Principal Engineer",
+  "topic_slug": "amazon-principal-engineer",
+  "concept_slug": "developing-senior-engineers",
+  "concept_name": "Developing Senior Engineers",
+  "created": "2026-12-05 14:53:09",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "What is the most common growth gap for a strong L6 engineer aiming at L7?",
+      "options": [
+        "Writing clean code",
+        "Knowing data structures",
+        "Framing ambiguous cross-team problems and influencing without authority",
+        "Using the team's build tools"
+      ],
+      "answer": "Framing ambiguous cross-team problems and influencing without authority",
+      "explanation": "Senior engineers are usually technically strong; the step to L7 is about scope, judgment and influence."
+    },
+    {
+      "id": "q2",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which are good ways to delegate ownership to an L6? (Select all that apply)",
+      "options": [
+        "Delegate a problem with a clear outcome rather than a predefined task",
+        "Agree on decision rights and check-in cadence up front",
+        "Back them publicly and give corrections privately",
+        "Override their choices in meetings when you would do it differently",
+        "Present the results to leadership yourself"
+      ],
+      "answer": [
+        "Delegate a problem with a clear outcome rather than a predefined task",
+        "Agree on decision rights and check-in cadence up front",
+        "Back them publicly and give corrections privately"
+      ],
+      "explanation": "Public overrides take ownership back, and presenting their work yourself removes their visibility."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Rewriting large parts of a mentee's design doc under deadline is an effective way to develop them.",
+      "answer": false,
+      "explanation": "It delivers the doc but removes the learning; fewer, high-leverage comments and earlier review build their judgment."
+    },
+    {
+      "id": "q4",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "When should a principal intervene in a project they delegated?",
+      "options": [
+        "Whenever the owner picks an approach different from theirs",
+        "When there is customer impact, a one-way door at risk, or the owner asks for help",
+        "Never; delegation means no involvement",
+        "At every weekly check-in"
+      ],
+      "answer": "When there is customer impact, a one-way door at risk, or the owner asks for help",
+      "explanation": "Different is not wrong; intervene for real risk or when asked."
+    },
+    {
+      "id": "q5",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "When only one person can lead a critical system's redesign, the organization has a people single point of ______.",
+      "accepted_answers": [
+        "failure",
+        "Failure"
+      ],
+      "answer": "failure",
+      "explanation": "Bench depth matters for resilience and scale just as redundancy does in systems."
+    },
+    {
+      "id": "q6",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which practices grow the bench beyond one-to-one mentoring? (Select all that apply)",
+      "options": [
+        "Rotating the design-review chair among L6s",
+        "Rotating incident command",
+        "Publishing examples of strong design docs",
+        "Keeping all strategy documents authored by the principal",
+        "Peer-mentoring circles among senior engineers"
+      ],
+      "answer": [
+        "Rotating the design-review chair among L6s",
+        "Rotating incident command",
+        "Publishing examples of strong design docs",
+        "Peer-mentoring circles among senior engineers"
+      ],
+      "explanation": "Stretch roles and shared examples scale development; a principal authoring everything concentrates capability."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "A principal gives this feedback to an L6: 'You need to be more influential and more strategic. Think bigger.' Rewrite it to be useful.",
+      "answer": "Make it specific, behavioral and actionable, tied to an observed moment: for example, 'In Tuesday's review you defended the design before restating the storage team's concern, and they disengaged. Next time, summarize their objection first and ask what would change their mind. For the next quarter, I'd like you to own the cross-team accuracy problem and write the strategy doc; I'll review the first draft within two days.' Deliver it privately and soon after the event.",
+      "explanation": "Tests turning vague advice into specific, timely, behavioral feedback with a growth opportunity."
+    },
+    {
+      "id": "q8",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: A useful measure of a principal's mentoring is how many hard problems are solved well without their direct involvement.",
+      "answer": true,
+      "explanation": "The goal is multiplying capability across the organization, not being the one who solves everything."
+    }
+  ]
+}

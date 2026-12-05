@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "topic": "Shopify Principal Engineer",
+  "topic_slug": "shopify-principal-engineer",
+  "concept_slug": "multi-year-technical-strategy",
+  "concept_name": "Multi-Year Technical Strategy",
+  "created": "2026-12-05 14:05:12",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which element most distinguishes a technical strategy from a roadmap?",
+      "options": [
+        "A list of projects with dates",
+        "A diagnosis and a guiding policy that rules some options out",
+        "A Gantt chart of team assignments",
+        "A budget request"
+      ],
+      "answer": "A diagnosis and a guiding policy that rules some options out",
+      "explanation": "A roadmap lists work; a strategy explains why this work, grounded in a diagnosis, and makes choices that exclude alternatives."
+    },
+    {
+      "id": "q2",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which are good principles for sequencing bets in a multi-year plan? (Select all that apply)",
+      "options": [
+        "Do first what unblocks other work",
+        "Retire the biggest uncertainty cheaply and early",
+        "Make each phase deliver value even if later phases are cancelled",
+        "Schedule the riskiest cutover just before peak season to finish within the year",
+        "Defer all measurement until the final phase"
+      ],
+      "answer": [
+        "Do first what unblocks other work",
+        "Retire the biggest uncertainty cheaply and early",
+        "Make each phase deliver value even if later phases are cancelled"
+      ],
+      "explanation": "Risky cutovers should avoid the pre-peak window, and measurement starts with a baseline before phase one."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: 'Fifteen teams attended the migration kickoff' is a good leading indicator of strategy progress.",
+      "answer": false,
+      "explanation": "That is activity. A leading indicator measures adoption that predicts outcomes, such as the share of traffic on the new path."
+    },
+    {
+      "id": "q4",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "Pre-agreed evidence that would cause you to stop or change the strategy is called ______ criteria.",
+      "accepted_answers": [
+        "kill",
+        "Kill",
+        "stop",
+        "exit"
+      ],
+      "answer": "kill",
+      "explanation": "Kill criteria make a long plan safer to approve and protect against sunk-cost reasoning."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "A two-year rewrite delivers no merchant-visible benefit until final cutover. What is the main strategic risk?",
+      "options": [
+        "It will use too much CI time",
+        "It is likely to be cancelled midway, leaving a half-migrated system worse than either end state",
+        "It cannot be measured at all",
+        "Leaders will approve it too quickly"
+      ],
+      "answer": "It is likely to be cancelled midway, leaving a half-migrated system worse than either end state",
+      "explanation": "Plans that pay off only at the end are fragile to shifting priorities; self-funding phases are more durable."
+    },
+    {
+      "id": "q6",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "Merchant-visible outcomes such as checkout p99 latency or peak-season incident minutes are ______ indicators.",
+      "accepted_answers": [
+        "lagging",
+        "Lagging",
+        "lag"
+      ],
+      "answer": "lagging",
+      "explanation": "They confirm results after the fact; leading indicators such as adoption move earlier and predict them."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "A draft strategy says: 'Goal: modernize the platform. Actions: 9 initiatives across 9 teams. Success: all initiatives completed by year 3.' Identify the problems and propose fixes.",
+      "answer": "No diagnosis: 'modernize' is not a problem statement; name the specific forces with evidence. No guiding policy or non-goals, so nothing is ruled out. Nine initiatives lack coherence and dilute capacity; cut to three to five that reinforce each other, with owners and costs. Success is defined as completing activity rather than outcomes; define leading and lagging measures with baselines and per-phase targets, plus decision points and kill criteria.",
+      "explanation": "Tests the diagnosis / guiding policy / coherent action structure and outcome-based measurement."
+    },
+    {
+      "id": "q8",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Explicit non-goals are optional in a strategy document because they only describe work that will not happen.",
+      "answer": false,
+      "explanation": "Non-goals are where trade-offs become visible and where alignment is tested; they prevent scope creep and competing efforts."
+    }
+  ]
+}

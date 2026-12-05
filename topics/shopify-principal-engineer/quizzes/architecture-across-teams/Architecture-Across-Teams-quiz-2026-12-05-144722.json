@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "topic": "Shopify Principal Engineer",
+  "topic_slug": "shopify-principal-engineer",
+  "concept_slug": "architecture-across-teams",
+  "concept_name": "Architecture Across Teams",
+  "created": "2026-12-05 14:47:22",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "What is the best basis for drawing component boundaries in a large codebase?",
+      "options": [
+        "Database tables",
+        "Business capabilities that change for the same reasons, each with one owning team",
+        "The order in which features were built",
+        "Programming language or framework"
+      ],
+      "answer": "Business capabilities that change for the same reasons, each with one owning team",
+      "explanation": "Capability-aligned boundaries with clear ownership keep related changes together and coupling low."
+    },
+    {
+      "id": "q2",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which are legitimate reasons to extract a component from a modular monolith into a separate service? (Select all that apply)",
+      "options": [
+        "It needs to scale or be available independently in ways the monolith cannot support",
+        "It needs a different runtime or language",
+        "The monolith genuinely blocks a team's independent delivery after boundaries are clean",
+        "The component has tangled dependencies and a service will clean them up",
+        "Services are more modern"
+      ],
+      "answer": [
+        "It needs to scale or be available independently in ways the monolith cannot support",
+        "It needs a different runtime or language",
+        "The monolith genuinely blocks a team's independent delivery after boundaries are clean"
+      ],
+      "explanation": "Extraction does not fix tangled boundaries; it moves them onto the network."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Documenting component boundaries in an architecture diagram is enough to keep them from eroding.",
+      "answer": false,
+      "explanation": "Boundaries need enforcement in CI, such as static dependency and privacy checks, or they erode under deadline pressure."
+    },
+    {
+      "id": "q4",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "Shopify has publicly described and open-sourced ______, a tool for enforcing dependency and privacy boundaries between packages in a Rails codebase.",
+      "accepted_answers": [
+        "packwerk",
+        "Packwerk"
+      ],
+      "answer": "packwerk",
+      "explanation": "Packwerk-style checks let CI fail on new boundary violations while existing ones are recorded and burned down."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Scenario: you are migrating 12 consumers to a new shared interface. Which consumer should go first?",
+      "options": [
+        "The highest-traffic checkout path, to prove it at scale",
+        "A small, friendly consumer that can validate the path with low risk",
+        "All 12 at once to save time",
+        "Whichever consumer has the most boundary violations"
+      ],
+      "answer": "A small, friendly consumer that can validate the path with low risk",
+      "explanation": "Prove the path and tooling on a low-risk consumer, then tackle harder ones; avoid peak season for the riskiest moves."
+    },
+    {
+      "id": "q6",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "The incremental migration pattern is expand, migrate, then ______.",
+      "accepted_answers": [
+        "contract",
+        "Contract"
+      ],
+      "answer": "contract",
+      "explanation": "Contract removes the old path once no consumer depends on it; the migration is not done until then."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "A proposal says: 'Payments and Orders depend on each other, causing coordination pain. We will extract both into separate services and switch all traffic in one release next month (just before peak). We will also build a generic workflow platform now since other teams might need one later.' Identify the problems and propose fixes.",
+      "answer": "Extracting services turns an in-process cycle into a network cycle; first fix the boundary by moving the misplaced responsibility, passing data in (events or snapshots), defining narrow public interfaces and enforcing one-way dependencies. A big-bang switch just before peak is high risk; use expand/migrate/contract with flags and percentage rollouts, and schedule risky steps after peak. A generic platform built for hypothetical consumers risks the wrong abstraction; wait for repeated concrete need, and if built, give it an owner and run it as a product.",
+      "explanation": "Tests boundary-first thinking, incremental migration and platform timing."
+    },
+    {
+      "id": "q8",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Multi-team migrations often stall in the long tail, so plans should include funded help, tooling or an agreed deadline for the last consumers.",
+      "answer": true,
+      "explanation": "Remaining consumers often lack incentive; running two paths indefinitely is the most expensive outcome."
+    }
+  ]
+}

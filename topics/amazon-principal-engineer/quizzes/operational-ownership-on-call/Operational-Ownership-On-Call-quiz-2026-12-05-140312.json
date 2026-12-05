@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "topic": "Amazon Principal Engineer",
+  "topic_slug": "amazon-principal-engineer",
+  "concept_slug": "operational-ownership-on-call",
+  "concept_name": "Operational Ownership & On-Call",
+  "created": "2026-12-05 14:03:12",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "During an active customer-impacting incident, what is the on-call engineer's first goal?",
+      "options": [
+        "Find the root cause so the fix is permanent",
+        "Restore the customer experience (mitigate)",
+        "Write the COE document",
+        "Identify which engineer introduced the bug"
+      ],
+      "answer": "Restore the customer experience (mitigate)",
+      "explanation": "Mitigate first, root-cause later. Rollback, traffic shifts and feature flags stop impact; analysis happens once customers are no longer affected."
+    },
+    {
+      "id": "q2",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which of these should exist before a new feature is considered operationally ready? (Select all that apply)",
+      "options": [
+        "Alarms on error rate and latency for its APIs",
+        "A runbook entry linked from each paging alarm",
+        "A tested rollback path or kill switch",
+        "An alarm on every host metric the platform exposes",
+        "A dashboard showing the feature and its dependencies"
+      ],
+      "answer": [
+        "Alarms on error rate and latency for its APIs",
+        "A runbook entry linked from each paging alarm",
+        "A tested rollback path or kill switch",
+        "A dashboard showing the feature and its dependencies"
+      ],
+      "explanation": "Alarming on every host metric creates noise. Operability means actionable alarms on customer-facing signals, runbooks, dashboards and a safe way back."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Incident severity should mainly reflect how technically difficult the bug is to fix.",
+      "answer": false,
+      "explanation": "Severity reflects customer impact and urgency: how many customers, which functionality, whether it is worsening and whether a workaround exists."
+    },
+    {
+      "id": "q4",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "The model in which the team that writes a service also operates it in production is summarised as \"you build it, you ______ it\".",
+      "accepted_answers": [
+        "run",
+        "Run",
+        "run it"
+      ],
+      "answer": "run",
+      "explanation": "Owning production creates a direct incentive to build operable, reliable software."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Errors began 4 minutes after your team's deployment completed in the region. You suspect the deploy is unrelated but are not sure. What is usually the best first action?",
+      "options": [
+        "Keep debugging until you can prove the deploy is the cause",
+        "Roll back the deployment, since it is reversible and correlates with impact",
+        "Wait 30 minutes to see whether the errors clear on their own",
+        "Restart all hosts in the fleet"
+      ],
+      "answer": "Roll back the deployment, since it is reversible and correlates with impact",
+      "explanation": "A tested rollback is cheap and reversible; proving causation first prolongs customer impact."
+    },
+    {
+      "id": "q6",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: An alarm that pages frequently but never leads to any action should be tuned, downgraded to a ticket, or removed.",
+      "answer": true,
+      "explanation": "Non-actionable pages cause alarm fatigue, which makes the rotation slower to respond to real incidents."
+    },
+    {
+      "id": "q7",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Why should the on-call write timestamped updates in the incident ticket while working?",
+      "options": [
+        "It is required for performance reviews",
+        "It keeps others informed without interrupting the responder and becomes the timeline for the later COE",
+        "It replaces the need for dashboards",
+        "It proves the on-call engineer was not at fault"
+      ],
+      "answer": "It keeps others informed without interrupting the responder and becomes the timeline for the later COE",
+      "explanation": "The ticket log is the shared source of truth during the incident and the raw material for the post-incident review."
+    },
+    {
+      "id": "q8",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "An on-call engineer writes in their handoff: 'Got paged for 5xx on checkout at 02:00. Spent 90 minutes reading code to find the root cause before touching anything so I wouldn't make it worse. Didn't page the dependency team because I didn't want to bother them at night. Fixed it with a hotfix deploy at 03:40.' Identify what went wrong and what they should have done.",
+      "answer": "They prioritised root cause over mitigation: they should have mitigated first (rollback of a correlated change, traffic shift, feature flag or kill switch) within minutes. They escalated too late or not at all: paging the dependency owner early is expected and is part of ownership. A hotfix deployed under pressure is riskier than a tested rollback; root cause and the permanent fix belong after recovery, followed by a COE. They also should have kept a timestamped ticket log and set severity from customer impact.",
+      "explanation": "Tests mitigate-first, early escalation and preferring reversible actions over risky forward fixes."
+    }
+  ]
+}

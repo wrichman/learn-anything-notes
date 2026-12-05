@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "topic": "Amazon Principal Engineer",
+  "topic_slug": "amazon-principal-engineer",
+  "concept_slug": "feature-design-docs",
+  "concept_name": "Feature Design Docs",
+  "created": "2026-12-05 14:10:27",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which of these is the most useful tenet for a design doc?",
+      "options": [
+        "We value high quality",
+        "Customers come first",
+        "Checkout must never fail because delivery-window selection fails",
+        "Use best practices"
+      ],
+      "answer": "Checkout must never fail because delivery-window selection fails",
+      "explanation": "A useful tenet is specific enough to settle a tradeoff. The others are statements everyone agrees with and decide nothing."
+    },
+    {
+      "id": "q2",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which items are non-functional requirements? (Select all that apply)",
+      "options": [
+        "p99 latency under 150 ms at 3k TPS",
+        "Customers can pick a 2-hour delivery window",
+        "99.95% monthly availability",
+        "Data encrypted at rest",
+        "Customers can cancel a chosen window"
+      ],
+      "answer": [
+        "p99 latency under 150 ms at 3k TPS",
+        "99.95% monthly availability",
+        "Data encrypted at rest"
+      ],
+      "explanation": "Non-functional requirements describe qualities (latency, availability, security). Picking and cancelling windows are functional behaviour."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: A design doc that presents only the chosen solution is preferable because it saves reviewers time.",
+      "answer": false,
+      "explanation": "Without alternatives and the reasons they were rejected, reviewers cannot judge whether the recommendation is sound."
+    },
+    {
+      "id": "q4",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "A decision that is hard or impossible to reverse, such as a public API contract or a stored data format, is called a one-way ______.",
+      "accepted_answers": [
+        "door",
+        "Door",
+        "one-way door"
+      ],
+      "answer": "door",
+      "explanation": "One-way doors deserve careful review; two-way doors are reversible and should be decided quickly."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Why should a design doc include an explicit non-goals section?",
+      "options": [
+        "To make the doc longer",
+        "To prevent scope creep and make tradeoffs legible to reviewers",
+        "Because non-goals will be built in the next sprint",
+        "To list features competitors have"
+      ],
+      "answer": "To prevent scope creep and make tradeoffs legible to reviewers",
+      "explanation": "Stating what you will not do focuses review on the actual scope and avoids debates about features that were never planned."
+    },
+    {
+      "id": "q6",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which reviewer request is most likely to produce useful feedback?",
+      "options": [
+        "Please review",
+        "LGTM?",
+        "Mainly looking for feedback on option B's staleness model and the fallback when the capacity service is down",
+        "Let me know if you see any typos"
+      ],
+      "answer": "Mainly looking for feedback on option B's staleness model and the fallback when the capacity service is down",
+      "explanation": "Pointed questions direct reviewers' attention to the riskiest parts of the design."
+    },
+    {
+      "id": "q7",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: The owners of a dependency your design calls or changes should usually be among the reviewers.",
+      "answer": true,
+      "explanation": "They know the dependency's limits and failure behaviour, and they must agree to any new load or contract."
+    },
+    {
+      "id": "q8",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "A design doc for a new feature contains: 'Problem: we need a Redis cache. Requirements: be fast and reliable. Design: add Redis in front of the database. Alternatives: none needed. Rollout: deploy to all regions on Friday.' Identify the problems and say how to fix them.",
+      "answer": "The problem statement describes a solution, not a customer problem; rewrite it around who is affected and why. Requirements are not measurable; add numeric latency, throughput and availability targets and non-goals. There are no alternatives; compare at least two options (e.g. no cache with query optimisation, in-process cache, managed cache) on the stated criteria. Failure modes (cache down, stale data, cold start, invalidation) and security are missing. Rollout to all regions at once (and on a Friday) has no staged deployment, monitoring or rollback plan; roll out region by region behind a flag with a rollback path.",
+      "explanation": "Tests problem framing, measurable requirements, alternatives, failure modes and safe rollout."
+    }
+  ]
+}

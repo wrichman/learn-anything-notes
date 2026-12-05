@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "topic": "Shopify Principal Engineer",
+  "topic_slug": "shopify-principal-engineer",
+  "concept_slug": "shipping-small-with-continuous-deployment",
+  "concept_name": "Shipping Small with Continuous Deployment",
+  "created": "2026-12-05 14:12:33",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "What is the main thing a feature flag separates?",
+      "options": [
+        "Development from testing",
+        "Deploying code from releasing behaviour to users",
+        "Front-end code from back-end code",
+        "Staging from production databases"
+      ],
+      "answer": "Deploying code from releasing behaviour to users",
+      "explanation": "Code can be deployed dark and released later, gradually and reversibly, by changing the flag."
+    },
+    {
+      "id": "q2",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which bucketing approach is best for a percentage rollout by shop?",
+      "options": [
+        "Pick a random number on every request",
+        "Hash a stable shop id with the flag name into a bucket 0-99 and enable it when bucket < percentage",
+        "Enable shops alphabetically until the percentage is reached",
+        "Re-randomise the chosen shops every time the percentage changes"
+      ],
+      "answer": "Hash a stable shop id with the flag name into a bucket 0-99 and enable it when bucket < percentage",
+      "explanation": "Deterministic, per-actor bucketing keeps each merchant's experience consistent and makes widening the rollout monotonic."
+    },
+    {
+      "id": "q3",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which belong in a rollout plan written before you start? (Select all that apply)",
+      "options": [
+        "Stages and minimum time at each stage",
+        "Signals to watch and the baseline they are compared against",
+        "A numeric rollback threshold",
+        "A promise that the change cannot fail",
+        "A plan to remove the flag"
+      ],
+      "answer": [
+        "Stages and minimum time at each stage",
+        "Signals to watch and the baseline they are compared against",
+        "A numeric rollback threshold",
+        "A plan to remove the flag"
+      ],
+      "explanation": "Deciding signals and thresholds in advance turns a rollback into a quick, unemotional decision."
+    },
+    {
+      "id": "q4",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Putting a column rename and the code that uses it behind a feature flag makes the change safe to roll back by turning the flag off.",
+      "answer": false,
+      "explanation": "Migrations run on deploy regardless of flags and cannot be undone by a code rollback. Schema changes should be additive and shipped separately."
+    },
+    {
+      "id": "q5",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "A flag used to quickly switch off an expensive feature during an incident is often called a ______ switch.",
+      "accepted_answers": [
+        "kill",
+        "Kill",
+        "kill switch"
+      ],
+      "answer": "kill",
+      "explanation": "Kill switches are operational flags; unlike release flags, they may be long-lived on purpose."
+    },
+    {
+      "id": "q6",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "At 10% rollout, checkout p99 latency rises past your written threshold. What should you do first?",
+      "options": [
+        "Keep the rollout going and debug in production",
+        "Turn the flag off, confirm metrics recover, then investigate",
+        "Roll back the whole deploy without telling anyone",
+        "Raise the threshold so the rollout can continue"
+      ],
+      "answer": "Turn the flag off, confirm metrics recover, then investigate",
+      "explanation": "Use the fastest safe lever first. A full deploy rollback also removes other people's changes, so it needs coordination."
+    },
+    {
+      "id": "q7",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: While a flag exists, both the flag-on and flag-off paths are production code and should be tested.",
+      "answer": true,
+      "explanation": "Either path can run in production at any time, so CI should cover both."
+    },
+    {
+      "id": "q8",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "A PR description says: '1,300 lines: adds gift_message column, model changes, GraphQL field and checkout UI. Tested locally. Will enable for everyone after merge. If something breaks we can fix forward.' Identify the problems and rewrite the plan.",
+      "answer": "Too large for careful review and mixes a migration with behaviour; no flag, so deploy equals release to everyone; no staged rollout, signals or rollback threshold; 'fix forward' is the wrong default when merchants are affected; testing is vague. Better: split into a stack (additive nullable column; model and API behind a flag with tests for on and off; UI behind the flag; flag removal), roll out by shop through staff, 1%, 10%, 50%, 100% with dwell times, watch errors, p99 and a checkout signal against the flag-off cohort, roll back by turning the flag off at a stated threshold, and describe tests and dashboards.",
+      "explanation": "Tests small PRs, flags, staged rollout and a rollback-first mindset."
+    }
+  ]
+}

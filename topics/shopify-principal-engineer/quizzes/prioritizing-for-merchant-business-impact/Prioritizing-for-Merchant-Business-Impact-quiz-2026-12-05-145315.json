@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "topic": "Shopify Principal Engineer",
+  "topic_slug": "shopify-principal-engineer",
+  "concept_slug": "prioritizing-for-merchant-business-impact",
+  "concept_name": "Prioritizing for Merchant & Business Impact",
+  "created": "2026-12-05 14:53:15",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which is an outcome rather than a mechanism?",
+      "options": [
+        "Add a retry layer to the payment client",
+        "Reduce failed checkouts for large merchants during flash sales",
+        "Migrate to a new job queue",
+        "Rewrite the order model"
+      ],
+      "answer": "Reduce failed checkouts for large merchants during flash sales",
+      "explanation": "Size outcomes; mechanisms are ways to reach them and should be compared against alternatives."
+    },
+    {
+      "id": "q2",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which elements belong in a sound impact-sizing estimate? (Select all that apply)",
+      "options": [
+        "Reach (who is affected)",
+        "Size of effect, with a range",
+        "Confidence in the estimate",
+        "Effort",
+        "How senior the requester is"
+      ],
+      "answer": [
+        "Reach (who is affected)",
+        "Size of effect, with a range",
+        "Confidence in the estimate",
+        "Effort"
+      ],
+      "explanation": "Requester seniority is a signal, not a measure of impact."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Reliability and technical-debt work cannot be compared with product features, so it should live in a separate backlog.",
+      "answer": false,
+      "explanation": "It can be sized in incidents avoided, merchant impact and hours saved, and should compete on the same ranked list."
+    },
+    {
+      "id": "q4",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "The extra value lost by doing work later rather than sooner, such as peak readiness that lands after peak, is called the cost of ______.",
+      "accepted_answers": [
+        "delay",
+        "Delay"
+      ],
+      "answer": "delay",
+      "explanation": "Cost of delay should shape sequencing, especially around fixed dates like peak season."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Scenario: a test suite takes 20 minutes; a change would make it 8 minutes. 30 developers run it 4 times per day, 5 days a week. Roughly how many developer-hours of waiting does this remove per week?",
+      "options": [
+        "40 hours",
+        "120 hours",
+        "240 hours",
+        "480 hours"
+      ],
+      "answer": "120 hours",
+      "explanation": "12 min x 4 runs x 30 devs x 5 days = 7,200 min = 120 hours per week."
+    },
+    {
+      "id": "q6",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "A 'not now' answer is stronger when it includes a revisit ______, such as a merchant-demand threshold or a date.",
+      "accepted_answers": [
+        "trigger",
+        "condition",
+        "Trigger"
+      ],
+      "answer": "trigger",
+      "explanation": "A trigger keeps the idea alive without committing capacity, and tells the requester what would change the answer."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "A staff developer's prioritisation note: 'We will do the search rewrite because it will increase GMV by 2.37%. The sales request is rejected. Reliability work stays in the engineering backlog for when we have spare time.' Identify the problems and propose fixes.",
+      "answer": "2.37% is false precision without stated assumptions; give a range, reach, confidence and effort, and show the reasoning. The sales rejection has no reasoning, alternative or revisit trigger; explain the comparison, offer a cheaper option and a trigger, in writing. Reliability work in a separate 'spare time' backlog will never be done; size it in merchant terms (incidents avoided, impact per incident, cost of delay before peak) and rank it on the same list. Also state what each choice displaces and how results will be measured.",
+      "explanation": "Tests honest sizing, respectful no's and a single ranked list."
+    },
+    {
+      "id": "q8",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Comparing delivered outcomes against your original estimates helps make future prioritisation arguments more credible.",
+      "answer": true,
+      "explanation": "Calibrated estimates, including openly reported misses, build trust with product and leadership."
+    }
+  ]
+}

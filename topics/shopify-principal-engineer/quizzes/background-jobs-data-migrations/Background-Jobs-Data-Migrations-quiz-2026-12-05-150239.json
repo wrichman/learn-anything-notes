@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "topic": "Shopify Principal Engineer",
+  "topic_slug": "shopify-principal-engineer",
+  "concept_slug": "background-jobs-data-migrations",
+  "concept_name": "Background Jobs & Data Migrations",
+  "created": "2026-12-05 15:02:39",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which delivery guarantee should you assume for background jobs in practice?",
+      "options": [
+        "Exactly once",
+        "At most once",
+        "At least once",
+        "Never retried"
+      ],
+      "answer": "At least once",
+      "explanation": "Retries, crashes and deploys mean a job can run more than once; idempotency gives an exactly-once effect."
+    },
+    {
+      "id": "q2",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which techniques make a job safe to run twice? (Select all that apply)",
+      "options": [
+        "An idempotency key stored with a unique index before the external effect",
+        "Conditional state transitions such as UPDATE ... WHERE status = 'paid'",
+        "Passing record ids and reloading the record in perform",
+        "Increasing the job timeout",
+        "Passing the idempotency key to providers that support it"
+      ],
+      "answer": [
+        "An idempotency key stored with a unique index before the external effect",
+        "Conditional state transitions such as UPDATE ... WHERE status = 'paid'",
+        "Passing record ids and reloading the record in perform",
+        "Passing the idempotency key to providers that support it"
+      ],
+      "explanation": "A longer timeout does not prevent duplicates; keys and conditional updates do."
+    },
+    {
+      "id": "q3",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "How should a large backfill iterate over a table?",
+      "options": [
+        "LIMIT 1000 OFFSET n, increasing n each batch",
+        "WHERE id > last_id ORDER BY id LIMIT 1000, persisting last_id after each batch",
+        "Load all ids into memory first",
+        "One UPDATE statement over the whole table"
+      ],
+      "answer": "WHERE id > last_id ORDER BY id LIMIT 1000, persisting last_id after each batch",
+      "explanation": "Key cursors stay fast, do not skip or repeat rows as data changes, and allow resuming after interruption."
+    },
+    {
+      "id": "q4",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: With continuous deployment, renaming a column in a single migration is safe as long as the code PR is merged at the same time.",
+      "answer": false,
+      "explanation": "Old and new code run side by side during a deploy; use expand, dual-write, backfill, switch reads, then contract."
+    },
+    {
+      "id": "q5",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "The safe pattern for schema changes is expand, migrate, ______.",
+      "accepted_answers": [
+        "contract",
+        "Contract"
+      ],
+      "answer": "contract",
+      "explanation": "Add new structures first, move data and readers, and remove old structures last."
+    },
+    {
+      "id": "q6",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Your backfill is increasing replica lag and checkout latency. What is the best response?",
+      "options": [
+        "Increase the batch size so it finishes sooner",
+        "Throttle: smaller batches, pauses between them, and back off automatically on replica lag or load",
+        "Run it on all pods at once to spread the load",
+        "Ignore it; backfills always slow things down"
+      ],
+      "answer": "Throttle: smaller batches, pauses between them, and back off automatically on replica lag or load",
+      "explanation": "Backfills must never be the cause of a merchant-facing slowdown; throttle on health signals."
+    },
+    {
+      "id": "q7",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Before dropping a column in Rails, you should first deploy code that tells the model to ignore it (for example via ignored_columns).",
+      "answer": true,
+      "explanation": "Otherwise running processes with a cached schema may still reference the column and fail after the drop."
+    },
+    {
+      "id": "q8",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "A PR contains: a migration that renames customers.tags to customers.tag_list on a 900M-row table with a plain ALTER TABLE; a job that loads all customers with Customer.all.each and calls an email-app webhook for each; no retries limit. Identify the problems and propose a safer plan.",
+      "answer": "Rename breaks running old code during deploy; a plain ALTER on a huge MySQL table can lock or run for hours, so use an online schema change tool and an expand/contract sequence (new column or table, dual-write, backfill, switch reads, ignore, drop later). Customer.all.each in one job is unbounded and not resumable; use cursor-based batches with persisted progress, throttling and per-pod rollout. Webhook calls without idempotency keys will duplicate on retry; claim a key per change and pass it to the receiver. Add bounded retries with backoff, a dead-letter path and alerting, and keep migration and behaviour in separate PRs.",
+      "explanation": "Tests zero-downtime migrations, resumable backfills and idempotent jobs together."
+    }
+  ]
+}

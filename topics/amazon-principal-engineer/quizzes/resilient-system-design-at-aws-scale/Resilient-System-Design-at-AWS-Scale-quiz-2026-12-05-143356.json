@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "topic": "Amazon Principal Engineer",
+  "topic_slug": "amazon-principal-engineer",
+  "concept_slug": "resilient-system-design-at-aws-scale",
+  "concept_name": "Resilient System Design at AWS Scale",
+  "created": "2026-12-05 14:33:56",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "With 8 workers and each customer assigned a random shuffle shard of 2 workers, what is the probability that another customer has exactly the same pair as a given customer?",
+      "options": [
+        "1/4",
+        "1/8",
+        "1/28",
+        "1/56"
+      ],
+      "answer": "1/28",
+      "explanation": "C(8,2) = 28 distinct pairs, so an identical shard has probability 1/28."
+    },
+    {
+      "id": "q2",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which practices support static stability? (Select all that apply)",
+      "options": [
+        "Pre-provisioning enough capacity in the remaining AZs to carry full load after losing one",
+        "Letting the data plane keep serving on last known good configuration when the control plane is down",
+        "Relying on autoscaling to launch replacement capacity during an AZ outage",
+        "Caching configuration locally rather than fetching it on every request",
+        "Requiring a DNS change to fail over"
+      ],
+      "answer": [
+        "Pre-provisioning enough capacity in the remaining AZs to carry full load after losing one",
+        "Letting the data plane keep serving on last known good configuration when the control plane is down",
+        "Caching configuration locally rather than fetching it on every request"
+      ],
+      "explanation": "Static stability means no changes are needed during the failure. Autoscaling and DNS changes are actions that may be impaired by the same event."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: In a cell-based architecture, deploying a change to one cell first limits the blast radius of a bad deployment.",
+      "answer": true,
+      "explanation": "Each cell serves a subset of customers; a bad change in one cell affects only those customers and can be caught before reaching the rest."
+    },
+    {
+      "id": "q4",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Peak is 6,000 RPS, each host handles 500 RPS, the service runs in 3 AZs and must survive losing one with no scaling. What is the minimum total host count with even spread?",
+      "options": [
+        "12",
+        "15",
+        "18",
+        "24"
+      ],
+      "answer": "18",
+      "explanation": "Two surviving AZs must carry 6,000 RPS: 12 hosts, 6 per AZ, so 18 in total."
+    },
+    {
+      "id": "q5",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "A per-customer rate limiter that refills at a fixed rate up to a maximum burst capacity is called a token ______.",
+      "accepted_answers": [
+        "bucket",
+        "Bucket",
+        "token bucket"
+      ],
+      "answer": "bucket",
+      "explanation": "Token buckets allow short bursts up to the bucket size while enforcing a long-run rate."
+    },
+    {
+      "id": "q6",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Why should an overloaded service reject excess requests quickly instead of queueing all of them?",
+      "options": [
+        "Rejections are cheaper to log",
+        "Fast rejection keeps latency of accepted requests within target and protects goodput",
+        "Customers prefer errors to slow responses in all cases",
+        "It reduces the need for alarms"
+      ],
+      "answer": "Fast rejection keeps latency of accepted requests within target and protects goodput",
+      "explanation": "If everything is served slowly, clients time out and retry, so useful work completed can collapse. Load shedding keeps the accepted work fast."
+    },
+    {
+      "id": "q7",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Adding retries at every layer of a call chain (client, API, service, database client) is the safest way to improve availability.",
+      "answer": false,
+      "explanation": "Retries multiply at each layer and can turn a small overload into a retry storm. Retry at one layer with backoff, jitter and a budget."
+    },
+    {
+      "id": "q8",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "A design says: 'We shard tenants into 4 shards by hash(tenantId). Each AZ runs at 85% CPU; autoscaling will cover an AZ loss. Workers read tenant config from the config service on every request. When overloaded we queue requests until capacity frees up.' Identify the resilience problems and propose fixes.",
+      "answer": "Plain sharding into 4 shards means a poison tenant takes down 25% of tenants; use shuffle sharding (or cells) so each tenant gets a near-unique combination. 85% per AZ is not statically stable: after losing one of three AZs the survivors need ~128% each; pre-provision so each AZ runs at or below about 66% minus margin. The per-request config fetch is a data-plane dependency on a control-plane-like service; cache it locally and serve last known good. Unbounded queueing under overload causes latency collapse; shed load with fast 429s, per-tenant token-bucket limits, and require clients to back off with jitter.",
+      "explanation": "Tests shuffle sharding, static stability, control/data plane separation and load shedding."
+    }
+  ]
+}

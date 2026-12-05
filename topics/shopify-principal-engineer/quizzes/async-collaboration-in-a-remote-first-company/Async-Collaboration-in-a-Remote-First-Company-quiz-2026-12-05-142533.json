@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "topic": "Shopify Principal Engineer",
+  "topic_slug": "shopify-principal-engineer",
+  "concept_slug": "async-collaboration-in-a-remote-first-company",
+  "concept_name": "Async Collaboration in a Remote-First Company",
+  "created": "2026-12-05 14:25:33",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which ordering works best for an async request to people in other time zones?",
+      "options": [
+        "Long background, then details, then the ask at the end",
+        "Context, ask, deadline with time zone, then details",
+        "A one-word 'thoughts?' with a link",
+        "Details first, then context"
+      ],
+      "answer": "Context, ask, deadline with time zone, then details",
+      "explanation": "Cold readers need the ask and deadline up front; details can follow for those who need them."
+    },
+    {
+      "id": "q2",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which situations are good uses of synchronous meeting time in a remote-first team? (Select all that apply)",
+      "options": [
+        "Resolving a disagreement that has stalled in writing",
+        "Delivering sensitive feedback",
+        "Building relationships with a new partner team",
+        "Reading out weekly status updates",
+        "Announcing a decision that is already written down"
+      ],
+      "answer": [
+        "Resolving a disagreement that has stalled in writing",
+        "Delivering sensitive feedback",
+        "Building relationships with a new partner team"
+      ],
+      "explanation": "Status and announcements work better in writing; meetings are for what writing does badly."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: If named owners do not reply by the deadline, you can safely treat their silence as approval.",
+      "answer": false,
+      "explanation": "Silence is ambiguous; follow up directly before treating a decision as approved."
+    },
+    {
+      "id": "q4",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "A record that captures date, decision, options, rationale, decider and revisit conditions is a decision ______.",
+      "accepted_answers": [
+        "log",
+        "record",
+        "Log"
+      ],
+      "answer": "log",
+      "explanation": "Decision logs (or ADRs) prevent decisions from being lost in chat and re-litigated."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Scenario: a recurring meeting is always late at night for two teammates in Asia. What is the best first step?",
+      "options": [
+        "Ask them to attend anyway",
+        "Ask whether the meeting is needed and move status content to a written update",
+        "Cancel all meetings permanently",
+        "Record it and never discuss the content again"
+      ],
+      "answer": "Ask whether the meeting is needed and move status content to a written update",
+      "explanation": "Remove what writing can do; if a meeting remains, rotate times and document outcomes."
+    },
+    {
+      "id": "q6",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "To avoid ambiguity across time zones, state deadlines in ______ or with an explicit time zone.",
+      "accepted_answers": [
+        "UTC",
+        "utc",
+        "Coordinated Universal Time",
+        "GMT"
+      ],
+      "answer": "UTC",
+      "explanation": "'End of Thursday' can differ by more than half a day across a distributed team."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "A staff developer posts in a shared channel: 'Hey all, we talked about the cache TTL on yesterday's call and went with what the checkout lead suggested. Let me know if any questions!' Identify the problems and rewrite the message.",
+      "answer": "Absent readers do not know what was decided or why; 'what the checkout lead suggested' is not the decision. No options or rationale, no named owners for objections, no deadline, no link to a durable record. Rewrite: state the decision (e.g. TTL 5 minutes with invalidation on rate change), options considered and why rejected, who decided and who was consulted, link to the decision log entry, and ask named affected owners to raise concerns by a UTC deadline.",
+      "explanation": "Tests writing for the cold reader and closing the loop from meetings into a decision log."
+    },
+    {
+      "id": "q8",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: End-of-day handoff notes help turn time-zone spread into a relay instead of a delay.",
+      "answer": true,
+      "explanation": "Clear handoffs let colleagues in later time zones continue the work without waiting for overlap."
+    }
+  ]
+}

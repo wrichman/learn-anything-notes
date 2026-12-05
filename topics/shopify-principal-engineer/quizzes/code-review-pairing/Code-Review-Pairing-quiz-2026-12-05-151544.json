@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "topic": "Shopify Principal Engineer",
+  "topic_slug": "shopify-principal-engineer",
+  "concept_slug": "code-review-pairing",
+  "concept_name": "Code Review & Pairing",
+  "created": "2026-12-05 15:15:44",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "What should a senior reviewer look at first?",
+      "options": [
+        "Variable names and formatting",
+        "The problem and whether the overall approach is right",
+        "Whether the tests use the team's preferred style",
+        "The number of lines changed"
+      ],
+      "answer": "The problem and whether the overall approach is right",
+      "explanation": "A perfect implementation of the wrong design is still wrong; raise approach issues early in one clear comment."
+    },
+    {
+      "id": "q2",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which are deployability questions a reviewer should ask? (Select all that apply)",
+      "options": [
+        "Can this merge and deploy on its own?",
+        "Does it work while the old code is still running during a deploy?",
+        "What happens if we roll it back?",
+        "How does it behave for a very large shop at peak?",
+        "Did the author use their favourite editor?"
+      ],
+      "answer": [
+        "Can this merge and deploy on its own?",
+        "Does it work while the old code is still running during a deploy?",
+        "What happens if we roll it back?",
+        "How does it behave for a very large shop at peak?"
+      ],
+      "explanation": "With continuous deployment, every approved PR is close to production; safety questions are part of review."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: When pairing to unblock someone, the more experienced developer should usually take the keyboard to save time.",
+      "answer": false,
+      "explanation": "The learner should drive while you navigate with questions; taking over solves today's problem and teaches little."
+    },
+    {
+      "id": "q4",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "A comment prefix that tells the author a point is optional and minor, such as naming, is commonly '______:'.",
+      "accepted_answers": [
+        "nit",
+        "Nit",
+        "nit:",
+        "nitpick"
+      ],
+      "answer": "nit",
+      "explanation": "Labels such as blocking, suggestion, question, nit and praise make the weight of each comment clear."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which comment is the most effective?",
+      "options": [
+        "This is wrong.",
+        "You always forget about retries.",
+        "blocking: If this job retries after a timeout, the ERP receives the order twice. Could we send an idempotency key such as order_paid:<id> and record that it was sent?",
+        "Why would anyone do it this way?"
+      ],
+      "answer": "blocking: If this job retries after a timeout, the ERP receives the order twice. Could we send an idempotency key such as order_paid:<id> and record that it was sent?",
+      "explanation": "It is labelled, about the code, explains the consequence and proposes a concrete fix."
+    },
+    {
+      "id": "q6",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "A comment thread has gone back and forth three times without agreement. What should you do?",
+      "options": [
+        "Keep replying until the other person gives up",
+        "Approve to avoid conflict",
+        "Move to a short call, decide, then write the outcome in the PR",
+        "Ask someone else to review instead"
+      ],
+      "answer": "Move to a short call, decide, then write the outcome in the PR",
+      "explanation": "Synchronous discussion resolves faster; recording the decision keeps the history clear for others."
+    },
+    {
+      "id": "q7",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Asking for a 1,600-line PR that mixes a refactor and a checkout behaviour change to be split is a valid and useful review.",
+      "answer": true,
+      "explanation": "Splitting makes careful review and safe rollback possible; suggest a concrete split and offer help."
+    },
+    {
+      "id": "q8",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "A reviewer leaves 22 comments on a junior's PR: 19 about naming and spacing, two saying 'this is not how we do it', and one approval at the end saying 'LGTM after fixes'. The PR makes a synchronous HTTP call inside checkout. What went wrong, and what should the review have looked like?",
+      "answer": "Style comments should be handled by linters and drown the real issue; 'not how we do it' gives no reason or alternative; the synchronous HTTP call in checkout (latency, failure coupling, retries) was missed, and approval was given without addressing it. A better review: a summary that leads with the design concern and offers to pair; a labelled blocking comment explaining the checkout risk and proposing a background job with an idempotency key; questions about failure behaviour; a few specific praise comments; nits minimal or automated; and a quick turnaround.",
+      "explanation": "Tests reviewing for design first, labelling, kindness with specificity, and routing style to tooling."
+    }
+  ]
+}

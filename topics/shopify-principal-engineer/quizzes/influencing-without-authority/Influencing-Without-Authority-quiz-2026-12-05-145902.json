@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "topic": "Shopify Principal Engineer",
+  "topic_slug": "shopify-principal-engineer",
+  "concept_slug": "influencing-without-authority",
+  "concept_name": "Influencing Without Authority",
+  "created": "2026-12-05 14:59:02",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "What is usually the best starting point when you need other teams to adopt a change?",
+      "options": [
+        "Present your solution at the largest available review",
+        "Understand each team's problems and the cost of adoption to them",
+        "Ask a director to mandate it immediately",
+        "Open pull requests in their codebases without discussion"
+      ],
+      "answer": "Understand each team's problems and the cost of adoption to them",
+      "explanation": "Coalitions form around shared problems; a stakeholder map shows where your goal overlaps with theirs."
+    },
+    {
+      "id": "q2",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which behaviours build trust through writing? (Select all that apply)",
+      "options": [
+        "Naming the risks and tradeoffs of your own proposal",
+        "Using evidence from the reader's own incidents and data",
+        "Publicly updating a recommendation when evidence changes",
+        "Leaving out alternatives so the proposal looks stronger",
+        "Writing long documents to signal effort"
+      ],
+      "answer": [
+        "Naming the risks and tradeoffs of your own proposal",
+        "Using evidence from the reader's own incidents and data",
+        "Publicly updating a recommendation when evidence changes"
+      ],
+      "explanation": "Honest, concise, evidence-based writing earns credibility; hiding alternatives and padding erode it."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Sharing a draft one-on-one with key stakeholders before a large review is a manipulative political tactic and should be avoided.",
+      "answer": false,
+      "explanation": "Pre-wiring lets people raise concerns privately and improves the proposal; nobody important should be surprised in a large forum."
+    },
+    {
+      "id": "q4",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "Sharing a proposal privately with key stakeholders before the formal review is often called ______.",
+      "accepted_answers": [
+        "pre-wiring",
+        "prewiring",
+        "pre wiring",
+        "pre-wire",
+        "socializing",
+        "socialising"
+      ],
+      "answer": "pre-wiring",
+      "explanation": "Also described as socialising a proposal; it surfaces objections early and builds ownership."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Scenario: two teams agree on the technical approach but disagree about whether to do it this quarter. What should you do?",
+      "options": [
+        "Keep arguing the technical merits until they agree",
+        "Treat it as a priority disagreement: quantify cost of delay and bring a clear ask to whoever sets their priorities",
+        "Do the work in their codebase without asking",
+        "Drop the proposal permanently"
+      ],
+      "answer": "Treat it as a priority disagreement: quantify cost of delay and bring a clear ask to whoever sets their priorities",
+      "explanation": "Goal and timing disagreements are resolved by the people who own priorities, not by more technical argument."
+    },
+    {
+      "id": "q6",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "A team that pilots a change first and can vouch for its results is called an early ______.",
+      "accepted_answers": [
+        "adopter",
+        "Adopter",
+        "adopters"
+      ],
+      "answer": "adopter",
+      "explanation": "Pilot results from a willing team are more persuasive than any argument."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "A senior staff developer says: 'I posted my RFC in the company-wide channel and asked for approval by Friday. The Tax lead objected, so I escalated to their director to overrule them. I didn't mention that Tax already has a circuit breaker because it would weaken my case.' Identify the problems and propose fixes.",
+      "answer": "No pre-wiring: key stakeholders were surprised in a large forum; share drafts one-on-one first and incorporate objections. Escalating immediately turns a proposal into a conflict and spends trust; first treat the objection as information, ask what would need to be true, and lower adoption cost. Hiding Tax's existing circuit breaker undermines trust; acknowledge it, credit it, and consider building the shared approach from it. Recruit an early adopter for evidence and use a sponsor only for genuine priority conflicts with a clear, coalition-backed ask.",
+      "explanation": "Tests pre-wiring, handling resistance, honest writing and appropriate escalation."
+    },
+    {
+      "id": "q8",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Choosing not to push a low-value team to adopt your change can be part of effective influence.",
+      "answer": true,
+      "explanation": "Influence and goodwill are finite; spend them where value is real and state the rationale for the rest."
+    }
+  ]
+}

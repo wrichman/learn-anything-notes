@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "topic": "Amazon Principal Engineer",
+  "topic_slug": "amazon-principal-engineer",
+  "concept_slug": "cost-aware-architecture",
+  "concept_name": "Cost-Aware Architecture",
+  "created": "2026-12-05 14:47:26",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Total monthly cost is $60,000 for 300 million requests. What is the cost per 1,000 requests?",
+      "options": [
+        "$0.02",
+        "$0.20",
+        "$2.00",
+        "$0.0002"
+      ],
+      "answer": "$0.20",
+      "explanation": "60,000 / 300,000,000 x 1,000 = $0.20."
+    },
+    {
+      "id": "q2",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: A 40% year-over-year increase in total cloud spend always indicates an efficiency problem.",
+      "answer": false,
+      "explanation": "If volume grew faster than spend, unit cost fell. Cost per unit of value, not the total, shows efficiency."
+    },
+    {
+      "id": "q3",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "A committed rate of $0.06/hour versus an on-demand rate of $0.10/hour breaks even at ______% utilization of the term.",
+      "accepted_answers": [
+        "60",
+        "60%",
+        "sixty"
+      ],
+      "answer": "60",
+      "explanation": "Breakeven utilization = committed rate / on-demand rate = 0.6."
+    },
+    {
+      "id": "q4",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which are common low-risk efficiency levers? (Select all that apply)",
+      "options": [
+        "Autoscaling a fleet that is sized for peak 24x7",
+        "Storage lifecycle policies that move cold data to cheaper tiers",
+        "Reducing log retention to what is actually required",
+        "Removing redundancy that protects availability SLOs",
+        "Disabling alarms to cut monitoring cost"
+      ],
+      "answer": [
+        "Autoscaling a fleet that is sized for peak 24x7",
+        "Storage lifecycle policies that move cold data to cheaper tiers",
+        "Reducing log retention to what is actually required"
+      ],
+      "explanation": "Frugality removes waste; cutting protective redundancy or alarms trades customer impact for savings."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "A project saves $2,000/month and needs 40 engineer-weeks at $5,000 per week. What is its payback period?",
+      "options": [
+        "10 months",
+        "40 months",
+        "100 months",
+        "4 months"
+      ],
+      "answer": "100 months",
+      "explanation": "40 x 5,000 = $200,000; 200,000 / 2,000 = 100 months, likely longer than the system's useful life."
+    },
+    {
+      "id": "q6",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which design choice is most likely to make cost grow faster than traffic?",
+      "options": [
+        "Caching hot reads",
+        "Synchronous fan-out where each request calls more downstream services as the catalog grows",
+        "Batching small writes",
+        "Compressing payloads"
+      ],
+      "answer": "Synchronous fan-out where each request calls more downstream services as the catalog grows",
+      "explanation": "Fan-out that scales with data size makes per-request cost rise over time, a superlinear cost shape."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "A design doc's cost section says: 'Cost: should be low. We'll buy 3-year commitments for all capacity to get the biggest discount, and remove the second availability zone since it's mostly idle.' Identify the problems and fix them.",
+      "answer": "No unit-cost target or numbers; define cost per unit of value at current and peak load. Committing all capacity for 3 years ignores breakeven utilization, forecast uncertainty and planned architecture changes; commit only the stable baseline above breakeven and keep the rest on-demand or autoscaled. Removing the second zone trades away availability (it carries load when a zone fails); frugality removes waste, not customer protection. Add the top cost drivers, their cost shapes, and a review mechanism.",
+      "explanation": "Tests cost targets, commitment economics and the line between frugality and false economy."
+    },
+    {
+      "id": "q8",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Without unit-cost visibility and a regular review forum, savings from a one-off efficiency push tend to erode.",
+      "answer": true,
+      "explanation": "Efficiency needs to be a mechanism (dashboards, design-review cost sections, budget alarms, inspection), not only a campaign."
+    }
+  ]
+}

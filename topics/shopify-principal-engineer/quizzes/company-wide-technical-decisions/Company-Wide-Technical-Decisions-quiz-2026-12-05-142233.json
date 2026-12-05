@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "topic": "Shopify Principal Engineer",
+  "topic_slug": "shopify-principal-engineer",
+  "concept_slug": "company-wide-technical-decisions",
+  "concept_name": "Company-Wide Technical Decisions",
+  "created": "2026-12-05 14:22:33",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which question should come first in a build-vs-buy decision?",
+      "options": [
+        "Which vendor has the best sales demo?",
+        "Is this capability part of what differentiates the product for merchants?",
+        "How many developers are currently idle?",
+        "Which option uses the newest technology?"
+      ],
+      "answer": "Is this capability part of what differentiates the product for merchants?",
+      "explanation": "Differentiating capabilities usually justify building; commodity ones usually favour buying or adopting open source."
+    },
+    {
+      "id": "q2",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which costs belong in the total cost of ownership of building in-house? (Select all that apply)",
+      "options": [
+        "Initial engineering effort",
+        "Ongoing maintenance and upgrades",
+        "On-call and security patching",
+        "Opportunity cost of the developers",
+        "The vendor's license fee"
+      ],
+      "answer": [
+        "Initial engineering effort",
+        "Ongoing maintenance and upgrades",
+        "On-call and security patching",
+        "Opportunity cost of the developers"
+      ],
+      "explanation": "Building avoids license fees but carries ongoing maintenance, operational and opportunity costs."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: A versioned public API contract that third-party apps depend on is a two-way door because you can always ship a new version.",
+      "answer": false,
+      "explanation": "External integrators must change their code to move; once published, the contract is expensive to reverse. Versioning and deprecation windows reduce, but do not remove, that cost."
+    },
+    {
+      "id": "q4",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "A short document recording the context, decision, options and consequences of one architectural choice is an Architecture Decision ______ (ADR).",
+      "accepted_answers": [
+        "Record",
+        "record",
+        "Records"
+      ],
+      "answer": "Record",
+      "explanation": "ADRs capture why a decision made sense at the time so future developers can understand or revisit it."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "An accepted ADR is now wrong because traffic grew 10x. What is the recommended practice?",
+      "options": [
+        "Edit the original ADR to reflect the new decision",
+        "Delete the original ADR",
+        "Write a new ADR that supersedes it and mark the old one superseded",
+        "Leave both unchanged and announce the change in chat"
+      ],
+      "answer": "Write a new ADR that supersedes it and mark the old one superseded",
+      "explanation": "Records are history; supersession keeps the reasoning trail intact."
+    },
+    {
+      "id": "q6",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "Supporting a decision you argued against, after a fair process, while recording your concerns is called 'disagree and ______'.",
+      "accepted_answers": [
+        "commit",
+        "Commit"
+      ],
+      "answer": "commit",
+      "explanation": "It keeps the organization moving while preserving concerns and revisit triggers for later evidence."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "A proposal says: 'We will buy vendor X for checkout fraud scoring. Callers will use the vendor SDK directly. This is reversible, so no ADR or review is needed. Price is lower than building, so the decision is clear.' Identify the problems and propose fixes.",
+      "answer": "Calling the vendor SDK directly from many callers makes it hard to reverse; wrap it behind an internal interface. Fraud scoring on the checkout hot path is a peak-season reliability and data-handling risk, so it needs review (latency, fallback when the vendor is down, data residency and privacy, security). Comparing price alone ignores integration, maintenance and switching costs, and whether fraud scoring is differentiating. Write an ADR with options, consequences and revisit triggers.",
+      "explanation": "Tests door classification, wrapping the boundary, TCO beyond price and recording decisions."
+    },
+    {
+      "id": "q8",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Treating every company-wide decision as a one-way door is the safest approach.",
+      "answer": false,
+      "explanation": "Heavy process on reversible decisions slows the organization; the cost of not deciding is also real."
+    }
+  ]
+}

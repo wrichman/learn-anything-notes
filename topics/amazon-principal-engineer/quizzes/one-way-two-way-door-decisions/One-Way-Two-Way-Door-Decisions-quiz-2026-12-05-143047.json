@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "topic": "Amazon Principal Engineer",
+  "topic_slug": "amazon-principal-engineer",
+  "concept_slug": "one-way-two-way-door-decisions",
+  "concept_name": "One-Way & Two-Way Door Decisions",
+  "created": "2026-12-05 14:30:47",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "What primarily determines whether a decision is a one-way or two-way door?",
+      "options": [
+        "How many engineers work on it",
+        "How long it takes to implement",
+        "How costly and slow it is to reverse, and who bears that cost",
+        "Whether a director approved it"
+      ],
+      "answer": "How costly and slow it is to reverse, and who bears that cost",
+      "explanation": "Reversibility, not size or effort, defines the door type."
+    },
+    {
+      "id": "q2",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which are typically one-way doors? (Select all that apply)",
+      "options": [
+        "Permanently deleting customer data",
+        "Publishing a public SDK method customers code against",
+        "Changing a dashboard layout",
+        "Trying a new library inside one service behind a flag",
+        "Signing a multi-year committed-spend contract"
+      ],
+      "answer": [
+        "Permanently deleting customer data",
+        "Publishing a public SDK method customers code against",
+        "Signing a multi-year committed-spend contract"
+      ],
+      "explanation": "Deletions, external contracts and public APIs are hard or impossible to reverse; dashboards and flagged changes are easy to undo."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Many one-way door decisions can be restructured so that most of the steps become two-way doors.",
+      "answer": true,
+      "explanation": "Feature flags, versioning, dual-writes, shadow reads and pilots defer the irreversible step until evidence is in."
+    },
+    {
+      "id": "q4",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "The Amazon Leadership Principle that asks leaders to challenge decisions and then fully support them once made is 'Have Backbone; Disagree and ______'.",
+      "accepted_answers": [
+        "Commit",
+        "commit"
+      ],
+      "answer": "Commit",
+      "explanation": "Disagree specifically and early; once decided, commit wholly."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Who should usually decide a two-way door decision?",
+      "options": [
+        "The most senior engineer in the organization",
+        "A cross-org review board",
+        "The owners closest to the work, with light review",
+        "Nobody; two-way doors don't need decisions"
+      ],
+      "answer": "The owners closest to the work, with light review",
+      "explanation": "Pushing reversible decisions down keeps the organization fast; the cost of being wrong is low."
+    },
+    {
+      "id": "q6",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Disagree and commit applies equally to concerns about legal, ethical or safety issues.",
+      "answer": false,
+      "explanation": "Those are escalated, not committed to; disagree and commit governs ordinary business and technical judgment calls."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "A plan states: 'This is a two-way door because it's a small change: we will delete the old order archive table (3 TB) tonight to save cost. If we need it, we'll rebuild it.' Identify the problem and propose a safer approach.",
+      "answer": "Deleting data is a one-way door regardless of how small the change looks; the archive may not be rebuildable from other sources. Safer: confirm no consumers via access logs, snapshot or export to cheaper cold storage first, set a retention period before the final delete, get wider review, and record the decision with a revisit point.",
+      "explanation": "Tests recognizing hidden one-way doors and converting them with reversible steps."
+    },
+    {
+      "id": "q8",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which elements belong in a decision record? (Select all that apply)",
+      "options": [
+        "Options considered",
+        "Who disagreed and why",
+        "Revisit triggers",
+        "The full chat history of the discussion",
+        "Door type and reversal cost"
+      ],
+      "answer": [
+        "Options considered",
+        "Who disagreed and why",
+        "Revisit triggers",
+        "Door type and reversal cost"
+      ],
+      "explanation": "Decision records are short and findable; they capture the reasoning, dissent and conditions for reopening, not raw transcripts."
+    }
+  ]
+}
