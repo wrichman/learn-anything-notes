@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "topic": "Microsoft Principal Engineer",
+  "topic_slug": "microsoft-principal-engineer",
+  "concept_slug": "estimating-unblocking-small-tasks",
+  "concept_name": "Estimating & Unblocking Small Tasks",
+  "created": "2026-12-05 13:15:18",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which estimate is most useful to a lead?",
+      "options": [
+        "\"Done Friday.\" (privately padded by 50%)",
+        "\"2-3 days, assuming the existing retry helper works for queues; +2 days if not.\"",
+        "\"Hard to say until I'm done.\"",
+        "\"A sprint, probably.\""
+      ],
+      "answer": "\"2-3 days, assuming the existing retry helper works for queues; +2 days if not.\"",
+      "explanation": "Ranges with explicit assumptions are honest and let others plan around the risk."
+    },
+    {
+      "id": "q2",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "An estimate is a commitment you should not change once given.",
+      "answer": false,
+      "explanation": "It's a forecast. The commitment is to update it and tell dependents promptly when you learn something new."
+    },
+    {
+      "id": "q3",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "A short, timeboxed investigation whose output is an answer and a revised estimate (not production code) is called a ____.",
+      "accepted_answers": [
+        "spike",
+        "research spike",
+        "timeboxed spike"
+      ],
+      "answer": "spike",
+      "explanation": "Spikes turn unknowns into knowns before you commit to an estimate."
+    },
+    {
+      "id": "q4",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which belong in a good request for help? (Select all that apply)",
+      "options": [
+        "What you're trying to do and why",
+        "What you tried and what you observed (errors, logs, links)",
+        "Your current hypothesis and a specific ask",
+        "A complaint about the other team's documentation"
+      ],
+      "answer": [
+        "What you're trying to do and why",
+        "What you tried and what you observed (errors, logs, links)",
+        "Your current hypothesis and a specific ask"
+      ],
+      "explanation": "Context, evidence, hypothesis and a concrete ask let the helper answer without follow-up questions."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Scenario: your 2-day task is on day 3 and about 60% done because an SDK behaves unexpectedly. What should you do?",
+      "options": [
+        "Say nothing and work late to catch up",
+        "Today, tell your lead and dependents what's done, what's left, the cause, the new range and any help needed; update the work item",
+        "Wait until the sprint review to mention it",
+        "Quietly cut the tests to finish on time"
+      ],
+      "answer": "Today, tell your lead and dependents what's done, what's left, the cause, the new range and any help needed; update the work item",
+      "explanation": "Raising slips early is what makes an engineer predictable and trustworthy."
+    },
+    {
+      "id": "q6",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "Being blocked by another team means you should wait quietly until they respond.",
+      "answer": false,
+      "explanation": "Escalate with a specific ask, who and by when, through your lead if needed, and work on something unblocked meanwhile."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "Improve this help request posted in a partner team's channel:\n\n\"Hey, your library isn't working for me. Can someone help?\"",
+      "answer": "Rewrite with context, evidence and a specific ask, e.g.: \"Working on work item #NNNN (daily audit export to customer storage). I need a managed-identity token with permission X for storage. Using library version Y, calling Z returns error E (log/build link). I tried A and B; docs don't cover this permission. Hypothesis: the library doesn't support this scope yet. Question: is there a supported way, or should I file a feature request? This blocks a release item due on <date>.\"",
+      "explanation": "Good questions respect the helper's time and often get solved faster; including impact helps the other team prioritise."
+    }
+  ]
+}

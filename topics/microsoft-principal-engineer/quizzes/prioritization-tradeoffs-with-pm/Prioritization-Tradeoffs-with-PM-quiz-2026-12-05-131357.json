@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "topic": "Microsoft Principal Engineer",
+  "topic_slug": "microsoft-principal-engineer",
+  "concept_slug": "prioritization-tradeoffs-with-pm",
+  "concept_name": "Prioritization & Tradeoffs with PM",
+  "created": "2026-12-05 13:13:57",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "With a fixed team, which dimension tends to flex silently if nobody defends it?",
+      "options": [
+        "Scope",
+        "Quality",
+        "Time",
+        "Headcount"
+      ],
+      "answer": "Quality",
+      "explanation": "Scope and dates are visible; quality erodes quietly and shows up later as incidents and on-call load. Itemize it so it can be traded honestly."
+    },
+    {
+      "id": "q2",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which are typically non-negotiable for a GA release of an Azure-scale service? (Select all that apply)",
+      "options": [
+        "Security and privacy requirements (SDL, threat model)",
+        "Safe ring-based deployment with the ability to roll back or flag off",
+        "Minimum observability: alerts and a TSG",
+        "Support for every requested scenario",
+        "Multi-region active-active writes"
+      ],
+      "answer": [
+        "Security and privacy requirements (SDL, threat model)",
+        "Safe ring-based deployment with the ability to roll back or flag off",
+        "Minimum observability: alerts and a TSG"
+      ],
+      "explanation": "Scenario breadth and topology choices are scope or design decisions; security, safe deployment and observability are bars, not scope."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Before negotiating a 'fixed' date, you should find out why it is fixed.",
+      "answer": true,
+      "explanation": "External events and contracts make time expensive; internal preferences may make a short slip the cheapest lever."
+    },
+    {
+      "id": "q4",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "An agreed amount of allowed unreliability derived from an SLO, which can trigger a shift to reliability work when exhausted, is called an error ______.",
+      "accepted_answers": [
+        "budget",
+        "Budget"
+      ],
+      "answer": "budget",
+      "explanation": "Error budgets give a pre-agreed, data-driven way to say no to features."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Scenario: the PM asks for a feature that would add ~4 engineer-weeks to a full plan. Which response best shows 63-level judgement?",
+      "options": [
+        "'We can't do it, the plan is full.'",
+        "'Sure, we'll find a way.'",
+        "Restate the goal, quantify cost and displaced work, cite usage data, offer 2-3 options with a recommendation and a decision date",
+        "Escalate to the engineering manager to decide"
+      ],
+      "answer": "Restate the goal, quantify cost and displaced work, cite usage data, offer 2-3 options with a recommendation and a decision date",
+      "explanation": "Saying no with data means making the tradeoff decidable, not refusing or silently absorbing."
+    },
+    {
+      "id": "q6",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: A RICE score should decide priority on its own once computed.",
+      "answer": false,
+      "explanation": "Frameworks expose assumptions and structure the conversation; the decision is still a judgement."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "Improve this reply to a PM: 'No. That feature is a bad idea and we don't have time. We need to focus on tech debt.'",
+      "answer": "Restate the PM's goal; quantify the cost (e.g. ~3 engineer-weeks) and what it would displace; cite evidence for the competing work (e.g. Sev2 count, error-budget burn, which debt item and its impact); offer options such as a smaller slice, a later date, or swapping a lower-value item; give a recommendation and a decision date; record the deferred item below the line.",
+      "explanation": "Turns a flat refusal into a data-backed, collaborative tradeoff."
+    },
+    {
+      "id": "q8",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "Keeping a visible '______ the line' list of cut items helps stakeholders see what was traded and revisit it later.",
+      "accepted_answers": [
+        "below",
+        "Below"
+      ],
+      "answer": "below",
+      "explanation": "Cut items stay visible with reasons, so the tradeoff is explicit and revisitable."
+    }
+  ]
+}

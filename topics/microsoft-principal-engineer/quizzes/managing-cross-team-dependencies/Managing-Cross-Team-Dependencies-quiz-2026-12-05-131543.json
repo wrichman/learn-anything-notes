@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "topic": "Microsoft Principal Engineer",
+  "topic_slug": "microsoft-principal-engineer",
+  "concept_slug": "managing-cross-team-dependencies",
+  "concept_name": "Managing Cross-Team Dependencies",
+  "created": "2026-12-05 13:15:43",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which API change is most likely to be non-breaking for existing consumers?",
+      "options": [
+        "Renaming a response field",
+        "Changing a field from integer to decimal",
+        "Adding a new optional field to a response that clients tolerate unknown fields in",
+        "Making a previously optional request field required"
+      ],
+      "answer": "Adding a new optional field to a response that clients tolerate unknown fields in",
+      "explanation": "Additive, optional changes are the safe default; renames, type changes and new required fields break callers."
+    },
+    {
+      "id": "q2",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "Adding a new enum value to a response can break consumers that use strict deserializers or exhaustive switches.",
+      "answer": true,
+      "explanation": "This is why enum additions need care: string-typed values, documented 'unknown' handling, or versioning."
+    },
+    {
+      "id": "q3",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "The observation that with enough users, every observable behaviour of an API will be depended on by somebody is known as ____'s law.",
+      "accepted_answers": [
+        "Hyrum",
+        "Hyrum's",
+        "Hyrums"
+      ],
+      "answer": "Hyrum",
+      "explanation": "Document what is guaranteed and use contract tests so implicit dependencies become explicit."
+    },
+    {
+      "id": "q4",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Scenario: a partner engineer said your request 'sounds reasonable' in chat three weeks ago; your milestone is in five weeks. What is the best next step?",
+      "options": [
+        "Wait; they said it was reasonable",
+        "Escalate immediately to their skip-level manager",
+        "Ask for a work item in their backlog with a target iteration, offering a drafted contract and to send the PR yourself",
+        "Build your own copy of their service"
+      ],
+      "answer": "Ask for a work item in their backlog with a target iteration, offering a drafted contract and to send the PR yourself",
+      "explanation": "Turn an informal 'yes' into a scheduled commitment and make it cheap for them to deliver. Escalating over someone's head first damages trust."
+    },
+    {
+      "id": "q5",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which techniques decouple your delivery timeline from a partner's API delivery? Select all that apply.",
+      "options": [
+        "Building against a mock/fake of the agreed contract",
+        "Putting the integration behind a feature flag",
+        "A fallback path on existing APIs for early rings",
+        "Waiting to start coding until their API reaches GA"
+      ],
+      "answer": [
+        "Building against a mock/fake of the agreed contract",
+        "Putting the integration behind a feature flag",
+        "A fallback path on existing APIs for early rings"
+      ],
+      "explanation": "Waiting for GA turns their slip into your slip; the others let you keep shipping."
+    },
+    {
+      "id": "q6",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "When a partner's committed date slips and threatens your milestone, the first step should be a joint conversation with the partner engineer before involving managers.",
+      "answer": true,
+      "explanation": "Talk to the engineer first, then go jointly to both managers with options. Never surprise a partner by escalating over their head."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "Improve this escalation email:\n\n\"To: Partner team's director\nSubject: Your team is blocking us AGAIN\nThe permissions team still hasn't delivered ListGrants. This is unacceptable and will make us miss Q2. Please fix.\"",
+      "answer": "Send to both engineering managers (after aligning with the partner engineer), not over their heads to a director. Neutral subject, e.g. 'Decision needed: ListGrants timing vs Q2 external-sharing'. State the impact and dates, what has been agreed and tried, and two or three options with costs (e.g. ship ring 0/1 on a fan-out fallback and move GA one sprint; descope paging; reprioritise one sprint of their work), plus your recommendation and the decision date needed. Remove blame and emotional language.",
+      "explanation": "An escalation is a request for a decision with clear options, raised early and jointly."
+    },
+    {
+      "id": "q8",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "Tests that encode what a consumer relies on and run in the provider's pipeline, so breaking changes fail the provider's build, are called consumer-driven ____ tests.",
+      "accepted_answers": [
+        "contract",
+        "contracts"
+      ],
+      "answer": "contract",
+      "explanation": "They make dependencies explicit and catch breaks before production."
+    }
+  ]
+}

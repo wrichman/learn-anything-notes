@@ -159,7 +159,12 @@
           "span": 0.9
         }
       ],
-      "courseTopic": "microsoft-principal-engineer"
+      "courseTopic": "microsoft-principal-engineer",
+      "courseVideo": {
+        "url": "https://www.youtube.com/watch?v=Xfq5iyX7BLQ",
+        "title": "Why and How to be a big-tech Principal Engineer",
+        "channel": "The Deliberate Engineer"
+      }
     }
   ]
 }

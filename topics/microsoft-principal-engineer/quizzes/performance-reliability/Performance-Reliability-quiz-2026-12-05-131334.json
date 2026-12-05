@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "topic": "Microsoft Principal Engineer",
+  "topic_slug": "microsoft-principal-engineer",
+  "concept_slug": "performance-reliability",
+  "concept_name": "Performance & Reliability",
+  "created": "2026-12-05 13:13:34",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "P99 latency doubled after a deploy, but the CPU sampling profile looks the same as before. Which is the most likely next step?",
+      "options": [
+        "Conclude the regression is in a dependency and file a ticket with them",
+        "Capture a wall-clock/async profile and thread-pool metrics to look for blocking or starvation",
+        "Increase the VM size",
+        "Roll forward with a micro-optimisation of the hottest function"
+      ],
+      "answer": "Capture a wall-clock/async profile and thread-pool metrics to look for blocking or starvation",
+      "explanation": "On-CPU sampling hides time spent blocked on I/O, locks or a starved thread pool (e.g. sync-over-async in .NET). Wall-clock profiling reveals it."
+    },
+    {
+      "id": "q2",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "It is safe to automatically retry any failed HTTP request as long as you use exponential backoff.",
+      "answer": false,
+      "explanation": "Retry only transient failures, and only idempotent operations (or ones made idempotent with an idempotency key). Retrying a 400 or a non-idempotent POST can be useless or harmful."
+    },
+    {
+      "id": "q3",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "Adding randomness to backoff delays so that many clients do not retry in synchronised waves is called ____.",
+      "accepted_answers": [
+        "jitter",
+        "adding jitter",
+        "full jitter"
+      ],
+      "answer": "jitter",
+      "explanation": "Without jitter, clients that failed together retry together, re-overloading a recovering service."
+    },
+    {
+      "id": "q4",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Scenario: the SDK retries 3 times and the API gateway in front of it also retries 3 times (each retry is in addition to the first attempt). In the worst case, how many calls can one user request cause at the backend?",
+      "options": [
+        "6",
+        "9",
+        "16",
+        "27"
+      ],
+      "answer": "16",
+      "explanation": "(1 + 3) × (1 + 3) = 16 attempts. Amplification multiplies across layers, which is why retries should live at one layer with a retry budget."
+    },
+    {
+      "id": "q5",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which are forms of backpressure or overload protection? Select all that apply.",
+      "options": [
+        "Bounded queues with rejection when full",
+        "Returning 503/429 with Retry-After",
+        "Per-dependency concurrency limits (bulkheads)",
+        "Raising client timeouts to 100 seconds"
+      ],
+      "answer": [
+        "Bounded queues with rejection when full",
+        "Returning 503/429 with Retry-After",
+        "Per-dependency concurrency limits (bulkheads)"
+      ],
+      "explanation": "Longer timeouts hold resources longer and make overload worse; the others signal or contain overload early."
+    },
+    {
+      "id": "q6",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "Little's Law: average concurrency in a system equals throughput multiplied by average ____.",
+      "accepted_answers": [
+        "latency",
+        "response time",
+        "time in system",
+        "wait time"
+      ],
+      "answer": "latency",
+      "explanation": "At constant RPS, rising latency directly raises in-flight requests, consuming threads and connections."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "Review this resilience config for a call to a dependency whose P99.9 is 120 ms, from an API that promises callers 1 s:\n\nclient.Timeout = TimeSpan.FromSeconds(100);\nretry: 5 attempts, fixed 100 ms delay, on any non-2xx status, for all HTTP methods;\nwork queue: unbounded ConcurrentQueue.",
+      "answer": "Per-attempt timeout should be near the dependency's P99.9 (e.g. 150-250 ms) with an overall deadline under the 1 s caller budget, not 100 s. Retries: 1-2 attempts, capped exponential backoff with jitter, only on transient errors (timeouts, 503, 429 honouring Retry-After, resets), only for idempotent methods or with idempotency keys, under a retry budget, and only at one layer. Add a circuit breaker. Replace the unbounded queue with a bounded queue/concurrency limit that sheds load with 429/503 + Retry-After.",
+      "explanation": "Defaults and unbounded structures turn a dependency slowdown into your outage."
+    },
+    {
+      "id": "q8",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "A deadline (remaining time budget) should be propagated down the call chain so a child call never waits longer than its caller is still willing to wait.",
+      "answer": true,
+      "explanation": "Otherwise downstream work continues after the caller has given up, wasting capacity during exactly the moments it is scarce."
+    }
+  ]
+}

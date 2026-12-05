@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "topic": "Microsoft Principal Engineer",
+  "topic_slug": "microsoft-principal-engineer",
+  "concept_slug": "code-review-mentoring-juniors",
+  "concept_name": "Code Review & Mentoring Juniors",
+  "created": "2026-12-05 13:14:41",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "In a PR, which of these deserves your attention first because it is most expensive to change later?",
+      "options": [
+        "Inconsistent variable naming",
+        "A new field on a contract that partner teams deserialize",
+        "Missing blank line between methods",
+        "A long method that could be split"
+      ],
+      "answer": "A new field on a contract that partner teams deserialize",
+      "explanation": "Contracts, wire formats and persisted data are hardest to undo once shipped; style issues can be fixed any time or by tooling."
+    },
+    {
+      "id": "q2",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "If you keep leaving the same formatting comments on PRs, the best fix is to encode the rule in tooling (analyzers, .editorconfig, PR build validation).",
+      "answer": true,
+      "explanation": "Automate style once so human review time goes to design, failure modes and operability."
+    },
+    {
+      "id": "q3",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "In pair programming, the person at the keyboard is the driver and the person guiding with questions is the ____.",
+      "accepted_answers": [
+        "navigator",
+        "the navigator"
+      ],
+      "answer": "navigator",
+      "explanation": "When mentoring, let the junior drive and navigate with questions so they practise doing, not watching."
+    },
+    {
+      "id": "q4",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which practices make code review comments more effective? Select all that apply.",
+      "options": [
+        "Labelling comments as blocking, suggestion, nit or question",
+        "Explaining the reason or linking the incident/doc behind a request",
+        "Blocking approval until the code matches your preferred design pattern",
+        "Moving a long back-and-forth thread to a call or pairing session"
+      ],
+      "answer": [
+        "Labelling comments as blocking, suggestion, nit or question",
+        "Explaining the reason or linking the incident/doc behind a request",
+        "Moving a long back-and-forth thread to a call or pairing session"
+      ],
+      "explanation": "Blocking on preference without a concrete cost slows the team; the others clarify severity, transfer reasoning and resolve stuck threads."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Scenario: a junior's PR is correct and safe, but you would have used a different design pattern. What is the best response?",
+      "options": [
+        "Request changes until they use your pattern",
+        "Approve and leave a labelled non-blocking suggestion with your reasoning",
+        "Approve silently to save time",
+        "Rewrite it yourself in a follow-up PR without telling them"
+      ],
+      "answer": "Approve and leave a labelled non-blocking suggestion with your reasoning",
+      "explanation": "Share the idea and the why without holding the PR hostage; block only for concrete risk."
+    },
+    {
+      "id": "q6",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "A good mentoring pairing session has the senior engineer type most of the code so the junior can see the right way to do it.",
+      "answer": false,
+      "explanation": "The junior should drive; the senior navigates, thinks aloud about decisions, and debriefs afterwards."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "Improve this review comment left on a junior engineer's PR:\n\n\"This is sloppy. Don't swallow exceptions. Also rename x to something better. And fix the formatting everywhere. Requesting changes.\"",
+      "answer": "Review the code, not the person: drop 'sloppy'. Separate and label by severity, e.g. 'blocking: the empty catch hides failures (including 429 throttling), so on call we couldn't tell cleanup is failing. Can we catch the specific exceptions, log with the correlation ID and emit a failure metric?' Make naming a 'nit:' with a suggestion, and route formatting to analyzers/.editorconfig rather than manual comments. Add genuine praise for what works and offer to pair if helpful.",
+      "explanation": "Effective comments are labelled, explain why, are actionable, and keep tone on the code."
+    },
+    {
+      "id": "q8",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "Mentoring progression: pair on the task, then review their ____ before code, then review only the PR, then have them review others.",
+      "accepted_answers": [
+        "plan",
+        "design",
+        "approach",
+        "design plan"
+      ],
+      "answer": "plan",
+      "explanation": "Gradually moving review earlier-to-later and then handing over reviewing builds independent ownership."
+    }
+  ]
+}

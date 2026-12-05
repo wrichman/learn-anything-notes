@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "topic": "Microsoft Principal Engineer",
+  "topic_slug": "microsoft-principal-engineer",
+  "concept_slug": "on-call-incident-basics",
+  "concept_name": "On-Call & Incident Basics",
+  "created": "2026-12-05 13:15:32",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "During a live incident, what is the on-call engineer's first priority?",
+      "options": [
+        "Restore service for customers (mitigate)",
+        "Find the root cause",
+        "Write the post-incident review",
+        "Fix the bug and deploy a hotfix"
+      ],
+      "answer": "Restore service for customers (mitigate)",
+      "explanation": "Mitigation before root cause: customers care about the outage ending."
+    },
+    {
+      "id": "q2",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "If a deployment correlates with incident onset and rollback is safe, you should roll back before proving causation.",
+      "answer": true,
+      "explanation": "Correlation plus a safe revert is enough to act; proving causation first can add an hour of impact."
+    },
+    {
+      "id": "q3",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "Mitigated is not the same as ____: repair items and root cause still follow.",
+      "accepted_answers": [
+        "resolved",
+        "fixed",
+        "closed"
+      ],
+      "answer": "resolved",
+      "explanation": "Mitigation stops the pain; resolution addresses the cause."
+    },
+    {
+      "id": "q4",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which are standard first-line mitigations? (select all that apply)",
+      "options": [
+        "Roll back the suspect deployment",
+        "Turn off the feature flag",
+        "Fail over or drain traffic from an unhealthy region",
+        "Shed load or disable a non-critical feature",
+        "Refactor the module before restarting it"
+      ],
+      "answer": [
+        "Roll back the suspect deployment",
+        "Turn off the feature flag",
+        "Fail over or drain traffic from an unhealthy region",
+        "Shed load or disable a non-critical feature"
+      ],
+      "explanation": "Refactoring is root-cause work, not mitigation."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Latency degrades on both the old and new build versions at the same moment, 25 minutes after your deployment and 2 minutes after a dependency's config change. What is the most likely cause?",
+      "options": [
+        "The dependency's config change",
+        "Your deployment",
+        "A random spike to ignore",
+        "Your alert thresholds"
+      ],
+      "answer": "The dependency's config change",
+      "explanation": "Scoping by build version: if old and new builds degrade together, your deployment is unlikely to be the cause; onset aligns with the dependency change. Engage their on-call via ICM."
+    },
+    {
+      "id": "q6",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "Severity should reflect how technically hard the bug is to fix.",
+      "answer": false,
+      "explanation": "Severity measures customer impact, not technical difficulty."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "Fix this incident status update:\n\n\"Looking into it. Some errors. Will update later.\"",
+      "answer": "A good update states impact with numbers, actions taken, next step and next update time, e.g.: \"Impact: ~18% of PUT /orders failing in West Europe since 01:58; other regions healthy. Actions: correlated with build 4.12.7; rollout halted, rollback to 4.12.6 in progress, dump captured. Next: verify error rate returns to baseline. Next update 02:50.\"",
+      "explanation": "Fixed-cadence, specific updates keep stakeholders informed and reduce interruptions."
+    },
+    {
+      "id": "q8",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "You've been working a Sev 2 for 25 minutes with no clear mitigation. What should you do?",
+      "options": [
+        "Escalate: page the secondary or incident manager",
+        "Keep going alone so you don't look unprepared",
+        "Downgrade to Sev 3 to reduce pressure",
+        "Wait for business hours"
+      ],
+      "answer": "Escalate: page the secondary or incident manager",
+      "explanation": "Escalating early is expected; late escalation is the failure."
+    }
+  ]
+}

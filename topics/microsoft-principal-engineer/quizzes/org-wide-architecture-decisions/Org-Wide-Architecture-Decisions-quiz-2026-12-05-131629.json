@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "topic": "Microsoft Principal Engineer",
+  "topic_slug": "microsoft-principal-engineer",
+  "concept_slug": "org-wide-architecture-decisions",
+  "concept_name": "Org-Wide Architecture Decisions",
+  "created": "2026-12-05 13:16:29",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which decision most clearly warrants a formal org-level architecture review?",
+      "options": [
+        "Choosing a JSON library behind an internal interface",
+        "Renaming a private method",
+        "Choosing the tenancy and data model for a shared platform used by many teams",
+        "Picking a unit test framework for one service"
+      ],
+      "answer": "Choosing the tenancy and data model for a shared platform used by many teams",
+      "explanation": "Irreversible or expensive-to-reverse decisions with large blast radius deserve formal review. Reversible, local choices should be made fast."
+    },
+    {
+      "id": "q2",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: inside Microsoft, the 'buy' option in build vs. buy often means adopting an existing first-party platform rather than purchasing from a vendor.",
+      "answer": true,
+      "explanation": "Adopting a shared internal platform or Azure service is typically the main alternative to building; third-party and open-source options also exist, subject to procurement, licensing and supply-chain review."
+    },
+    {
+      "id": "q3",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "A short document recording context, decision, alternatives, consequences and revisit conditions is called an Architecture Decision ____.",
+      "accepted_answers": [
+        "Record",
+        "ADR",
+        "record"
+      ],
+      "answer": "Record",
+      "explanation": "ADRs preserve the why behind decisions so they are not relitigated and so future engineers know when to revisit."
+    },
+    {
+      "id": "q4",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which costs belong in a lifetime total-cost-of-ownership comparison for building a component yourself? Select all that apply.",
+      "options": [
+        "On-call and incident response",
+        "Security patching and upgrades",
+        "Compliance certification and audit evidence",
+        "Only the initial engineering effort to reach feature parity"
+      ],
+      "answer": [
+        "On-call and incident response",
+        "Security patching and upgrades",
+        "Compliance certification and audit evidence"
+      ],
+      "explanation": "Building means owning the component forever. Initial effort is only one part of TCO."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Scenario: A team wants to build its own distributed cache because the shared platform's p99 is 3 ms over budget. What should you do first?",
+      "options": [
+        "Approve, since teams own their latency",
+        "Reject, since standardization always wins",
+        "Validate whether the latency budget is real and whether the gap can be closed via configuration, a client tier or a platform request, then compare lifetime costs",
+        "Escalate to the CVP"
+      ],
+      "answer": "Validate whether the latency budget is real and whether the gap can be closed via configuration, a client tier or a platform request, then compare lifetime costs",
+      "explanation": "Good architecture judgment questions the requirement and the fit gap before choosing; other teams may share the need and justify improving the platform."
+    },
+    {
+      "id": "q6",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: an architecture decision is effectively complete once the review meeting reaches agreement.",
+      "answer": false,
+      "explanation": "A decision sticks only with an ADR, named owners, a migration plan and a deprecation date for the losing option."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "Fix this architecture review plan:\n\n\"We'll present the proposal live at the review (no pre-read), discuss until everyone agrees, and then the teams can migrate when they have time.\"",
+      "answer": "Circulate a written proposal several days in advance so the meeting is for discussion. Agree decision criteria up front and include real alternatives including do-nothing. Name a single decider and consulted parties (e.g. DACI/RACI); seek informed consent, not unanimous consensus. Record the outcome in an ADR with consequences and revisit triggers. Assign migration owners with dates and a deprecation timeline for the old approach.",
+      "explanation": "Live-only presentations, consensus-seeking and unfunded migrations are the most common reasons org-wide decisions fail to land."
+    }
+  ]
+}

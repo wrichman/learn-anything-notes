@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "topic": "Microsoft Principal Engineer",
+  "topic_slug": "microsoft-principal-engineer",
+  "concept_slug": "end-to-end-feature-ownership",
+  "concept_name": "End-to-End Feature Ownership",
+  "created": "2026-12-05 13:15:30",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Why do Azure-scale teams separate code deployment from feature exposure?",
+      "options": [
+        "So a new code path can be enabled, ramped or turned off without a new deployment",
+        "So deployments can skip bake time",
+        "So feature flags can replace testing",
+        "So the binary can be deployed to all regions at once"
+      ],
+      "answer": "So a new code path can be enabled, ramped or turned off without a new deployment",
+      "explanation": "The binary ships dark through safe deployment rings; the flag controls exposure independently, which gives a fast kill switch and gradual ramp."
+    },
+    {
+      "id": "q2",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which are properties of a well-designed feature flag? (select all that apply)",
+      "options": [
+        "Defaults to off and fails safe if the flag service is unreachable",
+        "Uses sticky bucketing on a stable key such as tenant ID",
+        "Has an owner and a removal date",
+        "Picks a random cohort on each request for statistical fairness",
+        "Requires a redeploy to turn off, to prevent accidental flips"
+      ],
+      "answer": [
+        "Defaults to off and fails safe if the flag service is unreachable",
+        "Uses sticky bucketing on a stable key such as tenant ID",
+        "Has an owner and a removal date"
+      ],
+      "explanation": "Per-request randomness makes customers flip between paths; a flag that needs a redeploy to turn off is not a kill switch."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "Go/no-go thresholds for each rollout stage are best decided after looking at the canary data, so they reflect reality.",
+      "answer": false,
+      "explanation": "Thresholds should be written in advance; deciding them after seeing data invites rationalising regressions."
+    },
+    {
+      "id": "q4",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "A written guide that tells an on-call engineer how to diagnose and mitigate problems with your feature is called a ____ (abbreviation).",
+      "accepted_answers": [
+        "TSG",
+        "troubleshooting guide",
+        "TSG (troubleshooting guide)"
+      ],
+      "answer": "TSG",
+      "explanation": "A troubleshooting guide should exist before the feature takes real traffic."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Your feature is at 1% and export failures are 2% for very large tenants, while your threshold is 0.5%. The PM says 'it's only 1%, keep going'. What is the owner's best move?",
+      "options": [
+        "Pause promotion, apply a mitigation, and send a status with impact and a new date",
+        "Continue to 5% because absolute impact is small",
+        "Roll back the binary in all regions",
+        "Silently raise the threshold to 3%"
+      ],
+      "answer": "Pause promotion, apply a mitigation, and send a status with impact and a new date",
+      "explanation": "A breached pre-agreed gate means hold; communicate early with a plan. A flag-level mitigation is faster and narrower than a binary rollback."
+    },
+    {
+      "id": "q6",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "Flipping a feature flag off is typically much faster than rolling back a binary through the deployment train.",
+      "answer": true,
+      "explanation": "Binary rollback follows the release pipeline and can take hours; a flag flip should take minutes with no redeploy."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "Fix this 'definition of done' an engineer wrote for their feature:\n\n\"Done when: PR merged, unit tests pass, flag set to 100%.\"",
+      "answer": "Done should also include: rollout completed through the planned stages with go/no-go criteria met; telemetry, dashboards, alerts and a TSG in place; the success metric that justified the feature checked after GA; the flag removed and dead code deleted; docs updated. Merged code at 100% with a live flag still leaves flag debt and unknown impact.",
+      "explanation": "Ownership at SDE II covers outcome and close-out, not just merge."
+    },
+    {
+      "id": "q8",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which items are commonly 'hidden work' an SDE II owner should surface early? (select all that apply)",
+      "options": [
+        "Privacy/compliance review",
+        "Localisation and accessibility",
+        "Telemetry, alerts and TSG",
+        "Flag removal after GA",
+        "Choosing the colour of the PR description"
+      ],
+      "answer": [
+        "Privacy/compliance review",
+        "Localisation and accessibility",
+        "Telemetry, alerts and TSG",
+        "Flag removal after GA"
+      ],
+      "explanation": "These routinely surface late and block stages if not planned up front."
+    }
+  ]
+}

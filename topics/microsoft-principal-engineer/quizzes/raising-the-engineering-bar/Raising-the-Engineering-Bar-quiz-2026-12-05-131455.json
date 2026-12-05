@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "topic": "Microsoft Principal Engineer",
+  "topic_slug": "microsoft-principal-engineer",
+  "concept_slug": "raising-the-engineering-bar",
+  "concept_name": "Raising the Engineering Bar",
+  "created": "2026-12-05 13:14:55",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "What makes an engineering standard most likely to be followed across several teams?",
+      "options": [
+        "Making it long and comprehensive",
+        "A clear why, few rules, and enforcement through tooling or paved roads",
+        "Announcing it in an all-hands",
+        "Having the principal engineer review every PR"
+      ],
+      "answer": "A clear why, few rules, and enforcement through tooling or paved roads",
+      "explanation": "Standards stick when people understand the problem they prevent and the right way is the easy, automated way."
+    },
+    {
+      "id": "q2",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "Labelling review comments by severity (for example blocking, should fix, nit) helps authors prioritise and keeps reviews from feeling uniformly blocking.",
+      "answer": true,
+      "explanation": "Unlabelled comments all read as blocking. Labels make expectations clear and speed up reviews."
+    },
+    {
+      "id": "q3",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "Tech debt should be prioritised by its ongoing cost, sometimes called its ____, multiplied by how often the area changes, against the cost to fix.",
+      "accepted_answers": [
+        "interest",
+        "Interest",
+        "interest rate"
+      ],
+      "answer": "interest",
+      "explanation": "Interest is the recurring cost: incidents, on-call hours, lost engineer time, build minutes, operating cost or risk."
+    },
+    {
+      "id": "q4",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which are good sources of data for quantifying tech-debt interest?",
+      "options": [
+        "Incidents grouped by root cause",
+        "On-call hours spent on the area",
+        "Flaky test rerun rates and PR cycle time",
+        "How old the code is",
+        "How much engineers dislike the code"
+      ],
+      "answer": [
+        "Incidents grouped by root cause",
+        "On-call hours spent on the area",
+        "Flaky test rerun rates and PR cycle time"
+      ],
+      "explanation": "Age and dislike are not costs. Measured incidents, toil and delivery drag are."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "A worker runs on a runtime reaching end of support in eight months. Its measured interest today is low. How should it be prioritised?",
+      "options": [
+        "Backlog; low ROI",
+        "As dated debt, scheduled to finish before the deadline regardless of ROI",
+        "Only after all high-interest items",
+        "Ignore until a security incident happens"
+      ],
+      "answer": "As dated debt, scheduled to finish before the deadline regardless of ROI",
+      "explanation": "Hard deadlines (end of support, security, compliance) are handled separately from ROI ranking."
+    },
+    {
+      "id": "q6",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "Blameless postmortems mean repair items do not need owners or due dates.",
+      "answer": false,
+      "explanation": "Blameless focuses on systems rather than individuals, but repair items still need owners and dates and should be tracked."
+    },
+    {
+      "id": "q7",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which trigger is most appropriate for requiring a formal architecture/design review?",
+      "options": [
+        "Any PR over 50 lines",
+        "A new cross-team API or new external dependency",
+        "Any change to a README",
+        "Every bug fix"
+      ],
+      "answer": "A new cross-team API or new external dependency",
+      "explanation": "Tiered rigor keeps reviews meaningful: new services, dependencies, data-model changes and cross-team contracts warrant them."
+    },
+    {
+      "id": "q8",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "Scenario: improve this tech-debt pitch to leadership.\n\n\"The queue code is really old and messy. We'd like to spend some time refactoring it when we get a chance.\"",
+      "answer": "It gives no measured cost, no business outcome, no scope, and no funding plan. Better: \"The legacy queue caused 5 of our last 12 Sev2s (~60 on-call hours) and blocks the region expansion. Replacing it is ~6 eng-weeks. We ask for 20% of next semester's capacity, protected in planning. We expect pages for this area to drop ~40% and will report the result at mid-semester.\"",
+      "explanation": "Debt pitches succeed when framed in business terms with data, explicit capacity and a measurable payoff."
+    }
+  ]
+}

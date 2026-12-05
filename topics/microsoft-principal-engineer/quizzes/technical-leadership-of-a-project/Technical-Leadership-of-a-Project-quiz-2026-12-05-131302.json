@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "topic": "Microsoft Principal Engineer",
+  "topic_slug": "microsoft-principal-engineer",
+  "concept_slug": "technical-leadership-of-a-project",
+  "concept_name": "Technical Leadership of a Project",
+  "created": "2026-12-05 13:13:02",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which decomposition best reduces integration risk on a 4-engineer project?",
+      "options": [
+        "One engineer per layer: storage, service, API, UI",
+        "Vertical slices that each deliver an end-to-end path behind a feature flag",
+        "One engineer builds everything, others review",
+        "Split by the files each engineer already knows"
+      ],
+      "answer": "Vertical slices that each deliver an end-to-end path behind a feature flag",
+      "explanation": "Vertical slices integrate continuously; layer splits defer integration problems until the end."
+    },
+    {
+      "id": "q2",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: As tech lead you should usually take the critical-path implementation yourself so it gets done fastest.",
+      "answer": false,
+      "explanation": "De-risk it, then usually hand it to someone with context; a lead buried in critical-path code stops reviewing and unblocking and becomes the bottleneck."
+    },
+    {
+      "id": "q3",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which are leading indicators of project risk? (Select all that apply)",
+      "options": [
+        "Blockers open for more than 2 days",
+        "PRs waiting a long time for review",
+        "Scope added since kickoff",
+        "The missed GA date",
+        "Customer complaints after launch"
+      ],
+      "answer": [
+        "Blockers open for more than 2 days",
+        "PRs waiting a long time for review",
+        "Scope added since kickoff"
+      ],
+      "explanation": "Leading indicators show trouble while you can still act; missed dates and post-launch complaints are lagging."
+    },
+    {
+      "id": "q4",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "A status that is reported green on the outside but is actually red inside is nicknamed a ______ status.",
+      "accepted_answers": [
+        "watermelon",
+        "Watermelon"
+      ],
+      "answer": "watermelon",
+      "explanation": "Watermelon status destroys trust; turning red early with options builds it."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Scenario: a dependency team's API is needed by week 5 and they say 'probably week 4'. What is the best risk-register entry?",
+      "options": [
+        "Monitor the dependency",
+        "Owner: Lead. Confirm date in their backlog now; if not in prod by week 4, switch to the fallback path (polling) and notify PM",
+        "Ask the EM to escalate immediately",
+        "Remove the feature from scope"
+      ],
+      "answer": "Owner: Lead. Confirm date in their backlog now; if not in prod by week 4, switch to the fallback path (polling) and notify PM",
+      "explanation": "Good entries have an owner, a concrete mitigation and a trigger date for a pre-agreed decision."
+    },
+    {
+      "id": "q6",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: A work item is 'done' when it is deployed to at least one ring and validated, not when the code is merged.",
+      "answer": true,
+      "explanation": "Code-complete hides rollout, telemetry and integration risk; track done as deployed and validated."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "Fix this status update to stakeholders: 'Status: Green. Things are mostly fine. The auth library is a bit late and Sam is still working on the read path, which is taking longer than expected. Will update next week.'",
+      "answer": "It should be yellow or red, not green. State facts with numbers (auth library slipped from wk5 to wk7; read path 4 days behind; impact on GA date), the mitigation already in progress, options (fallback to v1 API, cut key rotation from preview, slip preview 1 week) with a recommendation, and any explicit ask or decision needed by a date.",
+      "explanation": "Status colour must be honest and escalations should carry options and a recommendation."
+    }
+  ]
+}

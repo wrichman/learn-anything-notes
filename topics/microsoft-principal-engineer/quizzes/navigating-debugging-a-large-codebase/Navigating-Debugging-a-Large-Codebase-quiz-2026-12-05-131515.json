@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "topic": "Microsoft Principal Engineer",
+  "topic_slug": "microsoft-principal-engineer",
+  "concept_slug": "navigating-debugging-a-large-codebase",
+  "concept_name": "Navigating & Debugging a Large Codebase",
+  "created": "2026-12-05 13:15:15",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "A customer ticket quotes an error message you have never seen. You are new to the repo. What is usually the fastest way to find the relevant code?",
+      "options": [
+        "Read the service's top-level folders alphabetically",
+        "Code-search the repo for the distinctive error string",
+        "Ask the team to schedule an architecture overview",
+        "Attach a debugger to production"
+      ],
+      "answer": "Code-search the repo for the distinctive error string",
+      "explanation": "Distinctive strings (error messages, log event names, routes, config keys) are direct entry points into unfamiliar code."
+    },
+    {
+      "id": "q2",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "Before fixing a bug, you should have a reliable repro, because a bug you cannot reproduce is a bug you cannot prove fixed.",
+      "answer": true,
+      "explanation": "The repro is what lets you confirm the hypothesis and verify the fix; ideally it becomes a failing unit test."
+    },
+    {
+      "id": "q3",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "When a bug appeared between two known commits, the git command that binary-searches history to find the commit that introduced it is `git ____`.",
+      "accepted_answers": [
+        "bisect",
+        "git bisect"
+      ],
+      "answer": "bisect",
+      "explanation": "git bisect performs a binary search over commits, marking each good or bad until it isolates the culprit."
+    },
+    {
+      "id": "q4",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which are good ways to understand an unfamiliar service quickly? (Select all that apply)",
+      "options": [
+        "Trace one concrete request from entry point to storage",
+        "Read the existing tests for the area",
+        "Read every file in the repo before touching anything",
+        "Use git blame and the linked PR to learn why odd code exists"
+      ],
+      "answer": [
+        "Trace one concrete request from entry point to storage",
+        "Read the existing tests for the area",
+        "Use git blame and the linked PR to learn why odd code exists"
+      ],
+      "explanation": "Navigate by questions: one traced path, tests as documentation, and history for intent. Reading everything does not scale."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Scenario: 409 Conflict errors on a tag-update API jumped from ~0.1% to ~4%, only on the newest build. Which next step best narrows the cause?",
+      "options": [
+        "Add retry-on-409 to the client SDK",
+        "Diff the changes between the two builds and look for code that writes the same resource",
+        "Increase log verbosity across the whole service",
+        "Remove the ETag check to stop the conflicts"
+      ],
+      "answer": "Diff the changes between the two builds and look for code that writes the same resource",
+      "explanation": "A correlation with a build version points at what changed. Retrying or removing concurrency checks hides the symptom and can corrupt data."
+    },
+    {
+      "id": "q6",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "If a production-only bug cannot be reproduced on your dev box, it cannot be debugged.",
+      "answer": false,
+      "explanation": "Telemetry filtered by correlation ID, comparisons of failing vs succeeding requests, and memory dumps act as the repro of record."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "A new hire wrote this bug resolution note. Identify what is missing or wrong and rewrite it:\n\n\"Fixed the 409s. Added a try/catch around the PUT that retries 3 times. Closing.\"",
+      "answer": "It treats the symptom, not the cause, and gives no evidence. A good note states the symptom and scope, evidence (e.g. conflict rate by build), the root cause (e.g. reconciliation job rewriting unchanged data and bumping the ETag), the fix at the cause (skip no-op writes), the regression test added, and what to monitor after deploy. Blind retries can also mask lost-update or data-integrity problems.",
+      "explanation": "Reviewers and on-call engineers need repro, root cause, fix and test to trust that a bug is actually fixed."
+    }
+  ]
+}

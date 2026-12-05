@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "topic": "Microsoft Principal Engineer",
+  "topic_slug": "microsoft-principal-engineer",
+  "concept_slug": "writing-tested-reviewable-code",
+  "concept_name": "Writing Tested, Reviewable Code",
+  "created": "2026-12-05 13:15:16",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which unit test is best designed?",
+      "options": [
+        "A test asserting a private helper was called exactly twice",
+        "A test named Test1 that checks five behaviours",
+        "A test named Update_WhenETagStale_Returns409 that asserts the returned status",
+        "A test that sleeps 2 seconds to wait for a cache to expire"
+      ],
+      "answer": "A test named Update_WhenETagStale_Returns409 that asserts the returned status",
+      "explanation": "Good tests check one observable behaviour, are named after it, and avoid coupling to internals or real time."
+    },
+    {
+      "id": "q2",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "100% line coverage proves a component is well tested.",
+      "answer": false,
+      "explanation": "Coverage measures which lines ran, not whether behaviour was checked; tests without meaningful assertions can reach high coverage."
+    },
+    {
+      "id": "q3",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "To test time-dependent logic without sleeping, inject a fake ____ that the test can advance explicitly.",
+      "accepted_answers": [
+        "clock",
+        "time source",
+        "timer",
+        "clock abstraction"
+      ],
+      "answer": "clock",
+      "explanation": "Injecting a clock makes tests deterministic and fast and avoids flakiness from real time."
+    },
+    {
+      "id": "q4",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Your change includes a file move, a refactor and a bug fix. Which practices make it easier to review? (Select all that apply)",
+      "options": [
+        "Split the move, refactor and fix into separate PRs",
+        "Include a description with what, why, testing and risk",
+        "Ask for review before CI passes to save time",
+        "Add a regression test with the bug fix"
+      ],
+      "answer": [
+        "Split the move, refactor and fix into separate PRs",
+        "Include a description with what, why, testing and risk",
+        "Add a regression test with the bug fix"
+      ],
+      "explanation": "Single-purpose PRs with clear descriptions and tests get faster, deeper reviews; reviewers shouldn't spend time on red builds."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Scenario: on an otherwise-ready PR, a reviewer suggests a substantial redesign that is a reasonable improvement but not required for correctness. What is the best response?",
+      "options": [
+        "Silently resolve the comment and merge",
+        "Rewrite the whole PR immediately to avoid conflict",
+        "Acknowledge it, create a linked follow-up work item, and confirm the reviewer is OK merging",
+        "Argue in the thread until the reviewer gives up"
+      ],
+      "answer": "Acknowledge it, create a linked follow-up work item, and confirm the reviewer is OK merging",
+      "explanation": "Separate blocking from non-blocking feedback, respond to every comment, and record decisions."
+    },
+    {
+      "id": "q6",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "Feature flags let incomplete work merge to main and ship dark, avoiding long-lived branches.",
+      "answer": true,
+      "explanation": "Flags separate deploy from release, which allows a stack of small PRs to land safely."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "Fix this PR description:\n\n\"Title: changes\nBody: various fixes, please review asap\"\n(1,400 lines changed across rate limiting, logging cleanup and a dependency bump)",
+      "answer": "Split into separate PRs (dependency bump; logging cleanup; rate limiter, possibly itself split into limiter+tests then wiring behind a flag). Each PR gets a specific title and a body with: what and why (linked work item), how it was tested (unit/integration tests, manual validation), risk and rollout/rollback (flag, default off), and anything reviewers should focus on.",
+      "explanation": "Small, well-described PRs reduce review time and regression risk and are easy to revert."
+    }
+  ]
+}

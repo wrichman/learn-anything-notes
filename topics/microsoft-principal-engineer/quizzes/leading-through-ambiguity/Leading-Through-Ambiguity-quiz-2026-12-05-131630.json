@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "topic": "Microsoft Principal Engineer",
+  "topic_slug": "microsoft-principal-engineer",
+  "concept_slug": "leading-through-ambiguity",
+  "concept_name": "Leading Through Ambiguity",
+  "created": "2026-12-05 13:16:30",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "What is the best first output when handed a vague mandate like 'customers say we are unreliable'?",
+      "options": [
+        "A list of proposed fixes",
+        "A written problem statement naming who is affected, what is wrong and how success is measured",
+        "A reorganization proposal",
+        "A request for more headcount"
+      ],
+      "answer": "A written problem statement naming who is affected, what is wrong and how success is measured",
+      "explanation": "If you cannot write the problem statement with success criteria, you are not ready to plan; it turns symptoms into a solvable problem."
+    },
+    {
+      "id": "q2",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: for reversible, low-cost decisions it is reasonable to decide with substantially less data than you would like and correct course later.",
+      "answer": true,
+      "explanation": "Match data-gathering to reversibility. Waiting for certainty on reversible decisions costs more than occasional correction."
+    },
+    {
+      "id": "q3",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "To bound investigation, ask: 'What would ____ my mind?' and gather only that evidence.",
+      "accepted_answers": [
+        "change",
+        "change my mind"
+      ],
+      "answer": "change",
+      "explanation": "Identifying the decision-relevant evidence prevents open-ended analysis."
+    },
+    {
+      "id": "q4",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which practices help when deciding with incomplete data? Select all that apply.",
+      "options": [
+        "Timebox investigation with an announced decision date",
+        "Record assumptions with confidence and revisit triggers",
+        "Prefer reversible first steps such as flags or single-region pilots",
+        "Delay the decision until all stakeholders are certain"
+      ],
+      "answer": [
+        "Timebox investigation with an announced decision date",
+        "Record assumptions with confidence and revisit triggers",
+        "Prefer reversible first steps such as flags or single-region pilots"
+      ],
+      "explanation": "Certainty rarely arrives; waiting for it is itself a decision, usually a poor one."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Scenario: Two senior engineers have debated for a week whether a latency problem is in networking or storage. What is the most effective move?",
+      "options": [
+        "Pick the more senior engineer's view",
+        "Ask each to state disconfirming evidence, run a timeboxed measurement, and agree in advance who decides and what each outcome means",
+        "Let the debate continue until consensus",
+        "Escalate to management"
+      ],
+      "answer": "Ask each to state disconfirming evidence, run a timeboxed measurement, and agree in advance who decides and what each outcome means",
+      "explanation": "Turning a debate into an experiment with pre-agreed interpretation resolves it on evidence and keeps both engineers engaged."
+    },
+    {
+      "id": "q6",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: 'disagree and commit' means the decision can never be revisited.",
+      "answer": false,
+      "explanation": "It means committing fully and revisiting only when pre-agreed triggers fire, not because someone re-argues."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "Fix this status update sent to a CVP during an ambiguous investigation:\n\n\"We're still looking into the cost issue. Lots of possible causes. Will update when we know more.\"",
+      "answer": "Give structure and calibrated confidence: restate the problem and success metric; list what is known (with data), what is being investigated (owner, timebox, date), and what is unknown; state the current leading hypothesis with a confidence level; name the decision needed, the decider and the date; note the reversible step underway; give the date of the next update.",
+      "explanation": "Vague updates create anxiety and invite intervention; specific, dated, confidence-rated updates build trust."
+    }
+  ]
+}

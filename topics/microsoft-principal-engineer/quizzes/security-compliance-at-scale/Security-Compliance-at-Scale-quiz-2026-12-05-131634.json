@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "topic": "Microsoft Principal Engineer",
+  "topic_slug": "microsoft-principal-engineer",
+  "concept_slug": "security-compliance-at-scale",
+  "concept_name": "Security & Compliance at Scale",
+  "created": "2026-12-05 13:16:34",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "In STRIDE, which property does the 'E' threat category violate?",
+      "options": [
+        "Availability",
+        "Authorization (least privilege)",
+        "Integrity",
+        "Non-repudiation"
+      ],
+      "answer": "Authorization (least privilege)",
+      "explanation": "Elevation of privilege means gaining capabilities you are not authorized for; mitigations are authorization checks and least privilege."
+    },
+    {
+      "id": "q2",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: a threat model is a one-time compliance artifact that does not need updating after launch.",
+      "answer": false,
+      "explanation": "It is a design tool; update it whenever the design, data flows or trust boundaries change."
+    },
+    {
+      "id": "q3",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "In a data-flow diagram, the line where data crosses between privilege levels, tenants or networks is called a trust ____.",
+      "accepted_answers": [
+        "boundary",
+        "boundaries"
+      ],
+      "answer": "boundary",
+      "explanation": "Most serious threats appear on trust-boundary crossings, where identity, input and authorization must be verified."
+    },
+    {
+      "id": "q4",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which are secure-by-default platform practices? Select all that apply.",
+      "options": [
+        "Managed identities instead of long-lived connection strings",
+        "Pipeline policy checks that fail closed on insecure configuration",
+        "Time-bound, owned exceptions to policy",
+        "Leaving public network access on by default for convenience"
+      ],
+      "answer": [
+        "Managed identities instead of long-lived connection strings",
+        "Pipeline policy checks that fail closed on insecure configuration",
+        "Time-bound, owned exceptions to policy"
+      ],
+      "explanation": "Secure defaults make the safe path easiest; exceptions exist but are explicit, owned and expire."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Scenario: Thirty teams each have a finding 'storage uses shared keys'. What is the principal-level response?",
+      "options": [
+        "File thirty bugs and track them weekly",
+        "Change the template default to identity-based access, ship a migration tool, add a fail-closed guardrail for new resources, allow time-bound exceptions and track one org metric",
+        "Ask the security team to fix them",
+        "Accept the risk because it is widespread"
+      ],
+      "answer": "Change the template default to identity-based access, ship a migration tool, add a fail-closed guardrail for new resources, allow time-bound exceptions and track one org metric",
+      "explanation": "Fix the system that produces the findings rather than the individual instances."
+    },
+    {
+      "id": "q6",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: a system that passes its compliance audit can still be breached.",
+      "answer": true,
+      "explanation": "Compliance is a minimum bar of audited controls, not a guarantee of security."
+    },
+    {
+      "id": "q7",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "A feature calls customer-provided webhook URLs from your backend. Which threat is most specific to this design?",
+      "options": [
+        "SQL injection",
+        "Server-side request forgery (SSRF) to internal endpoints",
+        "Cross-site scripting",
+        "Clickjacking"
+      ],
+      "answer": "Server-side request forgery (SSRF) to internal endpoints",
+      "explanation": "Fetching attacker-controlled URLs from inside your network can reach internal services or metadata endpoints; mitigate with egress controls, IP allow/deny validation after DNS resolution, redirect limits and isolated egress."
+    },
+    {
+      "id": "q8",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "Fix this pipeline guardrail:\n\n```python\ndef check(resource):\n    if resource.get(\"minimumTlsVersion\") == \"TLS1_0\":\n        return [\"TLS too old\"]\n    if resource.get(\"publicNetworkAccess\") == \"Enabled\":\n        return [\"public access\"]\n    return []\n```",
+      "answer": "It fails open and stops early. Missing fields return None, so a resource that omits them passes; TLS1_1 also passes. Use allow-lists with insecure defaults: treat missing minimumTlsVersion as insecure and require it to be in {TLS1_2, TLS1_3}; require publicNetworkAccess == 'Disabled' (default 'Enabled' when missing). Accumulate all violations into a list instead of returning on the first one, so teams see every issue in one run.",
+      "explanation": "Guardrails at scale must fail closed and use allow-lists, otherwise new or unusual configurations slip through."
+    }
+  ]
+}

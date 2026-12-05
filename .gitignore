@@ -1,3 +1,10 @@
 # Personal data for /learn:match — never publish
 profile/
 topics/*/match.json
+
+# Personalized plans built from match.json
+topics/*/reports/
+
+# Python caches from running exercise starters
+__pycache__/
+*.pyc

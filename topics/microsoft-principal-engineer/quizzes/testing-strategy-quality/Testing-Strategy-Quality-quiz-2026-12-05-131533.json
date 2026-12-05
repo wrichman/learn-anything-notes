@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "topic": "Microsoft Principal Engineer",
+  "topic_slug": "microsoft-principal-engineer",
+  "concept_slug": "testing-strategy-quality",
+  "concept_name": "Testing Strategy & Quality",
+  "created": "2026-12-05 13:15:33",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Your service sent local time but the downstream expected UTC; unit tests mocked the downstream client. Which test layer should have caught it?",
+      "options": [
+        "Integration or contract test",
+        "More unit tests with the same mock",
+        "A manual smoke test",
+        "A load test"
+      ],
+      "answer": "Integration or contract test",
+      "explanation": "Mocks accept whatever you send; contract/integration tests check the real boundary."
+    },
+    {
+      "id": "q2",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "Testing in production is a replacement for pre-production testing on mature teams.",
+      "answer": false,
+      "explanation": "It's an additional layer for what pre-prod cannot reproduce (real traffic, data shape, scale)."
+    },
+    {
+      "id": "q3",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "A scripted end-to-end scenario run continuously against production endpoints with dedicated test accounts is called a ____ transaction (or probe).",
+      "accepted_answers": [
+        "synthetic",
+        "synthetic transaction",
+        "synthetic probe"
+      ],
+      "answer": "synthetic",
+      "explanation": "Synthetic probes catch breakage before customers report it."
+    },
+    {
+      "id": "q4",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which guardrails are required for shadow (dark) traffic? (select all that apply)",
+      "options": [
+        "The shadow path has no side effects such as writes, charges or notifications",
+        "Responses from the shadow path are discarded and only compared",
+        "Metrics are tagged so shadow traffic doesn't distort SLIs",
+        "There is an instant off switch",
+        "Shadow traffic is routed to customer tenants for realism"
+      ],
+      "answer": [
+        "The shadow path has no side effects such as writes, charges or notifications",
+        "Responses from the shadow path are discarded and only compared",
+        "Metrics are tagged so shadow traffic doesn't distort SLIs",
+        "There is an instant off switch"
+      ],
+      "explanation": "Shadow traffic must never duplicate real actions or touch customer data beyond the original request handling."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "What does 'push each check to the lowest layer that can catch it' mean in practice?",
+      "options": [
+        "Test parsing edge cases with unit tests and keep E2E for a few critical journeys",
+        "Write all tests as E2E so they are realistic",
+        "Skip integration tests if coverage is high",
+        "Only test at the layer the bug was found"
+      ],
+      "answer": "Test parsing edge cases with unit tests and keep E2E for a few critical journeys",
+      "explanation": "Lower layers are faster and more reliable; E2E is costly and flaky."
+    },
+    {
+      "id": "q6",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "A test that fails randomly should be quarantined with an owner and a fix date rather than rerun until green.",
+      "answer": true,
+      "explanation": "Flaky tests are bugs; retry-until-green trains people to ignore failures and can hide real races."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "Find the problem with this test:\n\n```js\ntest('retry works', async () => {\n  const result = await withRetry(() => Promise.resolve('ok'));\n  expect(result).toBeDefined();\n});\n```",
+      "answer": "It never exercises retry behaviour: the operation succeeds on the first call and the assertion is weak. Tests should (1) make the op fail with a retryable status (e.g. 503) then succeed and assert the call count and result, (2) assert a non-retryable error (e.g. 400) is thrown after exactly one call, (3) assert it stops at maxAttempts, and inject a fake sleep so the test is fast and deterministic.",
+      "explanation": "Coverage without meaningful assertions proves little; test behaviour, including error paths."
+    },
+    {
+      "id": "q8",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "The team has 92% line coverage yet a null-handling bug escaped. What is the best lesson?",
+      "options": [
+        "Coverage shows lines ran, not that risky behaviours were asserted",
+        "Coverage must reach 100%",
+        "Unit tests are useless; switch to E2E",
+        "The bug was the dependency team's fault, so no lesson"
+      ],
+      "answer": "Coverage shows lines ran, not that risky behaviours were asserted",
+      "explanation": "Review whether edge cases and real dependency response shapes are covered."
+    }
+  ]
+}

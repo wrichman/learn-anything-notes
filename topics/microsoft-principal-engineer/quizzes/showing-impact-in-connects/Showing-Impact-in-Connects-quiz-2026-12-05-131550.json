@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "topic": "Microsoft Principal Engineer",
+  "topic_slug": "microsoft-principal-engineer",
+  "concept_slug": "showing-impact-in-connects",
+  "concept_name": "Showing Impact in Connects",
+  "created": "2026-12-05 13:15:50",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which are the three circles of impact typically used at Microsoft? (Select all that apply)",
+      "options": [
+        "Individual accomplishments that contribute to team, business or customer results",
+        "Contributing to the success of others",
+        "Results that build on the work, ideas or effort of others",
+        "Number of PRs merged",
+        "Hours worked"
+      ],
+      "answer": [
+        "Individual accomplishments that contribute to team, business or customer results",
+        "Contributing to the success of others",
+        "Results that build on the work, ideas or effort of others"
+      ],
+      "explanation": "Activity measures like PR count or hours are not impact circles."
+    },
+    {
+      "id": "q2",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which bullet best expresses impact?",
+      "options": [
+        "Wrote 60 PRs for the throttling rework",
+        "Worked hard on throttling all half",
+        "Led a 4-engineer throttling rework that cut p99 under load from 900 ms to 250 ms and took overload Sev2s from 4 to 0 this half",
+        "Attended all throttling syncs"
+      ],
+      "answer": "Led a 4-engineer throttling rework that cut p99 under load from 900 ms to 250 ms and took overload Sev2s from 4 to 0 this half",
+      "explanation": "Outcome with metrics, clear role and scope."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Crediting other engineers by name in your Connect weakens your promotion case.",
+      "answer": false,
+      "explanation": "Contributing to others' success and building on others' work are explicit impact circles; naming collaborators strengthens credibility."
+    },
+    {
+      "id": "q4",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "Feedback you request from peers and partners during Connects is called ______.",
+      "accepted_answers": [
+        "perspectives",
+        "Perspectives",
+        "perspective"
+      ],
+      "answer": "perspectives",
+      "explanation": "Ask specific people who saw specific outcomes, with specific questions."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Scenario: you reused another team's rate-limiter library instead of building one. Under which circle does this best fit?",
+      "options": [
+        "Individual accomplishments",
+        "Contributing to the success of others",
+        "Results that build on the work, ideas or effort of others",
+        "It isn't worth mentioning"
+      ],
+      "answer": "Results that build on the work, ideas or effort of others",
+      "explanation": "Leveraging existing work is explicit impact, especially if you can estimate time saved."
+    },
+    {
+      "id": "q6",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Including a missed date in your Connect, with what you changed afterwards, can strengthen the reflection.",
+      "answer": true,
+      "explanation": "Owning setbacks with concrete learning shows maturity expected at Senior."
+    },
+    {
+      "id": "q7",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "A running personal log of accomplishments, links and praise kept throughout the period is often called a ______ doc.",
+      "accepted_answers": [
+        "brag",
+        "Brag",
+        "brag doc",
+        "hype"
+      ],
+      "answer": "brag",
+      "explanation": "Writing from continuous notes preserves evidence that memory loses."
+    },
+    {
+      "id": "q8",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "Improve this Connect section: 'Helped new team members. Reviewed some designs. Did security training.'",
+      "answer": "Make each item specific and outcome-based: e.g. 'Mentored a new SDE through on-call shadowing and TSG walkthroughs; she completed her first solo rotation in month 4, freeing ~1 rotation/month for the team.' 'Reviewed 2 design docs for the notifications team; flagged a retry-storm risk that led them to add jittered backoff before launch.' For security, show actions beyond training: 'Fixed an SDL finding in X; added Y check.' Name role, evidence and why it mattered.",
+      "explanation": "Vague activity statements become attributable impact in the 'contributing to others' and security areas."
+    }
+  ]
+}

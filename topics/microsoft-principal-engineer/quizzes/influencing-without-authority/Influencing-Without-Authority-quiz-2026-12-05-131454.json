@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "topic": "Microsoft Principal Engineer",
+  "topic_slug": "microsoft-principal-engineer",
+  "concept_slug": "influencing-without-authority",
+  "concept_name": "Influencing Without Authority",
+  "created": "2026-12-05 13:14:54",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "What should appear in the first lines of a cross-team written proposal?",
+      "options": [
+        "The full history of the system",
+        "The ask: what decision is needed, from whom, by when",
+        "A list of all contributors",
+        "The detailed implementation plan"
+      ],
+      "answer": "The ask: what decision is needed, from whom, by when",
+      "explanation": "Busy readers read the top of the doc. Leading with the decision, decider and date makes the proposal actionable."
+    },
+    {
+      "id": "q2",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "Building consensus means getting every stakeholder to agree that your option is the best one.",
+      "answer": false,
+      "explanation": "Consensus means people who must act understood the decision, shaped it, and commit, even if they would have chosen differently (disagree and commit). Dissent is recorded."
+    },
+    {
+      "id": "q3",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "Having 1:1 conversations with key stakeholders before a group review so no one sees the proposal for the first time in the meeting is often called ____.",
+      "accepted_answers": [
+        "pre-wiring",
+        "prewiring",
+        "pre-wire",
+        "prewire",
+        "pre wiring"
+      ],
+      "answer": "pre-wiring",
+      "explanation": "Pre-wiring surfaces objections early, lets you fold concerns into the doc and credit partners, and avoids surprises in the review."
+    },
+    {
+      "id": "q4",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which actions make it cheaper for a partner team to say yes?",
+      "options": [
+        "Offering to write the first integration PR",
+        "Phasing the work so the first step is small",
+        "Aligning the work with their planning cycle",
+        "Escalating to their manager before talking to them",
+        "Increasing the scope to include more improvements"
+      ],
+      "answer": [
+        "Offering to write the first integration PR",
+        "Phasing the work so the first step is small",
+        "Aligning the work with their planning cycle"
+      ],
+      "explanation": "Reducing their cost, phasing, and fitting their planning cycle lower the barrier. Surprise escalation and scope creep raise it."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Why include 'do nothing' as an option in a proposal?",
+      "options": [
+        "To pad the options list",
+        "It forces you to quantify the cost of the status quo and makes the recommendation more credible",
+        "Because reviewers usually pick it",
+        "It is required by every review board"
+      ],
+      "answer": "It forces you to quantify the cost of the status quo and makes the recommendation more credible",
+      "explanation": "Honest alternatives, including the status quo, show you evaluated the space and give reviewers the comparison they would otherwise ask for."
+    },
+    {
+      "id": "q6",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "When a cross-team disagreement cannot be resolved, a joint escalation with a shared summary of options sent to the common leader is a normal, healthy step.",
+      "answer": true,
+      "explanation": "Escalation is a tool. Doing it jointly and transparently, with fair options, preserves trust; escalating behind a peer's back damages it."
+    },
+    {
+      "id": "q7",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "A partner team is measured mainly on p99 latency. Which framing of your proposal is most likely to persuade them?",
+      "options": [
+        "It aligns with the org's long-term vision",
+        "It removes retry storms that caused two of their last four Sev2s, with a benchmark showing +0.1 ms p99",
+        "Other teams have already agreed",
+        "It is the industry best practice"
+      ],
+      "answer": "It removes retry storms that caused two of their last four Sev2s, with a benchmark showing +0.1 ms p99",
+      "explanation": "Arguments land when they address what the other team is measured on and answer their likely objection with data."
+    },
+    {
+      "id": "q8",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "Scenario: fix this message sent to a partner lead the day before an architecture review.\n\n\"Hi, tomorrow I'm presenting that your team needs to migrate to our new library this semester. It's clearly the right approach and leadership is on board. Please come ready to commit.\"",
+      "answer": "Problems: first contact is a day before the review (no real pre-wire), it presents a decision instead of seeking input, invokes authority instead of reasons, ignores their costs and priorities, and offers no help. Better: reach out a week or more earlier; share the draft; state the shared problem with data (for example the incidents it affected them); ask what would make it a no for them; offer to write the integration PR and phase the work into their planning; name the decider and how dissent will be recorded.",
+      "explanation": "Influence without authority relies on early, two-way conversations, reasons tied to their goals, and reducing their cost."
+    }
+  ]
+}

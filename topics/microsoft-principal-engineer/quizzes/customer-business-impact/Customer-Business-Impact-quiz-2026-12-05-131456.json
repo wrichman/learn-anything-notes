@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "topic": "Microsoft Principal Engineer",
+  "topic_slug": "microsoft-principal-engineer",
+  "concept_slug": "customer-business-impact",
+  "concept_name": "Customer & Business Impact",
+  "created": "2026-12-05 13:14:56",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which statement describes impact rather than output or outcome?",
+      "options": [
+        "Shipped the new cache",
+        "p99 read latency fell 60%",
+        "Unblocked two enterprise migrations and cut support cases for the area by 30%",
+        "Wrote 40 unit tests"
+      ],
+      "answer": "Unblocked two enterprise migrations and cut support cases for the area by 30%",
+      "explanation": "Output is what you shipped; outcome is the system change; impact is the effect on customers or the business."
+    },
+    {
+      "id": "q2",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "It is fine to define a project's success metric after launch, once you see which numbers improved.",
+      "answer": false,
+      "explanation": "Choosing metrics afterwards invites cherry-picking and leaves no baseline. Define metric, baseline, target and guardrail before building."
+    },
+    {
+      "id": "q3",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "A secondary metric you watch to make sure an improvement did not cause harm elsewhere (for example cost per request) is called a ____ metric.",
+      "accepted_answers": [
+        "guardrail",
+        "Guardrail",
+        "guard-rail",
+        "guard rail"
+      ],
+      "answer": "guardrail",
+      "explanation": "Guardrail metrics catch regressions such as higher cost or error rate that the primary metric would miss."
+    },
+    {
+      "id": "q4",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which techniques help attribute an improvement to your change?",
+      "options": [
+        "Comparing flagged vs unflagged rings or regions over the same period",
+        "A/B experiments",
+        "Comparing this month with last month only",
+        "A representative baseline that covers weekly and month-end patterns",
+        "Counting how many PRs were merged"
+      ],
+      "answer": [
+        "Comparing flagged vs unflagged rings or regions over the same period",
+        "A/B experiments",
+        "A representative baseline that covers weekly and month-end patterns"
+      ],
+      "explanation": "Controls and solid baselines separate your effect from seasonality and other changes; a simple month-over-month comparison does not."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "You cut server-side p99 latency by 50%, but client success rate and support volume are unchanged. What should your Connect say?",
+      "options": [
+        "Claim a major customer impact anyway",
+        "Report it as an engineering outcome (and any COGS or headroom gains) without claiming customer impact, and revisit what customers actually feel",
+        "Leave it out entirely",
+        "Report only the percentage of code changed"
+      ],
+      "answer": "Report it as an engineering outcome (and any COGS or headroom gains) without claiming customer impact, and revisit what customers actually feel",
+      "explanation": "Honest attribution builds credibility. Server latency may not be the customer pain; check client-side signals."
+    },
+    {
+      "id": "q6",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "Internal platform work can demonstrate customer impact by measuring effects on internal customers, such as engineering hours saved or incidents prevented.",
+      "answer": true,
+      "explanation": "Internal teams are customers. Hours saved, faster releases and incidents avoided are valid, quantifiable impact."
+    },
+    {
+      "id": "q7",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which Connect bullet structure is most effective?",
+      "options": [
+        "List of technologies used",
+        "Did X (scope, how), which resulted in Y (measured), for Z (customer/business), including how you enabled others",
+        "Hours worked on the project",
+        "A description of the team's roadmap"
+      ],
+      "answer": "Did X (scope, how), which resulted in Y (measured), for Z (customer/business), including how you enabled others",
+      "explanation": "Reviewers look for your specific contribution, measured result, who benefited, and how you influenced others."
+    },
+    {
+      "id": "q8",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "Scenario: fix this Connect bullet.\n\n\"Our team built a new provisioning pipeline that massively improved performance and made customers much happier.\"",
+      "answer": "Problems: no personal role, no baseline or numbers, vague 'customers happier', no attribution method, no credit to partners. Better: \"Led diagnosis and fix of lock contention in the provisioning path, rolled out region by region with flag-based comparison. Success rate rose from 99.2% to 99.93% and p95 from 31 s to 9 s; related support cases fell from ~40 to ~6/month, removing a blocker for two enterprise customers. Partnered with Support, who built the case tagging.\"",
+      "explanation": "Strong impact statements are specific, measured against a baseline, attributed, and honest about your role."
+    }
+  ]
+}

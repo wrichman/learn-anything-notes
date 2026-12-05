@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "topic": "Microsoft Principal Engineer",
+  "topic_slug": "microsoft-principal-engineer",
+  "concept_slug": "architecture-across-services",
+  "concept_name": "Architecture Across Services",
+  "created": "2026-12-05 13:14:53",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which is the strongest signal that a boundary between two services is in the wrong place?",
+      "options": [
+        "They use different programming languages",
+        "They must be deployed in lockstep for most changes",
+        "One has higher QPS than the other",
+        "They are owned by teams in different time zones"
+      ],
+      "answer": "They must be deployed in lockstep for most changes",
+      "explanation": "A good boundary minimises coordinated change. Lockstep deployments, distributed transactions and shared on-call bridges indicate coupling across the boundary."
+    },
+    {
+      "id": "q2",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "A service that only reads another team's database tables (never writes) creates no meaningful coupling.",
+      "answer": false,
+      "explanation": "Read-only consumers still freeze the owner's schema and can affect its performance. The owner should expose an API, events or a published read model instead."
+    },
+    {
+      "id": "q3",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "The migration pattern of adding the new path alongside the old, moving traffic over, then removing the old path is called expand / migrate / ____.",
+      "accepted_answers": [
+        "contract",
+        "Contract",
+        "contract phase"
+      ],
+      "answer": "contract",
+      "explanation": "Expand/migrate/contract (parallel change): add without removing, move readers and writers, then remove the old path and data."
+    },
+    {
+      "id": "q4",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "During the dual-write phase while the old store is the source of truth, which practices are correct?",
+      "options": [
+        "Compare per-record versions so stale retries cannot overwrite newer data",
+        "Fail the customer request if the write to the new store fails",
+        "Make writes idempotent",
+        "Wrap both writes in a distributed transaction as the main safety mechanism",
+        "Count and alert on new-store write failures so backfill and verification can repair them"
+      ],
+      "answer": [
+        "Compare per-record versions so stale retries cannot overwrite newer data",
+        "Make writes idempotent",
+        "Count and alert on new-store write failures so backfill and verification can repair them"
+      ],
+      "explanation": "The old store is authoritative, so a secondary failure should not fail customers. Safety comes from idempotency, versioning and verification, not cross-store transactions."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Shadow reads show a stable 0.02% mismatch rate between old and new stores. What is the right next step?",
+      "options": [
+        "Flip reads now; 0.02% is below typical noise",
+        "Classify the mismatches and root-cause each class before flipping reads",
+        "Re-run the backfill and flip reads immediately after",
+        "Disable shadow reads to save cost"
+      ],
+      "answer": "Classify the mismatches and root-cause each class before flipping reads",
+      "explanation": "A stable non-zero rate usually indicates a systematic bug (ordering, encoding, a missed field). Every mismatch class should be fixed or explicitly accepted before the flip."
+    },
+    {
+      "id": "q6",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "Shipping a code change together with an incompatible schema change in the same deployment is safe as long as the deployment is fast.",
+      "answer": false,
+      "explanation": "Rolling deployments mean old and new binaries run side by side, and other teams deploy independently. Both versions must work against the schema at every point."
+    },
+    {
+      "id": "q7",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Three synchronous dependencies in series each offer 99.9% availability. Roughly what is the ceiling on your request availability from them alone?",
+      "options": [
+        "99.9%",
+        "99.7%",
+        "99.0%",
+        "99.97%"
+      ],
+      "answer": "99.7%",
+      "explanation": "Availabilities multiply: 0.999^3 ≈ 0.997. Chatty synchronous boundaries cap your achievable SLO."
+    },
+    {
+      "id": "q8",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "Scenario: a teammate proposes this plan for moving a column used by two partner services. Identify the flaws and correct the plan.\n\n1. Deploy new binary that writes only `region_code` and drops `region` in the same release.\n2. Tell partner teams in the release notes.\n3. If anything breaks, restore the database from backup.",
+      "answer": "Flaws: schema removal is coupled with the code change; partner readers break immediately; rollback requires a restore (not reversible). Corrected: add `region_code` (additive), dual-write both columns, backfill, move all readers (confirm with telemetry, and give partners a migration window or better an API), stop writing `region`, then drop it after a retention window. Each step is behind a flag and reversible.",
+      "explanation": "Every phase of a zero-downtime migration must be independently deployable and reversible by flag, with partners migrated before anything is removed."
+    }
+  ]
+}

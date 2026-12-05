@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "topic": "Microsoft Principal Engineer",
+  "topic_slug": "microsoft-principal-engineer",
+  "concept_slug": "operational-excellence-telemetry-slos",
+  "concept_name": "Operational Excellence: Telemetry & SLOs",
+  "created": "2026-12-05 13:12:05",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Your service needs to tell on-call which downstream dependency added 2 seconds to a slow request that crossed four services. Which telemetry type answers this most directly?",
+      "options": [
+        "Metrics with a per-request-ID dimension",
+        "Distributed traces with a propagated trace/correlation ID",
+        "Sampled success logs only",
+        "A CPU utilisation dashboard"
+      ],
+      "answer": "Distributed traces with a propagated trace/correlation ID",
+      "explanation": "Traces are trees of spans sharing an ID, showing where time went across service boundaries. Request ID as a metric dimension would explode cardinality."
+    },
+    {
+      "id": "q2",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "A well-designed paging alert should fire on causes such as 'CPU > 80%' because they give earlier warning than symptom-based SLO alerts.",
+      "answer": false,
+      "explanation": "Page on customer-felt symptoms (SLO burn rate). Cause signals like CPU often have no customer impact and create noise; keep them on dashboards or as low-severity tickets."
+    },
+    {
+      "id": "q3",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "The error budget for an SLO is computed as 1 minus the ____.",
+      "accepted_answers": [
+        "SLO",
+        "service level objective",
+        "SLO target",
+        "objective"
+      ],
+      "answer": "SLO",
+      "explanation": "Error budget = 1 − SLO. At 99.9% the budget is 0.1% of events (about 40 minutes over 28 days for a time-based SLO)."
+    },
+    {
+      "id": "q4",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "Observed error rate divided by the budgeted error rate (1 − SLO) is called the ____ rate.",
+      "accepted_answers": [
+        "burn",
+        "burn rate",
+        "error budget burn"
+      ],
+      "answer": "burn",
+      "explanation": "Burn rate of 1 spends exactly the budget over the window; 14 spends a 28-day budget in about two days."
+    },
+    {
+      "id": "q5",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which belong on every paging alert for a component you own? Select all that apply.",
+      "options": [
+        "A named owning team",
+        "A severity mapping (e.g. ICM Sev 2 vs Sev 3/4)",
+        "A TSG / troubleshooting guide link",
+        "The customer's tenant ID as a metric dimension"
+      ],
+      "answer": [
+        "A named owning team",
+        "A severity mapping (e.g. ICM Sev 2 vs Sev 3/4)",
+        "A TSG / troubleshooting guide link"
+      ],
+      "explanation": "Owner, severity, TSG and dashboard make a page actionable. Tenant ID as a metric dimension is a high-cardinality anti-pattern."
+    },
+    {
+      "id": "q6",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Scenario: halfway through a 28-day window you have spent 90% of the error budget for a 99.9% availability SLO, and no incident is open. What is the best response?",
+      "options": [
+        "Nothing; the SLO has not been missed yet",
+        "Lower the SLO to 99.5% so the budget looks healthy",
+        "Slow risky rollouts, break down the burn by region/API/error class, prioritise repair work and tell your manager with data",
+        "Add a CPU alert to catch the issue earlier"
+      ],
+      "answer": "Slow risky rollouts, break down the burn by region/API/error class, prioritise repair work and tell your manager with data",
+      "explanation": "The budget exists to change priorities before the SLA breaks. Moving the goalposts or adding cause alerts does not address the burn."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "Fix this SLI definition proposed in a design review:\n\n\"Latency SLI: average response time across all requests per hour. Availability SLI: count of HTTP 5xx per hour. We page if either moves 10% above last week's value.\"",
+      "answer": "Averages hide the tail, so use a threshold ratio (requests under X ms / valid requests) or percentile. Availability should be a ratio (good / valid events) not a raw count, which scales with traffic; define exclusions (caller 4xx good, 429 throttling bad). Targets should be SLOs from customer need over a window (e.g. 99.9% over 28 days), and paging should use multi-window burn rate against that SLO rather than week-over-week relative change.",
+      "explanation": "Good SLIs are event ratios measured near the customer; alerts derive from the SLO's error budget."
+    },
+    {
+      "id": "q8",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "High-cardinality values such as request ID belong in logs and trace attributes rather than as metric dimensions.",
+      "answer": true,
+      "explanation": "Metrics pipelines aggregate by dimension; unbounded cardinality explodes cost or gets dropped/throttled."
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "topic": "Microsoft Principal Engineer",
+  "topic_slug": "microsoft-principal-engineer",
+  "concept_slug": "leading-incident-reviews",
+  "concept_name": "Leading Incident Reviews",
+  "created": "2026-12-05 13:14:52",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which repair item is most likely to stick?",
+      "options": [
+        "Remind engineers to double-check config values",
+        "Add a paragraph to the onboarding wiki",
+        "Config schema validation that rejects invalid values, enforced in the deployment pipeline with a test",
+        "Hold a training session on config changes"
+      ],
+      "answer": "Config schema validation that rejects invalid values, enforced in the deployment pipeline with a test",
+      "explanation": "Automated guardrails rank above documentation and training, which decay over time."
+    },
+    {
+      "id": "q2",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: In a blameless postmortem, nobody is accountable for anything.",
+      "answer": false,
+      "explanation": "People aren't blamed for the trigger, but repair items have named owners who are accountable for delivering them."
+    },
+    {
+      "id": "q3",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "A good set of repair items typically covers which phases? (Select all that apply)",
+      "options": [
+        "Prevent recurrence",
+        "Detect faster",
+        "Mitigate faster",
+        "Reduce blast radius",
+        "Identify who to retrain"
+      ],
+      "answer": [
+        "Prevent recurrence",
+        "Detect faster",
+        "Mitigate faster",
+        "Reduce blast radius"
+      ],
+      "explanation": "Covering each phase shortens future incidents even when prevention fails."
+    },
+    {
+      "id": "q4",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "The time from the start of customer impact to the team becoming aware of it is abbreviated ______.",
+      "accepted_answers": [
+        "TTD",
+        "time to detect",
+        "Time to detect",
+        "time-to-detect"
+      ],
+      "answer": "TTD",
+      "explanation": "Time to detect; TTM (time to mitigate) measures how long until impact stops."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Scenario: a review finds that three Sev2s this quarter all came from config pushes that bypassed staged rollout. What is the best follow-up?",
+      "options": [
+        "Close each postmortem independently",
+        "Treat it as a pattern and propose a larger investment: config changes go through ring rollout with health gates",
+        "Ask the on-call to watch config pushes more closely",
+        "Freeze all config changes indefinitely"
+      ],
+      "answer": "Treat it as a pattern and propose a larger investment: config changes go through ring rollout with health gates",
+      "explanation": "Patterns across incidents justify investments no single postmortem would."
+    },
+    {
+      "id": "q6",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: A customer-reported incident (CRI) as the first detection signal is itself a finding worth a repair item.",
+      "answer": true,
+      "explanation": "It means monitoring missed the impact; add or tune alerts or probes."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "Rewrite this postmortem conclusion: 'Root cause: human error. Jordan deployed a bad build without checking dashboards. Action: Jordan to be more careful; team to be reminded in standup.'",
+      "answer": "Replace 'human error' and the name with contributing factors: e.g. the health check only probed /ping so the bad build passed gates; no latency-based automatic rollback; Ring 1 bake time too short to catch the regression; dashboards required manual checking. Actions: add latency/error SLO gates between rings with automatic rollback (owner, date, done = gate blocks a synthetic regression in test ring); deepen health checks to exercise the real request path; extend bake time; add a fast-burn alert. Each with one owner, a date and verifiable done criteria.",
+      "explanation": "Tests blameless language and mechanism-based repair items."
+    }
+  ]
+}

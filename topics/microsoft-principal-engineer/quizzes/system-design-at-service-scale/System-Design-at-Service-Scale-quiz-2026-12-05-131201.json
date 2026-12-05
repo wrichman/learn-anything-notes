@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "topic": "Microsoft Principal Engineer",
+  "topic_slug": "microsoft-principal-engineer",
+  "concept_slug": "system-design-at-service-scale",
+  "concept_name": "System Design at Service Scale",
+  "created": "2026-12-05 13:12:01",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "When designing the data model for a new partitioned service, what should you write down first?",
+      "options": [
+        "The entity-relationship diagram",
+        "Every read and write access pattern with its rate and latency target",
+        "The list of indexes the store supports",
+        "The JSON schema of the main document"
+      ],
+      "answer": "Every read and write access pattern with its rate and latency target",
+      "explanation": "In partitioned stores the schema exists to serve the queries; access patterns with rates drive the partition key and any secondary views."
+    },
+    {
+      "id": "q2",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which properties make a good partition key? (Select all that apply)",
+      "options": [
+        "High cardinality",
+        "Spreads traffic evenly across values",
+        "Keeps data that must change atomically in the same partition",
+        "Matches the name of the primary entity",
+        "Has as few distinct values as possible to simplify queries"
+      ],
+      "answer": [
+        "High cardinality",
+        "Spreads traffic evenly across values",
+        "Keeps data that must change atomically in the same partition"
+      ],
+      "explanation": "Low cardinality or skewed keys create hot partitions; transactional scope is usually limited to one partition."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: Enabling autoscale removes the need for capacity planning.",
+      "answer": false,
+      "explanation": "Autoscale reacts within limits you set; it does not fix subscription quotas, hot partitions, cold-start time, downstream limits or zone-loss headroom."
+    },
+    {
+      "id": "q4",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "Concurrency = arrival rate x latency is known as ______'s Law.",
+      "accepted_answers": [
+        "Little",
+        "Little's",
+        "Littles",
+        "Little's Law"
+      ],
+      "answer": "Little",
+      "explanation": "Little's Law: 5,000 RPS at 200 ms means about 1,000 in-flight requests to size pools and connection limits for."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Scenario: peak is 6,000 RPS, each instance handles 500 RPS at target utilization, and the service runs in 3 zones and must survive the loss of one zone. What is the minimum total instance count with even spread?",
+      "options": [
+        "12",
+        "15",
+        "18",
+        "24"
+      ],
+      "answer": "18",
+      "explanation": "Two surviving zones must carry 6,000 RPS = 12 instances, so 6 per zone, 18 total across three zones."
+    },
+    {
+      "id": "q6",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "PACELC says that when there is no partition, the tradeoff is between consistency and ______.",
+      "accepted_answers": [
+        "latency",
+        "Latency",
+        "low latency"
+      ],
+      "answer": "latency",
+      "explanation": "Else (no partition): latency vs consistency. This is where most day-to-day design arguments live."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "A design doc says: 'Partition key: dueMinute. The dispatcher queries all jobs due this minute in a single-partition read, which is efficient. All writes use strong consistency across our three write regions to be safe.' Identify the problems and propose fixes.",
+      "answer": "dueMinute creates hot partitions (all jobs scheduled at :00 land in one partition) and low cardinality; add a shard suffix (dueMinute + shard 0..N) and have the dispatcher read N partitions in parallel, ideally as a change-feed projection off a tenant-keyed primary container. Strong consistency across multiple write regions is costly or unavailable; choose a single write region or per-tenant home, use strong/ETag-based concurrency only for the dispatch ledger, and accept eventual consistency for the due-jobs view.",
+      "explanation": "Tests hot-partition detection and choosing consistency per operation rather than globally."
+    },
+    {
+      "id": "q8",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: A safe schema change for a service deployed ring by ring follows expand, backfill, then contract, so old and new binaries can coexist.",
+      "answer": true,
+      "explanation": "During safe deployment both versions run at once; additive changes first, backfill, then remove old fields once no binary depends on them."
+    }
+  ]
+}

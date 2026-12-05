@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "topic": "Microsoft Principal Engineer",
+  "topic_slug": "microsoft-principal-engineer",
+  "concept_slug": "communicating-with-executives",
+  "concept_name": "Communicating with Executives",
+  "created": "2026-12-05 13:16:33",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "What should come first in an executive one-page summary?",
+      "options": [
+        "Detailed background and history",
+        "The bottom line: recommendation and the ask, with a deadline",
+        "The architecture diagram",
+        "The list of contributors"
+      ],
+      "answer": "The bottom line: recommendation and the ask, with a deadline",
+      "explanation": "BLUF (bottom line up front): executives need to know immediately what you need from them."
+    },
+    {
+      "id": "q2",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: presenting options without a recommendation is the most respectful approach with executives.",
+      "answer": false,
+      "explanation": "You are expected to bring judgment. Recommend clearly, show the trade-offs and respect that the decision is theirs."
+    },
+    {
+      "id": "q3",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "BLUF stands for Bottom Line ____ Front.",
+      "accepted_answers": [
+        "Up",
+        "up"
+      ],
+      "answer": "Up",
+      "explanation": "Conclusion first, then supporting arguments, then evidence (Minto pyramid)."
+    },
+    {
+      "id": "q4",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which belong in a one-page decision summary? Select all that apply.",
+      "options": [
+        "The cost of doing nothing",
+        "Options with cost, benefit and risk",
+        "A confidence level on key estimates",
+        "Full implementation details for every component"
+      ],
+      "answer": [
+        "The cost of doing nothing",
+        "Options with cost, benefit and risk",
+        "A confidence level on key estimates"
+      ],
+      "explanation": "Implementation details go in an appendix or are given on request."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Scenario: Mid-program you learn the delivery will slip one semester. What is the best course?",
+      "options": [
+        "Wait until the next scheduled review to mention it",
+        "Tell the exec promptly in writing with the cause, recovery options and trade-offs, a recommendation and what you need",
+        "Quietly cut scope to hit the date",
+        "Ask your team to work weekends and say nothing"
+      ],
+      "answer": "Tell the exec promptly in writing with the cause, recovery options and trade-offs, a recommendation and what you need",
+      "explanation": "Executives react far worse to surprises than to problems raised early with a plan."
+    },
+    {
+      "id": "q6",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which is the best business-impact translation of 'p99 sign-in latency exceeds SLO'?",
+      "options": [
+        "The 99th percentile metric is red",
+        "Our slowest 1% of sign-ins, concentrated in our largest enterprise customers, are slower than we promised",
+        "Latency is high",
+        "We need to tune the cache"
+      ],
+      "answer": "Our slowest 1% of sign-ins, concentrated in our largest enterprise customers, are slower than we promised",
+      "explanation": "Tie engineering metrics to who is affected and what was promised."
+    },
+    {
+      "id": "q7",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: pre-wiring key stakeholders before an LT review helps make the meeting about deciding rather than discovering.",
+      "answer": true,
+      "explanation": "Decisions are mostly shaped by pre-reads and pre-briefings; the meeting confirms."
+    },
+    {
+      "id": "q8",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "Fix this opening of an LT presentation:\n\n\"Let me start with some history of how the replication service was designed in 2019, then walk through the current architecture, and at the end I'll get to a proposal.\"",
+      "answer": "Lead with the ask and recommendation in the first minute: e.g. 'Decision needed by <date>: approve <n> engineers for <duration> to <do X>. Without it, <business consequence>. I recommend option B; here are the trade-offs.' Then context quantified in business terms, options with cost/benefit/risk, risks with confidence, next steps. History and architecture go in an appendix or answer to questions.",
+      "explanation": "Burying the ask risks running out of time before the decision, and loses an audience that context-switches constantly."
+    }
+  ]
+}

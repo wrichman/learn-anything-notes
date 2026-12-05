@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "topic": "Microsoft Principal Engineer",
+  "topic_slug": "microsoft-principal-engineer",
+  "concept_slug": "developing-senior-engineers",
+  "concept_name": "Developing Senior Engineers",
+  "created": "2026-12-05 13:16:31",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which activity is sponsorship rather than mentoring?",
+      "options": [
+        "Explaining how you would structure a design doc",
+        "Asking questions so they reach their own conclusion",
+        "Putting their name forward to lead a cross-team initiative and advocating for them in calibration",
+        "Reviewing their pull requests"
+      ],
+      "answer": "Putting their name forward to lead a cross-team initiative and advocating for them in calibration",
+      "explanation": "Sponsorship spends your credibility and access on their behalf: opportunities, visibility and advocacy in rooms they are not in."
+    },
+    {
+      "id": "q2",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: when delegating, you should delegate outcomes (e.g. 'own the migration end to end') rather than tasks.",
+      "answer": true,
+      "explanation": "Outcome ownership grows judgment and scales your impact; task delegation keeps the thinking with you."
+    },
+    {
+      "id": "q3",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "In the levels-of-delegation model, 'decide and tell me' is level ____ of 5.",
+      "accepted_answers": [
+        "4",
+        "four"
+      ],
+      "answer": "4",
+      "explanation": "Levels run from 1 (do what I say) to 5 (decide; tell me only if something goes wrong). Stating the level removes ambiguity about who decides."
+    },
+    {
+      "id": "q4",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which elements make delegation effective without abdication? Select all that apply.",
+      "options": [
+        "Agreed outcome, constraints and non-negotiables",
+        "Check-ins tied to risk points",
+        "Rewriting their design when you would have done it differently",
+        "Public credit for their work"
+      ],
+      "answer": [
+        "Agreed outcome, constraints and non-negotiables",
+        "Check-ins tied to risk points",
+        "Public credit for their work"
+      ],
+      "explanation": "Taking work back for recoverable differences teaches that ownership is temporary."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Scenario: Your delegated owner picks a rollout sequence slightly worse than yours but within all agreed safety constraints. What should you do?",
+      "options": [
+        "Override it to protect the outcome",
+        "Share your reasoning as a suggestion and let them decide",
+        "Say nothing and fix it later yourself",
+        "Escalate to their manager"
+      ],
+      "answer": "Share your reasoning as a suggestion and let them decide",
+      "explanation": "Within the constraints and recoverable, the cost of overriding (ownership, learning) exceeds the marginal improvement."
+    },
+    {
+      "id": "q6",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: developing engineers is solely the people manager's responsibility, not the principal engineer's.",
+      "answer": false,
+      "explanation": "Managers own career management, but principals grow technical judgment and create technical leadership opportunities; it is part of principal-level impact."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "Fix this input sent to a manager for an engineer's Connect:\n\n\"Sam is a great engineer, always helpful, and did a lot of good work on the migration this year.\"",
+      "answer": "Make it specific evidence: scope (e.g. migration of 5 tenants across 3 teams), what Sam personally did (built the risk register, negotiated sequencing with partner leads, resolved a schema conflict), measurable outcomes (all tenants migrated with no customer-impacting incidents; incident reduction), and explicit linkage to the next level's expectations (cross-team technical leadership).",
+      "explanation": "Calibration discussions need concrete, comparable evidence; vague praise gives the manager nothing to argue with."
+    }
+  ]
+}

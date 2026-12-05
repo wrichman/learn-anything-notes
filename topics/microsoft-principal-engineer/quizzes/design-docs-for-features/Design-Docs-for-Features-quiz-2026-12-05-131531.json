@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "topic": "Microsoft Principal Engineer",
+  "topic_slug": "microsoft-principal-engineer",
+  "concept_slug": "design-docs-for-features",
+  "concept_name": "Design Docs for Features",
+  "created": "2026-12-05 13:15:31",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "What is the primary purpose of a feature design doc?",
+      "options": [
+        "To get problems found while cheap to fix and record why a decision was made",
+        "To document every class and method before coding",
+        "To prove the author did a lot of work",
+        "To replace code review"
+      ],
+      "answer": "To get problems found while cheap to fix and record why a decision was made",
+      "explanation": "A design doc is a review tool and decision record, not a class-level spec."
+    },
+    {
+      "id": "q2",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "The design doc spine is: problem → ____ → decision.",
+      "accepted_answers": [
+        "options",
+        "options considered",
+        "alternatives"
+      ],
+      "answer": "options",
+      "explanation": "Reviewers evaluate a decision by comparing it with credible alternatives."
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "Listing open questions with owners in a design doc signals that the author is unprepared and should be avoided.",
+      "answer": false,
+      "explanation": "Explicit open questions with owners look senior; hidden ones surface later as surprises."
+    },
+    {
+      "id": "q4",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which practices lead to a good design review? (select all that apply)",
+      "options": [
+        "Pre-socialise the draft with the most affected people",
+        "Give each reviewer a specific ask, such as a section to review",
+        "Send the doc a day or two ahead",
+        "Read the whole doc aloud at the start of the meeting",
+        "Record decisions and action items in the doc"
+      ],
+      "answer": [
+        "Pre-socialise the draft with the most affected people",
+        "Give each reviewer a specific ask, such as a section to review",
+        "Send the doc a day or two ahead",
+        "Record decisions and action items in the doc"
+      ],
+      "explanation": "Meeting time should go to contested decisions and open questions, not reading."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "A principal engineer prefers option B; you prefer C. Both meet requirements and the choice is easily reversible. What should you do?",
+      "options": [
+        "Understand their concern, update the analysis if it's a new fact, otherwise record it and make the call as owner",
+        "Escalate to the director for a ruling",
+        "Adopt B immediately because of seniority",
+        "Ignore the comment and mark the doc Approved"
+      ],
+      "answer": "Understand their concern, update the analysis if it's a new fact, otherwise record it and make the call as owner",
+      "explanation": "Escalate only irreversible, high-cost disagreements; separate facts from preferences."
+    },
+    {
+      "id": "q6",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "Non-goals are useful mainly because they prevent scope arguments during review.",
+      "answer": true,
+      "explanation": "Stating what v1 won't do keeps reviews focused and expectations aligned."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "Improve this problem statement from a design doc:\n\n\"Bulk apply is slow and customers are unhappy. We need a scalable solution.\"",
+      "answer": "Use numbers and a measurable goal, e.g.: \"POST /configs/{id}/apply runs synchronously and fails above ~2,000 devices; the largest tenant has 250k devices. Related support tickets tripled this quarter and two enterprise customers escalated. Goal: bulk apply succeeds for up to 250k devices with per-device results, and related tickets drop 80% within two quarters.\" Adjectives like 'slow' and 'scalable' should become measurable facts and targets.",
+      "explanation": "Reviewers reward numbers over adjectives and a goal you can check."
+    },
+    {
+      "id": "q8",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which change most clearly needs at least a short design doc?",
+      "options": [
+        "Changing a public API contract that other teams call",
+        "Renaming a private local variable",
+        "Fixing a typo in a log message",
+        "Bumping a test's timeout from 5s to 6s"
+      ],
+      "answer": "Changing a public API contract that other teams call",
+      "explanation": "Public APIs, schemas, other teams' contracts and security boundaries warrant design review."
+    }
+  ]
+}

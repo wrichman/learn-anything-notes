@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "topic": "Microsoft Principal Engineer",
+  "topic_slug": "microsoft-principal-engineer",
+  "concept_slug": "multi-year-technical-strategy",
+  "concept_name": "Multi-Year Technical Strategy",
+  "created": "2026-12-05 13:16:28",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Which set of elements makes up a strategy in the diagnosis-based definition used in the lesson?",
+      "options": [
+        "Vision, mission, values and OKRs",
+        "Diagnosis, guiding policy and coherent actions",
+        "Goals, milestones and headcount",
+        "Problem, solution and timeline"
+      ],
+      "answer": "Diagnosis, guiding policy and coherent actions",
+      "explanation": "A strategy explains what is going on (diagnosis), the approach that rules other approaches out (guiding policy) and the concrete moves that follow (coherent actions). A goal list or backlog is not a strategy."
+    },
+    {
+      "id": "q2",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: if every partner team agrees with all your vision-doc principles immediately, that is strong evidence the principles are good.",
+      "answer": false,
+      "explanation": "Instant universal agreement often means the principles rule nothing out. A useful principle constrains a plausible choice; test each with 'what decision would this change?'"
+    },
+    {
+      "id": "q3",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "In a roadmap, uncertain 18-36 month items should be framed as ____ with a hypothesis, leading indicators and a pre-agreed kill criterion.",
+      "accepted_answers": [
+        "bets",
+        "bet",
+        "explicit bets"
+      ],
+      "answer": "bets",
+      "explanation": "Labeling uncertain work as a bet, not a commitment, keeps trust intact and makes it legitimate to stop or pivot when indicators disappoint."
+    },
+    {
+      "id": "q4",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which items belong in a strong vision doc? Select all that apply.",
+      "options": [
+        "Data-backed diagnosis",
+        "Explicit non-goals",
+        "Every backlog item for the next two years",
+        "Options considered and why they were rejected",
+        "Open questions and risks"
+      ],
+      "answer": [
+        "Data-backed diagnosis",
+        "Explicit non-goals",
+        "Options considered and why they were rejected",
+        "Open questions and risks"
+      ],
+      "explanation": "Vision docs set direction; they cite data, say what is out of scope, record rejected alternatives so they are not relitigated, and name risks honestly. A full backlog belongs in planning tools."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Scenario: Your vision doc was approved by your CVP, but next semester's plan for the affected teams contains none of its 'Now' items. What is the most likely root cause?",
+      "options": [
+        "The diagnosis lacked data",
+        "The strategy was not tied into the planning cycle and headcount allocation",
+        "The doc had too few principles",
+        "The roadmap had too many horizons"
+      ],
+      "answer": "The strategy was not tied into the planning cycle and headcount allocation",
+      "explanation": "Strategy that is not reflected in semester/annual planning and staffing typically does not happen. Bring the doc into planning, with owners and a staffing ask for 'Now' items."
+    },
+    {
+      "id": "q6",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "True or false: sequencing a multi-year roadmap so each milestone delivers standalone value is a hedge against funding being cut partway through.",
+      "answer": true,
+      "explanation": "If funding stops after year one, the org should still be better off. Standalone-value milestones make the plan resilient to the frequent re-planning of large orgs."
+    },
+    {
+      "id": "q7",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "Fix this bet definition from a roadmap:\n\n\"Bet: Re-architect metadata storage in 2027. We are committed to this and will report progress at the end of the year.\"",
+      "answer": "It is phrased as a commitment, not a bet, and lacks the elements that make a bet manageable. Rewrite as: hypothesis (e.g. 'partitioned metadata store removes the top contention incident class'), cost/staffing envelope, leading indicators with a check date within one or two semesters (e.g. contention Sev2s for pilot tenants), and a kill or pivot criterion decided in advance (e.g. 'stop if incidents drop <20% and cost per job rises'). Prefer a reversible first step such as a single-region or single-ring pilot.",
+      "explanation": "Bets need a falsifiable hypothesis and pre-agreed exit criteria; end-of-year progress reporting is too late to change course."
+    }
+  ]
+}

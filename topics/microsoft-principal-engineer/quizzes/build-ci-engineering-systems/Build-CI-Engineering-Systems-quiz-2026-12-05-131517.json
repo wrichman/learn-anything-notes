@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "topic": "Microsoft Principal Engineer",
+  "topic_slug": "microsoft-principal-engineer",
+  "concept_slug": "build-ci-engineering-systems",
+  "concept_name": "Build, CI & Engineering Systems",
+  "created": "2026-12-05 13:15:17",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "A test passes and fails on the same commit across runs. What is the right first response?",
+      "options": [
+        "Keep re-queuing until green",
+        "Delete the test",
+        "Treat it as a bug: file it with an owner, quarantine with a linked bug if needed, then fix the root cause",
+        "Ignore it, it's the build team's problem"
+      ],
+      "answer": "Treat it as a bug: file it with an owner, quarantine with a linked bug if needed, then fix the root cause",
+      "explanation": "Flaky tests erode trust in CI; quarantine must be visible, owned and temporary."
+    },
+    {
+      "id": "q2",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "If a test fails on every run of a specific commit but passed on the previous commit, it is most likely flaky.",
+      "answer": false,
+      "explanation": "Consistent failure starting at a commit indicates a real regression; flakiness means different outcomes on the same code."
+    },
+    {
+      "id": "q3",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "Progressive exposure through deployment ____ (e.g. test, canary, pilot region, broader waves) limits the blast radius of a bad change.",
+      "accepted_answers": [
+        "rings",
+        "stages",
+        "waves",
+        "ring"
+      ],
+      "answer": "rings",
+      "explanation": "Safe deployment rolls changes out gradually with bake time and health gates between steps."
+    },
+    {
+      "id": "q4",
+      "type": "multi_select",
+      "gradeable": "exact",
+      "prompt": "Which are common causes of flaky tests? (Select all that apply)",
+      "options": [
+        "Fixed sleeps waiting for asynchronous work",
+        "Shared state between tests that depends on execution order",
+        "Unseeded randomness",
+        "Pure functions with fixed inputs"
+      ],
+      "answer": [
+        "Fixed sleeps waiting for asynchronous work",
+        "Shared state between tests that depends on execution order",
+        "Unseeded randomness"
+      ],
+      "explanation": "Timing, shared state, randomness, real network/clock and agent resource limits are typical causes. Pure functions with fixed inputs are deterministic."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "gradeable": "exact",
+      "prompt": "Scenario: your change passed PR validation but the official build on main fails. Why is that plausible?",
+      "options": [
+        "PR builds and official builds always run identical steps",
+        "Official builds often add steps such as signing, extra tests or different configuration",
+        "Branch policies skip compilation on main",
+        "It isn't plausible; it must be an infrastructure outage"
+      ],
+      "answer": "Official builds often add steps such as signing, extra tests or different configuration",
+      "explanation": "PR validation is a gate, not a guarantee; official builds produce signed, versioned artifacts with additional checks."
+    },
+    {
+      "id": "q6",
+      "type": "true_false",
+      "gradeable": "exact",
+      "prompt": "Configuration changes should follow the same progressive rollout discipline as code changes.",
+      "answer": true,
+      "explanation": "Global config pushes have caused many large outages; they deserve rings, health checks and rollback."
+    },
+    {
+      "id": "q7",
+      "type": "fill_in_blank",
+      "gradeable": "accepted",
+      "prompt": "When reading a failing build log, start with the ____ error, because later errors often cascade from it.",
+      "accepted_answers": [
+        "first",
+        "earliest",
+        "first reported"
+      ],
+      "answer": "first",
+      "explanation": "The first error is usually the root; subsequent errors are often consequences."
+    },
+    {
+      "id": "q8",
+      "type": "error_correction",
+      "gradeable": "ai_only",
+      "prompt": "A teammate proposes this rollout plan. Identify the problems and fix it:\n\n\"Merge to main Friday afternoon, deploy to all regions at once, the feature is on by default. If something breaks we'll figure it out.\"",
+      "answer": "Deploy dark behind a feature flag defaulting off; roll out through rings (test, canary, a pilot region, then broader waves) with bake time between steps; gate each step on health signals (error rate, latency, crashes); define rollback up front (flag off, revert, or redeploy previous build); avoid starting risky rollouts right before reduced staffing such as a weekend; and make sure on-call knows about the change.",
+      "explanation": "Safe deployment practices limit blast radius and make rollback fast and pre-planned."
+    }
+  ]
+}
