@@ -1,0 +1,425 @@
+{
+  "version": 1,
+  "topic": "Microsoft Principal Engineer",
+  "slug": "microsoft-principal-engineer",
+  "created": "2026-12-05",
+  "domains": [
+    {
+      "name": "59 → 60: Reliable Contributor",
+      "slug": "promo-59-60",
+      "concepts": [
+        {
+          "name": "Navigating & Debugging a Large Codebase",
+          "slug": "navigating-debugging-a-large-codebase",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "reading unfamiliar code",
+            "debuggers, logs and repro steps"
+          ]
+        },
+        {
+          "name": "Writing Tested, Reviewable Code",
+          "slug": "writing-tested-reviewable-code",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "unit tests",
+            "small pull requests",
+            "responding to review"
+          ]
+        },
+        {
+          "name": "Build, CI & Engineering Systems",
+          "slug": "build-ci-engineering-systems",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "build pipelines",
+            "flaky tests",
+            "branching and deployment"
+          ]
+        },
+        {
+          "name": "Estimating & Unblocking Small Tasks",
+          "slug": "estimating-unblocking-small-tasks",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "breaking down work",
+            "asking for help early"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "60 → 61: SDE II, Owning Features",
+      "slug": "promo-60-61",
+      "concepts": [
+        {
+          "name": "End-to-End Feature Ownership",
+          "slug": "end-to-end-feature-ownership",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "from spec to production",
+            "rollout and feature flags"
+          ]
+        },
+        {
+          "name": "Design Docs for Features",
+          "slug": "design-docs-for-features",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "problem, options, decision",
+            "getting review"
+          ]
+        },
+        {
+          "name": "On-Call & Incident Basics",
+          "slug": "on-call-incident-basics",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "triage",
+            "mitigation before root cause"
+          ]
+        },
+        {
+          "name": "Testing Strategy & Quality",
+          "slug": "testing-strategy-quality",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "unit vs integration vs end-to-end",
+            "test in production safely"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "61 → 62: Owning a Component",
+      "slug": "promo-61-62",
+      "concepts": [
+        {
+          "name": "Operational Excellence: Telemetry & SLOs",
+          "slug": "operational-excellence-telemetry-slos",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "metrics, logs, traces",
+            "SLIs, SLOs and alerts"
+          ]
+        },
+        {
+          "name": "Performance & Reliability",
+          "slug": "performance-reliability",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "profiling",
+            "retries, timeouts and backpressure"
+          ]
+        },
+        {
+          "name": "Code Review & Mentoring Juniors",
+          "slug": "code-review-mentoring-juniors",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "review for design, not style",
+            "pairing"
+          ]
+        },
+        {
+          "name": "Managing Cross-Team Dependencies",
+          "slug": "managing-cross-team-dependencies",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "contracts and APIs",
+            "unblocking through partners"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "62 → 63: Senior SDE, Leading Projects",
+      "slug": "promo-62-63",
+      "concepts": [
+        {
+          "name": "System Design at Service Scale",
+          "slug": "system-design-at-service-scale",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "data modeling",
+            "consistency and availability tradeoffs",
+            "capacity planning"
+          ]
+        },
+        {
+          "name": "Technical Leadership of a Project",
+          "slug": "technical-leadership-of-a-project",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "splitting work across engineers",
+            "tracking risk"
+          ]
+        },
+        {
+          "name": "Prioritization & Tradeoffs with PM",
+          "slug": "prioritization-tradeoffs-with-pm",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "scope vs. quality vs. time",
+            "saying no with data"
+          ]
+        },
+        {
+          "name": "Leading Incident Reviews",
+          "slug": "leading-incident-reviews",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "blameless postmortems",
+            "repair items that stick"
+          ]
+        },
+        {
+          "name": "Showing Impact in Connects",
+          "slug": "showing-impact-in-connects",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "Microsoft's impact framework",
+            "contributing to others' success"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "63 → 64: Leading Across Teams",
+      "slug": "promo-63-64",
+      "concepts": [
+        {
+          "name": "Architecture Across Services",
+          "slug": "architecture-across-services",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "service boundaries",
+            "migrations without downtime"
+          ]
+        },
+        {
+          "name": "Influencing Without Authority",
+          "slug": "influencing-without-authority",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "building consensus",
+            "written proposals"
+          ]
+        },
+        {
+          "name": "Raising the Engineering Bar",
+          "slug": "raising-the-engineering-bar",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "standards and reviews",
+            "paying down tech debt strategically"
+          ]
+        },
+        {
+          "name": "Customer & Business Impact",
+          "slug": "customer-business-impact",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "connecting work to customer outcomes",
+            "measuring impact"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "64 → 65: Principal SDE, Setting Direction",
+      "slug": "promo-64-65",
+      "concepts": [
+        {
+          "name": "Multi-Year Technical Strategy",
+          "slug": "multi-year-technical-strategy",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "vision docs",
+            "roadmaps and bets"
+          ]
+        },
+        {
+          "name": "Org-Wide Architecture Decisions",
+          "slug": "org-wide-architecture-decisions",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "architecture reviews",
+            "build vs. buy"
+          ]
+        },
+        {
+          "name": "Leading Through Ambiguity",
+          "slug": "leading-through-ambiguity",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "framing unclear problems",
+            "deciding with incomplete data"
+          ]
+        },
+        {
+          "name": "Developing Senior Engineers",
+          "slug": "developing-senior-engineers",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "sponsorship",
+            "delegating ownership"
+          ]
+        },
+        {
+          "name": "Communicating with Executives",
+          "slug": "communicating-with-executives",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "one-page summaries",
+            "presenting tradeoffs and risk"
+          ]
+        },
+        {
+          "name": "Security & Compliance at Scale",
+          "slug": "security-compliance-at-scale",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "threat modeling",
+            "secure-by-default platforms"
+          ]
+        }
+      ]
+    }
+  ]
+}
