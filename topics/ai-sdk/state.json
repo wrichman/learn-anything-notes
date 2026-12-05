@@ -1,0 +1,361 @@
+{
+  "version": 1,
+  "topic": "ai-sdk",
+  "slug": "ai-sdk",
+  "created": "2026-12-05",
+  "domains": [
+    {
+      "name": "Core Generation",
+      "slug": "core-generation",
+      "concepts": [
+        {
+          "name": "generateText",
+          "slug": "generatetext",
+          "status": "in_progress",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 1,
+          "last_explained": "2026-12-05",
+          "last_practiced": null,
+          "details": [
+            "prompt vs messages",
+            "system prompts",
+            "result object: text, usage, finishReason"
+          ]
+        },
+        {
+          "name": "streamText",
+          "slug": "streamtext",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "textStream and fullStream",
+            "onFinish / onChunk callbacks",
+            "toUIMessageStreamResponse"
+          ]
+        },
+        {
+          "name": "Structured Output",
+          "slug": "structured-output",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "Zod schemas",
+            "Output.object / Output.array",
+            "streaming partial objects"
+          ]
+        },
+        {
+          "name": "Messages & Content Parts",
+          "slug": "messages-content-parts",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "roles",
+            "text, image and file parts",
+            "ModelMessage vs UIMessage"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Models & Providers",
+      "slug": "models-providers",
+      "concepts": [
+        {
+          "name": "AI Gateway & Model Strings",
+          "slug": "ai-gateway-model-strings",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "'provider/model' strings",
+            "fallbacks and observability"
+          ]
+        },
+        {
+          "name": "Provider Packages",
+          "slug": "provider-packages",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "@ai-sdk/anthropic, @ai-sdk/openai",
+            "provider-specific options"
+          ]
+        },
+        {
+          "name": "Call Settings",
+          "slug": "call-settings",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "temperature, maxOutputTokens",
+            "abort signals and retries"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tools & Agents",
+      "slug": "tools-agents",
+      "concepts": [
+        {
+          "name": "Tool Calling",
+          "slug": "tool-calling",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "tool() with inputSchema",
+            "execute functions",
+            "tool results in messages"
+          ]
+        },
+        {
+          "name": "Multi-Step Loops",
+          "slug": "multi-step-loops",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "stopWhen / stepCountIs",
+            "steps and onStepFinish"
+          ]
+        },
+        {
+          "name": "Agent Abstraction",
+          "slug": "agent-abstraction",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "Agent class",
+            "reusable agent config"
+          ]
+        },
+        {
+          "name": "Human-in-the-Loop Approval",
+          "slug": "human-in-the-loop-approval",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": []
+        },
+        {
+          "name": "MCP Tools",
+          "slug": "mcp-tools",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "MCP clients",
+            "exposing MCP tools to a model"
+          ]
+        },
+        {
+          "name": "Durable Agents (Workflow)",
+          "slug": "durable-agents-workflow",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "WorkflowAgent",
+            "surviving restarts and deploys"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "UI Integration",
+      "slug": "ui-integration",
+      "concepts": [
+        {
+          "name": "useChat",
+          "slug": "usechat",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "transports",
+            "sendMessage and status",
+            "rendering message parts"
+          ]
+        },
+        {
+          "name": "Chat Route Handlers",
+          "slug": "chat-route-handlers",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "convertToModelMessages",
+            "streaming responses from Next.js routes"
+          ]
+        },
+        {
+          "name": "Generative UI with Tool Parts",
+          "slug": "generative-ui-with-tool-parts",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": []
+        },
+        {
+          "name": "Message Persistence",
+          "slug": "message-persistence",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "saving and restoring chats",
+            "message IDs"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Beyond Text",
+      "slug": "beyond-text",
+      "concepts": [
+        {
+          "name": "Embeddings & RAG",
+          "slug": "embeddings-rag",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "embed / embedMany",
+            "cosineSimilarity",
+            "retrieval as a tool"
+          ]
+        },
+        {
+          "name": "Images, Speech & Transcription",
+          "slug": "images-speech-transcription",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": []
+        }
+      ]
+    },
+    {
+      "name": "Production",
+      "slug": "production",
+      "concepts": [
+        {
+          "name": "Error Handling",
+          "slug": "error-handling",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "error types",
+            "stream error handling"
+          ]
+        },
+        {
+          "name": "Middleware",
+          "slug": "middleware",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "wrapLanguageModel",
+            "caching and guardrails"
+          ]
+        },
+        {
+          "name": "Testing with Mock Models",
+          "slug": "testing-with-mock-models",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": []
+        },
+        {
+          "name": "Telemetry & Cost Tracking",
+          "slug": "telemetry-cost-tracking",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "usage tokens",
+            "OpenTelemetry"
+          ]
+        }
+      ]
+    }
+  ]
+}
