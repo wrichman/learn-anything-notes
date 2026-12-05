@@ -1,0 +1,264 @@
+{
+  "version": 1,
+  "topic": "Amazon Principal Engineer",
+  "slug": "amazon-principal-engineer",
+  "created": "2026-12-05",
+  "domains": [
+    {
+      "name": "L4 → L5: SDE II, Owning Features",
+      "slug": "promo-l4-l5",
+      "concepts": [
+        {
+          "name": "Operational Ownership & On-Call",
+          "slug": "operational-ownership-on-call",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "you build it, you run it",
+            "tickets and severity levels",
+            "mitigate first"
+          ]
+        },
+        {
+          "name": "Feature Design Docs",
+          "slug": "feature-design-docs",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "requirements and tenets",
+            "options and tradeoffs",
+            "getting review"
+          ]
+        },
+        {
+          "name": "Working Backwards from the Customer",
+          "slug": "working-backwards-from-the-customer",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "press release and FAQ",
+            "customer metrics"
+          ]
+        },
+        {
+          "name": "Delivering Results with Ownership",
+          "slug": "delivering-results-with-ownership",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "scoping and estimates",
+            "dive deep",
+            "raising blockers early"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "L5 → L6: SDE III, Senior Engineer",
+      "slug": "promo-l5-l6",
+      "concepts": [
+        {
+          "name": "Resilient System Design at AWS Scale",
+          "slug": "resilient-system-design-at-aws-scale",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "cells and shuffle sharding",
+            "static stability",
+            "service limits and throttling"
+          ]
+        },
+        {
+          "name": "Writing Six-Page Narratives",
+          "slug": "writing-six-page-narratives",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "memo structure",
+            "data over adjectives",
+            "reading-room reviews"
+          ]
+        },
+        {
+          "name": "Correction of Errors & Operational Reviews",
+          "slug": "correction-of-errors-operational-reviews",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "COE structure and five whys",
+            "action items that stick",
+            "weekly ops metrics"
+          ]
+        },
+        {
+          "name": "Leading a Multi-Engineer Project",
+          "slug": "leading-a-multi-engineer-project",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "two-pizza teams",
+            "milestones and risk",
+            "delegating components"
+          ]
+        },
+        {
+          "name": "Interviewing & Raising the Bar",
+          "slug": "interviewing-raising-the-bar",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "behavioral interviews",
+            "writing feedback",
+            "hiring bar"
+          ]
+        },
+        {
+          "name": "Building a Promotion Case",
+          "slug": "building-a-promotion-case",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "evidence against the next level",
+            "leadership principles in practice",
+            "sponsors"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "L6 → L7: Principal SDE, Org-Wide Direction",
+      "slug": "promo-l6-l7",
+      "concepts": [
+        {
+          "name": "Multi-Year Technical Strategy & Tenets",
+          "slug": "multi-year-technical-strategy-tenets",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "writing tenets",
+            "multi-year roadmaps",
+            "sequencing bets"
+          ]
+        },
+        {
+          "name": "One-Way & Two-Way Door Decisions",
+          "slug": "one-way-two-way-door-decisions",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "reversibility",
+            "disagree and commit",
+            "decision records"
+          ]
+        },
+        {
+          "name": "Mechanisms Over Good Intentions",
+          "slug": "mechanisms-over-good-intentions",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "tool, adoption, inspection",
+            "scaling practices across teams"
+          ]
+        },
+        {
+          "name": "Cost-Aware Architecture",
+          "slug": "cost-aware-architecture",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "frugality as a design input",
+            "cost per transaction",
+            "efficiency programs"
+          ]
+        },
+        {
+          "name": "Developing Senior Engineers",
+          "slug": "developing-senior-engineers",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "mentoring L6s",
+            "delegating ownership",
+            "growing the bench"
+          ]
+        },
+        {
+          "name": "Operating Plans & Executive Communication",
+          "slug": "operating-plans-executive-communication",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "annual planning narratives",
+            "headcount tradeoffs",
+            "presenting risk"
+          ]
+        }
+      ]
+    }
+  ]
+}

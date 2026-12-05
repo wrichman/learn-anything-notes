@@ -1,0 +1,363 @@
+{
+  "version": 1,
+  "topic": "Shopify Principal Engineer",
+  "slug": "shopify-principal-engineer",
+  "created": "2026-12-05",
+  "domains": [
+    {
+      "name": "L4 → L5: Software Developer, Shipping Independently",
+      "slug": "promo-l4-l5",
+      "concepts": [
+        {
+          "name": "Working in a Modular Rails Monolith",
+          "slug": "working-in-a-modular-rails-monolith",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "components and boundaries",
+            "packwerk-style dependency checks",
+            "finding your way around"
+          ]
+        },
+        {
+          "name": "Shipping Small with Continuous Deployment",
+          "slug": "shipping-small-with-continuous-deployment",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "small pull requests",
+            "feature flags",
+            "safe rollouts and rollbacks"
+          ]
+        },
+        {
+          "name": "Testing & Debugging Production Rails Code",
+          "slug": "testing-debugging-production-rails-code",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "fast unit tests",
+            "flaky tests",
+            "reading logs and traces"
+          ]
+        },
+        {
+          "name": "Merchant-Focused Development",
+          "slug": "merchant-focused-development",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "who the merchant is",
+            "measuring merchant impact"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "L5 → L6: Senior Developer, Owning Projects",
+      "slug": "promo-l5-l6",
+      "concepts": [
+        {
+          "name": "Running a Project from Proposal to Release",
+          "slug": "running-a-project-from-proposal-to-release",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "proposal and prototype",
+            "build and release",
+            "weekly updates"
+          ]
+        },
+        {
+          "name": "Designing for Flash-Sale Scale",
+          "slug": "designing-for-flash-sale-scale",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "pods and sharding",
+            "hot shops and flash sales",
+            "caching and queues"
+          ]
+        },
+        {
+          "name": "Background Jobs & Data Migrations",
+          "slug": "background-jobs-data-migrations",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "idempotent jobs",
+            "backfills",
+            "zero-downtime schema changes"
+          ]
+        },
+        {
+          "name": "Code Review & Pairing",
+          "slug": "code-review-pairing",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "review for design",
+            "pairing to unblock",
+            "kind, specific feedback"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "L6 → L7: Staff Developer, Technical Leadership",
+      "slug": "promo-l6-l7",
+      "concepts": [
+        {
+          "name": "Setting Technical Direction for a Team",
+          "slug": "setting-technical-direction-for-a-team",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "technical vision",
+            "paying down debt deliberately"
+          ]
+        },
+        {
+          "name": "Writing Technical Proposals",
+          "slug": "writing-technical-proposals",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "RFC structure",
+            "alternatives considered",
+            "async review"
+          ]
+        },
+        {
+          "name": "Reliability & Peak-Season Readiness",
+          "slug": "reliability-peak-season-readiness",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "load testing",
+            "game days",
+            "capacity planning"
+          ]
+        },
+        {
+          "name": "Async Collaboration in a Remote-First Company",
+          "slug": "async-collaboration-in-a-remote-first-company",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "writing over meetings",
+            "time zones",
+            "decision logs"
+          ]
+        },
+        {
+          "name": "Growing Other Developers",
+          "slug": "growing-other-developers",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "mentoring",
+            "delegating stretch work"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "L7 → L8: Senior Staff Developer, Multi-Team Impact",
+      "slug": "promo-l7-l8",
+      "concepts": [
+        {
+          "name": "Platform & API Design",
+          "slug": "platform-api-design",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "GraphQL API design",
+            "versioning and deprecation",
+            "developer experience"
+          ]
+        },
+        {
+          "name": "Architecture Across Teams",
+          "slug": "architecture-across-teams",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "domain boundaries",
+            "shared platforms",
+            "migration paths"
+          ]
+        },
+        {
+          "name": "Prioritizing for Merchant & Business Impact",
+          "slug": "prioritizing-for-merchant-business-impact",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "impact sizing",
+            "saying no",
+            "tradeoffs with product"
+          ]
+        },
+        {
+          "name": "Influencing Without Authority",
+          "slug": "influencing-without-authority",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "building coalitions",
+            "earning trust through writing"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "L8 → L9: Principal Developer, Company-Wide Leverage",
+      "slug": "promo-l8-l9",
+      "concepts": [
+        {
+          "name": "Multi-Year Technical Strategy",
+          "slug": "multi-year-technical-strategy",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "strategy documents",
+            "sequencing bets",
+            "measuring progress"
+          ]
+        },
+        {
+          "name": "Company-Wide Technical Decisions",
+          "slug": "company-wide-technical-decisions",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "build vs buy",
+            "reversible vs irreversible",
+            "decision records"
+          ]
+        },
+        {
+          "name": "Developer Productivity & Engineering Culture",
+          "slug": "developer-productivity-engineering-culture",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "CI and test speed",
+            "paved roads",
+            "craft and quality"
+          ]
+        },
+        {
+          "name": "Communicating with Leadership",
+          "slug": "communicating-with-leadership",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "one-page summaries",
+            "presenting tradeoffs and risk"
+          ]
+        },
+        {
+          "name": "Security & Trust at Commerce Scale",
+          "slug": "security-trust-at-commerce-scale",
+          "status": "unexplored",
+          "confidence": 0,
+          "practice_count": 0,
+          "explain_count": 0,
+          "last_explained": null,
+          "last_practiced": null,
+          "details": [
+            "threat modeling",
+            "payments compliance",
+            "fraud and abuse"
+          ]
+        }
+      ]
+    }
+  ]
+}
